@@ -485,7 +485,60 @@
       btn.textContent = isPass ? 'Sembunyi' : 'Lihat';
     });
 
-    // Proses log masuk
+    // // Proses log masuk (menyokong medan 'ids' dalam smktj_step9_staff_ids_v1)
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('login-error');
+      errBox.classList.add('hidden');
+
+      await pullFromCloud();
+
+      const idInput = document.getElementById('login-user').value.trim().toLowerCase();
+      const passInput = document.getElementById('login-pass').value;
+      const accounts = extractAccounts();
+
+      const matched = accounts.find(acc => {
+        const candidateIds = [
+          acc.id,
+          acc.name,
+          acc.username,
+          ...(Array.isArray(acc.ids) ? acc.ids : [])
+        ]
+          .filter(Boolean)
+          .map(item => String(item).trim().toLowerCase());
+
+        const matchId = candidateIds.includes(idInput);
+        const accPass = acc.password ?? acc.pass ?? '';
+        return matchId && String(accPass) === passInput;
+      });
+
+      if (matched) {
+        const sessionObj = {
+          id: matched.id || idInput,
+          username: matched.id || idInput,
+          name: matched.name || matched.username || idInput,
+          role: matched.role || matched.jawatan || 'Warden / Staf',
+          loginAt: new Date().toISOString()
+        };
+        localStorage.setItem('smktj_active_session_step9_v1', JSON.stringify(sessionObj));
+        localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+        updateAuthView();
+      } else if (accounts.length === 0 && idInput && passInput) {
+        const sessionObj = {
+          id: idInput,
+          username: idInput,
+          name: idInput,
+          role: 'Warden / Staf',
+          loginAt: new Date().toISOString()
+        };
+        localStorage.setItem('smktj_active_session_step9_v1', JSON.stringify(sessionObj));
+        localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+        updateAuthView();
+      } else {
+        errBox.textContent = 'ID Pengguna / Nama Staf atau Kata Laluan tidak sepadan.';
+        errBox.classList.remove('hidden');
+      }
+    });
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const errBox = document.getElementById('login-error');
