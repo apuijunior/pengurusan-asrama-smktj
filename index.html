@@ -831,11 +831,211 @@
         </div>
       </div>
 
-      <!-- MODUL 04 -->
-      <div id="view-mod04" class="main-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h2 class="text-xl font-extrabold text-[#081936]">Modul 04: Kebajikan, Disiplin &amp; Laporan</h2>
-        <p class="text-sm text-slate-600 mt-1">Rekod kebajikan pelajar, disiplin asrama, dan penjanaan laporan rasmi.</p>
+     <!-- MULA KOD MODUL 04 -->
+<!-- MODUL 04: KEBAJIKAN, DISIPLIN & LAPORAN -->
+<div id="view-mod04" class="main-view space-y-5">
+  <div class="no-print flex flex-wrap gap-2">
+    <button data-subtab="4.1" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#081936] text-white shadow">
+      4.1 Aduan Kerosakan Asrama
+    </button>
+    <button data-subtab="4.2" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50">
+      4.2 Rekod Kes Kecemasan / Disiplin Khas
+    </button>
+    <button data-subtab="4.3" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50">
+      4.3 Direktori Talian Kecemasan
+    </button>
+  </div>
+
+  <!-- 4.1 ADUAN KEROSAKAN ASRAMA -->
+  <div id="subview-4-1" class="subtab-view print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+          4.1 Rekod Aduan Kerosakan &amp; Penyelenggaraan
+        </h2>
+        <p class="text-sm text-slate-500 mt-0.5">
+          Pemantauan Status Kerosakan Perabot, Paip, Elektrik
+        </p>
       </div>
+      <div class="no-print flex flex-wrap items-center gap-2.5">
+        <button type="button" id="btn-add-4-1" class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition">
+          + Lapor Kerosakan
+        </button>
+        <button type="button" onclick="window.print()" class="rounded-xl bg-[#eab308] hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 transition">
+          Cetak
+        </button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+            <th class="py-3.5 px-4 font-bold">TARIKH</th>
+            <th class="py-3.5 px-4 font-bold">LOKASI / BILIK</th>
+            <th class="py-3.5 px-4 font-bold">JENIS KEROSAKAN</th>
+            <th class="py-3.5 px-4 font-bold">PENGADU</th>
+            <th class="py-3.5 px-4 font-bold">STATUS</th>
+            <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-4-1" class="divide-y divide-slate-200 text-sm"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4.2 REKOD KES KECEMASAN / DISIPLIN KHAS -->
+  <div id="subview-4-2" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+          4.2 Rekod Kes Kecemasan &amp; Disiplin Khas
+        </h2>
+        <p class="text-sm text-slate-500 mt-0.5">
+          Catatan Rasmi Kes Kecemasan atau Salahlaku
+        </p>
+      </div>
+      <div class="no-print flex flex-wrap items-center gap-2.5">
+        <button type="button" id="btn-add-4-2" class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition">
+          + Rekod Kes Baru
+        </button>
+        <button type="button" onclick="window.print()" class="rounded-xl bg-[#eab308] hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 transition">
+          Cetak
+        </button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+            <th class="py-3.5 px-4 font-bold">TARIKH &amp; MASA</th>
+            <th class="py-3.5 px-4 font-bold">NAMA ATLET &amp; KELAS</th>
+            <th class="py-3.5 px-4 font-bold">SUKAN</th>
+            <th class="py-3.5 px-4 font-bold">JENIS KES</th>
+            <th class="py-3.5 px-4 font-bold">TINDAKAN WARDEN</th>
+            <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-4-2" class="divide-y divide-slate-200 text-sm"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4.3 DIREKTORI TALIAN KECEMASAN -->
+  <div id="subview-4-3" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+          4.3 Direktori Talian Kecemasan Pantas
+        </h2>
+        <p class="text-sm text-slate-500 mt-0.5">
+          Talian Pentadbiran, Warden, Hospital, Bomba &amp; Polis Kuching
+        </p>
+      </div>
+      <div class="no-print flex flex-wrap items-center gap-2.5">
+        <button type="button" id="btn-add-4-3" class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition">
+          + Tambah Talian
+        </button>
+        <button type="button" onclick="window.print()" class="rounded-xl bg-[#eab308] hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 transition">
+          Cetak
+        </button>
+      </div>
+    </div>
+    <div id="grid-4-3" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</div>
+
+<script>
+  const KEY_4_1 = 'smktj_mod04_4_1_aduan_kerosakan_v1';
+  const KEY_4_2 = 'smktj_mod04_4_2_kes_kecemasan_v1';
+  const KEY_4_3 = 'smktj_mod04_4_3_talian_kecemasan_v1';
+
+  const SEED_4_1 = [
+    { date: '16 Nov 2026', location: 'Olimpik 2', issue: 'Kipas siling rosak', reporter: 'Muhammad Hafiz', status: 'Dalam Tindakan' }
+  ];
+  const SEED_4_2 = [
+    { datetime: '12 Okt 2026 (Malam)', athleteClass: 'Mohd Irfan (4O3)', sport: 'Bola Sepak', caseType: 'Kecederaan buku lali', wardenAction: 'Rawatan ais & rujuk klinik' }
+  ];
+  const SEED_4_3 = [
+    { badge: 'PENTADBIRAN', title: 'Pejabat Am SMK Tabuan Jaya', subtitle: 'Jalan Wan Alwi, Kuching', phone: '082-364936', hours: 'Waktu Pejabat' },
+    { badge: 'KETUA WARDEN', title: 'Cikgu Kolan Bala Apui', subtitle: 'Ketua Warden (KW01)', phone: '013-8114520', hours: '24 Jam' }
+  ];
+
+  function render4_1() {
+    const all = loadList(KEY_4_1, SEED_4_1);
+    document.getElementById('tbody-4-1').innerHTML = all.length
+      ? all.map((item, idx) => `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.date || '-'}</td>
+            <td class="py-4 px-4 text-slate-800">${item.location || '-'}</td>
+            <td class="py-4 px-4 text-slate-800">${item.issue || '-'}</td>
+            <td class="py-4 px-4 text-slate-800">${item.reporter || '-'}</td>
+            <td class="py-4 px-4 whitespace-nowrap"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#fef3c7] text-[#92400e]">${item.status || 'Dalam Tindakan'}</span></td>
+            <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+              <button type="button" onclick="window.__openModal('4.1', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7] hover:bg-amber-200 text-[#92400e] font-bold text-xs transition">Sunting</button>
+              <button type="button" onclick="window.__deleteItem('4.1', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-xs transition">Padam</button>
+            </td>
+          </tr>
+        `).join('')
+      : `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Tiada rekod aduan kerosakan asrama.</td></tr>`;
+  }
+
+  function render4_2() {
+    const all = loadList(KEY_4_2, SEED_4_2);
+    document.getElementById('tbody-4-2').innerHTML = all.length
+      ? all.map((item, idx) => `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.datetime || '-'}</td>
+            <td class="py-4 px-4 text-slate-800">${item.athleteClass || '-'}</td>
+            <td class="py-4 px-4 font-bold text-[#15459c]">${item.sport || '-'}</td>
+            <td class="py-4 px-4 text-slate-800">${item.caseType || '-'}</td>
+            <td class="py-4 px-4 text-slate-700">${item.wardenAction || '-'}</td>
+            <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+              <button type="button" onclick="window.__openModal('4.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7] hover:bg-amber-200 text-[#92400e] font-bold text-xs transition">Sunting</button>
+              <button type="button" onclick="window.__deleteItem('4.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-xs transition">Padam</button>
+            </td>
+          </tr>
+        `).join('')
+      : `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Tiada rekod kes kecemasan atau disiplin khas.</td></tr>`;
+  }
+
+  function render4_3() {
+    const all = loadList(KEY_4_3, SEED_4_3);
+    document.getElementById('grid-4-3').innerHTML = all.length
+      ? all.map((item, idx) => {
+          const cleanTel = String(item.phone || '').replace(/[^+\d]/g, '');
+          return `
+            <div class="rounded-2xl border border-[#bfdbfe] bg-white p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div class="space-y-1.5">
+                <span class="inline-block px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide bg-blue-100 text-blue-700">
+                  ${item.badge || 'KECEMASAN'}
+                </span>
+                <h3 class="text-lg font-extrabold text-slate-900 pt-1">${item.title || '-'}</h3>
+                <p class="text-sm text-slate-500">${item.subtitle || ''}</p>
+                <p class="text-xl font-extrabold text-[#15459c] pt-2">${item.phone || '-'}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs text-slate-500 font-medium">${item.hours || '24 Jam'}</span>
+                  <a
+                    href="tel:${cleanTel}"
+                    class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white text-xs font-extrabold transition"
+                  >
+                    <span>&#9742;</span>
+                    <span>Panggil</span>
+                  </a>
+                </div>
+                <div class="no-print flex items-center justify-end gap-2">
+                  <button type="button" onclick="window.__openModal('4.3', ${idx})" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">Sunting</button>
+                  <button type="button" onclick="window.__deleteItem('4.3', ${idx})" class="px-3.5 py-1.5 rounded-lg bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-xs transition">Padam</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')
+      : `<div class="col-span-full py-8 text-center text-slate-400">Tiada talian kecemasan direkodkan.</div>`;
+  }
+</script>
+<!-- TAMAT KOD MODUL 04 -->
     </main>
   </section>
 
