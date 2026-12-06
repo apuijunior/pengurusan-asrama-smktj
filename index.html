@@ -107,9 +107,8 @@
 
   <!-- PAPARAN UTAMA SISTEM -->
   <section id="app-view" class="hidden min-h-screen flex flex-col">
-    <!-- HEADER UTAMA -->
     <header class="bg-[#081936] text-white border-b-4 border-amber-400">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-full bg-amber-400 text-[#081936] font-extrabold flex items-center justify-center text-sm border-2 border-white shrink-0">
             SMKTJ
@@ -151,7 +150,7 @@
 
     <!-- BAR MODUL UTAMA -->
     <div class="no-print bg-white border-b border-slate-200">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-2.5 overflow-x-auto">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-2.5 overflow-x-auto">
         <button data-main-tab="dashboard" class="main-tab-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-800 hover:bg-slate-200">
           Papan Pemuka
         </button>
@@ -170,33 +169,38 @@
       </div>
     </div>
 
-    <!-- KANDUNGAN UTAMA -->
-    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
       <!-- PAPAN PEMUKA -->
       <div id="view-dashboard" class="main-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-xl font-extrabold text-[#081936]">Ringkasan Operasi Asrama Sesi 2026</h2>
-            <p class="text-xs text-slate-500 mt-0.5" id="sync-timestamp-label">Diselaraskan dengan pangkalan data awan Google Sheets</p>
-          </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-[#081936]">Ringkasan Operasi Asrama Sesi 2026</h2>
+          <p class="text-xs text-slate-500 mt-0.5" id="sync-timestamp-label">Diselaraskan dengan pangkalan data awan Google Sheets</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p class="text-xs font-bold uppercase text-slate-500">Jadual Bertugas Warden</p>
-            <p id="dash-duty-count" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+            <p class="text-xs font-bold uppercase text-slate-500">Staf &amp; Warden</p>
+            <p id="stat-staff" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
           </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p class="text-xs font-bold uppercase text-slate-500">Rekod Lawatan Mengejut</p>
-            <p id="dash-spot-count" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+            <p class="text-xs font-bold uppercase text-slate-500">Jadual Warden</p>
+            <p id="stat-duty" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
           </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p class="text-xs font-bold uppercase text-slate-500">Senarai Penghuni Bilik</p>
-            <p id="dash-room-count" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+            <p class="text-xs font-bold uppercase text-slate-500">Lawatan Mengejut</p>
+            <p id="stat-spot" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
           </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p class="text-xs font-bold uppercase text-slate-500">Akaun Staf &amp; Warden</p>
-            <p id="dash-staff-count" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+            <p class="text-xs font-bold uppercase text-slate-500">Enrolmen Bilik</p>
+            <p id="stat-enrol" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-bold uppercase text-slate-500">Penghuni Bilik</p>
+            <p id="stat-resident" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-bold uppercase text-slate-500">Menu Makan</p>
+            <p id="stat-menu" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
           </div>
         </div>
       </div>
@@ -205,10 +209,10 @@
       <div id="view-mod01" class="main-view space-y-5">
         <!-- SUB-TAB BAR -->
         <div class="no-print flex flex-wrap gap-2">
-          <button data-subtab="1.1" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50">
+          <button data-subtab="1.1" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#081936] text-white shadow">
             1.1 Staf &amp; Warden
           </button>
-          <button data-subtab="1.2" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#081936] text-white shadow">
+          <button data-subtab="1.2" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50">
             1.2 Jadual Bertugas Warden
           </button>
           <button data-subtab="1.3" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50">
@@ -225,8 +229,55 @@
           </button>
         </div>
 
-        <!-- SUB-TAB 1.2: JADUAL BERTUGAS WARDEN -->
-        <div id="subview-1.2" class="subtab-view print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <!-- 1.1 STAF & WARDEN -->
+        <div id="subview-1-1" class="subtab-view print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+                Senarai Rasmi Staf &amp; Warden Asrama
+              </h2>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Pengurusan Direktori Pentadbiran Asrama SMK Tabuan Jaya
+              </p>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                id="btn-add-1-1"
+                class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                + Tambah Staf
+              </button>
+              <button
+                type="button"
+                onclick="window.print()"
+                class="rounded-xl bg-amber-400 hover:bg-amber-300 text-[#081936] font-extrabold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                Cetak Rasmi
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">BIL</th>
+                  <th class="py-3.5 px-4 font-bold">NAMA WARDEN</th>
+                  <th class="py-3.5 px-4 font-bold">JAWATAN</th>
+                  <th class="py-3.5 px-4 font-bold">BLOK / TUGAS</th>
+                  <th class="py-3.5 px-4 font-bold">NO. TELEFON</th>
+                  <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-1-1" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1.2 JADUAL BERTUGAS WARDEN -->
+        <div id="subview-1-2" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
@@ -238,10 +289,10 @@
             </div>
 
             <div class="no-print flex flex-wrap items-center gap-2.5">
-              <select id="filter-week" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+              <select id="filter-1-2-week" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
                 <option value="all">Semua Minggu</option>
               </select>
-              <select id="filter-month" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+              <select id="filter-1-2-month" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
                 <option value="all">Semua Bulan</option>
                 <option value="Nov">November</option>
                 <option value="Dis">Disember</option>
@@ -249,14 +300,14 @@
               </select>
               <button
                 type="button"
-                id="btn-open-duty-modal"
+                id="btn-add-1-2"
                 class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition"
               >
                 + Tambah Jadual
               </button>
               <button
                 type="button"
-                id="btn-print-official"
+                onclick="window.print()"
                 class="rounded-xl bg-amber-400 hover:bg-amber-300 text-[#081936] font-extrabold text-xs sm:text-sm px-4 py-2.5 transition"
               >
                 Cetak Rasmi
@@ -275,125 +326,210 @@
                   <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
                 </tr>
               </thead>
-              <tbody id="duty-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+              <tbody id="tbody-1-2" class="divide-y divide-slate-200 text-sm"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- SUB-TAB 1.1: STAF & WARDEN -->
-        <div id="subview-1.1" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- 1.3 LAWATAN MENGEJUT -->
+        <div id="subview-1-3" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-extrabold text-[#081936]">Senarai Staf &amp; Warden Asrama</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Rekod daripada kunci data smktj_step9_staff_ids_v1 dan penyelarasan awan</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+                Rekod Lawatan Mengejut / Pemeriksaan Khas
+              </h2>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Catatan Masa, Bilik &amp; Disiplin Atlet
+              </p>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                id="btn-add-1-3"
+                class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                + Rekod Lawatan
+              </button>
+              <button
+                type="button"
+                onclick="window.print()"
+                class="rounded-xl bg-amber-400 hover:bg-amber-300 text-[#081936] font-extrabold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                Cetak Rasmi
+              </button>
             </div>
           </div>
+
           <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-sm">
+            <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-[#081936] text-white text-xs uppercase">
-                  <th class="py-3 px-4">ID</th>
-                  <th class="py-3 px-4">NAMA STAF / WARDEN</th>
-                  <th class="py-3 px-4">JAWATAN</th>
-                  <th class="py-3 px-4">ID LOG MASUK ALTERNATIF</th>
+                <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">TARIKH &amp; MASA</th>
+                  <th class="py-3.5 px-4 font-bold">BILIK</th>
+                  <th class="py-3.5 px-4 font-bold">PEGAWAI</th>
+                  <th class="py-3.5 px-4 font-bold">CATATAN</th>
+                  <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
                 </tr>
               </thead>
-              <tbody id="staff-list-body" class="divide-y divide-slate-200"></tbody>
+              <tbody id="tbody-1-3" class="divide-y divide-slate-200 text-sm"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- SUB-TAB 1.3: LAWATAN MENGEJUT -->
-        <div id="subview-1.3" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <h2 class="text-xl font-extrabold text-[#081936]">Rekod Lawatan Mengejut Warden</h2>
-          <form id="spotcheck-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input id="spot-date" type="date" required class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            <input id="spot-area" type="text" required placeholder="Kawasan / Blok / Bilik" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            <input id="spot-note" type="text" required placeholder="Dapatan / Catatan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            <button type="submit" class="rounded-xl bg-[#081936] text-white font-bold text-sm px-4 py-2.5">+ Simpan Rekod</button>
-          </form>
+        <!-- 1.4 ENROLMEN MURID -->
+        <div id="subview-1-4" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+                Enrolmen Murid Mengikut Bilik Asrama (28 Bilik)
+              </h2>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Aspura &amp; Aspuri
+              </p>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                id="btn-add-1-4"
+                class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                + Tambah Enrolmen
+              </button>
+              <button
+                type="button"
+                onclick="window.print()"
+                class="rounded-xl bg-amber-400 hover:bg-amber-300 text-[#081936] font-extrabold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                Cetak Rasmi
+              </button>
+            </div>
+          </div>
+
           <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-sm">
+            <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-[#081936] text-white text-xs uppercase">
-                  <th class="py-3 px-4">TARIKH</th>
-                  <th class="py-3 px-4">KAWASAN</th>
-                  <th class="py-3 px-4">CATATAN</th>
+                <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">BLOK</th>
+                  <th class="py-3.5 px-4 font-bold">BILIK</th>
+                  <th class="py-3.5 px-4 font-bold">KAPASITI</th>
+                  <th class="py-3.5 px-4 font-bold">PENGHUNI</th>
+                  <th class="py-3.5 px-4 font-bold">KEKOSONGAN</th>
+                  <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
                 </tr>
               </thead>
-              <tbody id="spotcheck-tbody" class="divide-y divide-slate-200"></tbody>
+              <tbody id="tbody-1-4" class="divide-y divide-slate-200 text-sm"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- SUB-TAB 1.4: ENROLMEN MURID -->
-        <div id="subview-1.4" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <h2 class="text-xl font-extrabold text-[#081936]">Enrolmen Penghuni Asrama</h2>
-          <p class="text-sm text-slate-600">Ringkasan enrolmen penghuni mengikut asrama dan status semasa.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
-              <p class="text-xs font-bold text-slate-500 uppercase">Aspura</p>
-              <p class="text-xl font-extrabold text-[#081936] mt-1">Terselaras di Awan</p>
+        <!-- 1.5 SENARAI PENGHUNI BILIK -->
+        <div id="subview-1-5" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+                1.5 Senarai Penghuni Mengikut Bilik Asrama
+              </h2>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Direktori Rekod Atlet Lengkap Berserta Nombor Katil &amp; Sukan
+              </p>
             </div>
-            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
-              <p class="text-xs font-bold text-slate-500 uppercase">Aspuri</p>
-              <p class="text-xl font-extrabold text-[#081936] mt-1">Terselaras di Awan</p>
-            </div>
-            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
-              <p class="text-xs font-bold text-slate-500 uppercase">Status Sinkronisasi</p>
-              <p class="text-xl font-extrabold text-emerald-700 mt-1">Aktif</p>
+
+            <div class="no-print flex flex-wrap items-center gap-2.5">
+              <select id="filter-1-5-room" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="all">Semua Bilik (28 Bilik)</option>
+              </select>
+              <button
+                type="button"
+                id="btn-add-1-5"
+                class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                + Tambah Penghuni
+              </button>
+              <button
+                type="button"
+                onclick="window.print()"
+                class="rounded-xl bg-amber-400 hover:bg-amber-300 text-[#081936] font-extrabold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                Cetak Rasmi
+              </button>
             </div>
           </div>
-        </div>
 
-        <!-- SUB-TAB 1.5: SENARAI PENGHUNI BILIK -->
-        <div id="subview-1.5" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <h2 class="text-xl font-extrabold text-[#081936]">Senarai Penghuni Bilik</h2>
-          <form id="room-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input id="room-code" type="text" required placeholder="No. / Nama Bilik (cth: Blok A - 01)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            <input id="room-count" type="number" min="0" required placeholder="Bil. Penghuni" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            <input id="room-remark" type="text" placeholder="Catatan Ketua Bilik / Kebersihan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            <button type="submit" class="rounded-xl bg-[#081936] text-white font-bold text-sm px-4 py-2.5">+ Tambah Bilik</button>
-          </form>
           <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-sm">
+            <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-[#081936] text-white text-xs uppercase">
-                  <th class="py-3 px-4">BILIK</th>
-                  <th class="py-3 px-4">JUMLAH PENGHUNI</th>
-                  <th class="py-3 px-4">CATATAN</th>
+                <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">BILIK</th>
+                  <th class="py-3.5 px-4 font-bold">NO. KATIL</th>
+                  <th class="py-3.5 px-4 font-bold">NAMA MURID</th>
+                  <th class="py-3.5 px-4 font-bold">KELAS</th>
+                  <th class="py-3.5 px-4 font-bold">SUKAN</th>
+                  <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
                 </tr>
               </thead>
-              <tbody id="room-tbody" class="divide-y divide-slate-200"></tbody>
+              <tbody id="tbody-1-5" class="divide-y divide-slate-200 text-sm"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- SUB-TAB 1.6: MENU MAKAN -->
-        <div id="subview-1.6" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <h2 class="text-xl font-extrabold text-[#081936]">Jadual Menu Makan Asrama</h2>
-          <form id="menu-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input id="menu-day" type="text" required placeholder="Hari / Tarikh (cth: Isnin)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            <input id="menu-meal" type="text" required placeholder="Sesi (cth: Makan Tengah Hari / Malam)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            <input id="menu-item" type="text" required placeholder="Menu Hidangan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-            <button type="submit" class="rounded-xl bg-[#081936] text-white font-bold text-sm px-4 py-2.5">+ Simpan Menu</button>
-          </form>
+        <!-- 1.6 MENU MAKAN -->
+        <div id="subview-1-6" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+                1.6 Jadual Menu Makanan Dewan Makan Asrama
+              </h2>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Pemakanan &amp; Diet Harian Atlet
+              </p>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center gap-2.5">
+              <select id="filter-1-6-week" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="Menu Minggu 1">Menu Minggu 1</option>
+                <option value="Menu Minggu 2">Menu Minggu 2</option>
+                <option value="Menu Minggu 3">Menu Minggu 3</option>
+                <option value="Menu Minggu 4">Menu Minggu 4</option>
+              </select>
+              <button
+                type="button"
+                id="btn-add-1-6"
+                class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                + Tambah Menu
+              </button>
+              <button
+                type="button"
+                onclick="window.print()"
+                class="rounded-xl bg-amber-400 hover:bg-amber-300 text-[#081936] font-extrabold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                Cetak Rasmi
+              </button>
+            </div>
+          </div>
+
           <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-sm">
+            <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-[#081936] text-white text-xs uppercase">
-                  <th class="py-3 px-4">HARI / TARIKH</th>
-                  <th class="py-3 px-4">SESI</th>
-                  <th class="py-3 px-4">MENU</th>
+                <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">HARI</th>
+                  <th class="py-3.5 px-4 font-bold">SARAPAN PAGI</th>
+                  <th class="py-3.5 px-4 font-bold">MINUM REHAT</th>
+                  <th class="py-3.5 px-4 font-bold">MAKAN TENGAH HARI</th>
+                  <th class="py-3.5 px-4 font-bold">MAKAN PETANG</th>
+                  <th class="py-3.5 px-4 font-bold">MINUM MALAM</th>
+                  <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
                 </tr>
               </thead>
-              <tbody id="menu-tbody" class="divide-y divide-slate-200"></tbody>
+              <tbody id="tbody-1-6" class="divide-y divide-slate-200 text-sm"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- MODUL LAIN (02 - 04) -->
+      <!-- MODUL 02 - 04 -->
       <div id="view-mod02" class="main-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <h2 class="text-xl font-extrabold text-[#081936]">Modul 02: Kepemimpinan &amp; Pengawas</h2>
         <p class="text-sm text-slate-600 mt-1">Pengurusan badan pengawas asrama, ketua bilik, dan sahsiah kepimpinan murid.</p>
@@ -409,36 +545,14 @@
     </main>
   </section>
 
-  <!-- MODAL TAMBAH / SUNTING JADUAL WARDEN -->
-  <div id="duty-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+  <!-- MODAL GENERIK TAMBAH / SUNTING MODUL 01 -->
+  <div id="crud-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 id="duty-modal-title" class="text-lg font-extrabold text-[#081936]">Tambah Jadual Bertugas Warden</h3>
-        <button type="button" id="btn-close-duty-modal" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+        <h3 id="crud-modal-title" class="text-lg font-extrabold text-[#081936]">Tambah Rekod</h3>
+        <button type="button" id="btn-close-crud" class="text-slate-400 hover:text-slate-700 font-bold text-xl">&times;</button>
       </div>
-      <form id="duty-form" class="space-y-3">
-        <input type="hidden" id="duty-edit-index" value="-1" />
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Tarikh / Hari</label>
-          <input id="duty-period" type="text" required placeholder="Contoh: 8 - 14 Dis 2026 (Selasa - Isnin)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Warden Bertugas</label>
-          <input id="duty-main" type="text" required placeholder="Contoh: Cikgu Kolan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Warden Standby</label>
-          <input id="duty-standby" type="text" required placeholder="Contoh: Cikgu Alexander" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Catatan / Pertukaran</label>
-          <input id="duty-note" type="text" placeholder="Contoh: - atau catatan tugasan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-        </div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" id="btn-cancel-duty" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#081936] text-white text-xs font-bold">Simpan Jadual</button>
-        </div>
-      </form>
+      <form id="crud-form" class="space-y-3"></form>
     </div>
   </div>
 
@@ -448,30 +562,38 @@
     const STAFF_KEY = 'smktj_step9_staff_ids_v1';
     const SESSION_KEY_STEP9 = 'smktj_active_session_step9_v1';
     const SESSION_KEY_ALT = 'smktj_active_session_v1';
-    const DUTY_KEY = 'smktj_asrama_jadual_warden_v1';
-    const SPOT_KEY = 'smktj_asrama_lawatan_v1';
-    const ROOM_KEY = 'smktj_asrama_penghuni_bilik_v1';
-    const MENU_KEY = 'smktj_asrama_menu_v1';
 
-    const DEFAULT_DUTIES = [
-      {
-        period: '17 - 23 Nov 2026 (Isnin - Ahad)',
-        warden: 'Cikgu Alexander',
-        standby: 'Cikgu Amy',
-        note: 'Sesi pagi sahaja pada 18 Nov.'
-      },
-      {
-        period: '24 - 30 Nov 2026 (Isnin - Ahad)',
-        warden: 'Cikgu Adlrin',
-        standby: 'Cikgu Shally',
-        note: '-'
-      },
-      {
-        period: '1 - 7 Dis 2026 (Selasa - Isnin)',
-        warden: 'Cikgu Amy',
-        standby: 'Cikgu Alexander',
-        note: 'Cuti umum pada 1 Dis.'
-      }
+    const KEY_1_1 = 'smktj_mod01_1_1_direktori_warden_v1';
+    const KEY_1_2 = 'smktj_mod01_1_2_jadual_warden_v1';
+    const KEY_1_3 = 'smktj_mod01_1_3_lawatan_mengejut_v1';
+    const KEY_1_4 = 'smktj_mod01_1_4_enrolmen_bilik_v1';
+    const KEY_1_5 = 'smktj_mod01_1_5_penghuni_bilik_v1';
+    const KEY_1_6 = 'smktj_mod01_1_6_menu_makan_v1';
+
+    const SEED_1_1 = [
+      { name: 'Cikgu Kolan', role: 'Ketua Warden', blockDuty: 'Semua Blok', phone: '013-8114520' }
+    ];
+
+    const SEED_1_2 = [
+      { period: '17 - 23 Nov 2026 (Isnin - Ahad)', warden: 'Cikgu Alexander', standby: 'Cikgu Amy', note: 'Sesi pagi sahaja pada 18 Nov.' },
+      { period: '24 - 30 Nov 2026 (Isnin - Ahad)', warden: 'Cikgu Adlrin', standby: 'Cikgu Shally', note: '-' },
+      { period: '1 - 7 Dis 2026 (Selasa - Isnin)', warden: 'Cikgu Amy', standby: 'Cikgu Alexander', note: 'Cuti umum pada 1 Dis.' }
+    ];
+
+    const SEED_1_3 = [
+      { datetime: '2026-11-14 11:15 MLM', room: 'Olimpik 1-6', officer: 'Cikgu Kolan', note: 'Semua atlet mematuhi peraturan.' }
+    ];
+
+    const SEED_1_4 = [
+      { block: 'Aspura', room: 'Olimpik 1', capacity: 18, occupants: 16 }
+    ];
+
+    const SEED_1_5 = [
+      { room: 'Olimpik 1', bed: 'Katil 01', name: 'Muhammad Amirul', form: 'Tingkatan 4', sport: 'Bola Sepak' }
+    ];
+
+    const SEED_1_6 = [
+      { week: 'Menu Minggu 1', day: 'Isnin', breakfast: 'Mee Hoon & Susu', morningSnack: 'Biskut & Teh O', lunch: 'Nasi Putih & Ayam Masak Merah', teaSnack: 'Kuih Muih & Sirap', supper: 'Roti Bun & Susu Suam' }
     ];
 
     const nativeSetItem = localStorage.setItem.bind(localStorage);
@@ -511,6 +633,20 @@
       }
     }
 
+    function loadList(key, seed) {
+      const raw = localStorage.getItem(key);
+      if (raw === null) {
+        nativeSetItem(key, JSON.stringify(seed));
+        return seed.slice();
+      }
+      const parsed = safeParse(raw, []);
+      return Array.isArray(parsed) ? parsed : [];
+    }
+
+    function saveList(key, list) {
+      localStorage.setItem(key, JSON.stringify(list));
+    }
+
     function extractAccounts() {
       const raw = safeParse(localStorage.getItem(STAFF_KEY), {});
       if (Array.isArray(raw)) return raw;
@@ -519,101 +655,397 @@
       return [];
     }
 
-    function getDuties() {
-      const raw = localStorage.getItem(DUTY_KEY);
-      if (raw === null) {
-        nativeSetItem(DUTY_KEY, JSON.stringify(DEFAULT_DUTIES));
-        return DEFAULT_DUTIES.slice();
-      }
-      const parsed = safeParse(raw, []);
-      return Array.isArray(parsed) ? parsed : [];
+    function cleanWardenName(rawName) {
+      return String(rawName || '')
+        .replace(/\s*\(ID\s*:[^)]+\)/gi, '')
+        .trim() || '-';
     }
 
-    function renderDuties() {
-      const weekFilter = document.getElementById('filter-week').value;
-      const monthFilter = document.getElementById('filter-month').value;
-      const allDuties = getDuties();
-
-      const weekSelect = document.getElementById('filter-week');
-      const currentWeekVal = weekSelect.value;
-      weekSelect.innerHTML = '<option value="all">Semua Minggu</option>';
-      allDuties.forEach((d, idx) => {
-        const opt = document.createElement('option');
-        opt.value = String(idx);
-        opt.textContent = d.period;
-        weekSelect.appendChild(opt);
-      });
-      if ([...weekSelect.options].some(o => o.value === currentWeekVal)) {
-        weekSelect.value = currentWeekVal;
-      }
-
-      const filtered = allDuties
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ item, idx }) => {
-          const matchWeek = weekFilter === 'all' || String(idx) === weekFilter;
-          const matchMonth = monthFilter === 'all' || String(item.period || '').toLowerCase().includes(monthFilter.toLowerCase());
-          return matchWeek && matchMonth;
-        });
-
-      const tbody = document.getElementById('duty-table-body');
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-400">Tiada rekod jadual sepadan dengan penapis.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(({ item, idx }) => `
-        <tr class="hover:bg-slate-50/80">
-          <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.period || '-'}</td>
-          <td class="py-4 px-4 font-bold text-[#15459c]">${item.warden || '-'}</td>
-          <td class="py-4 px-4 text-slate-700">${item.standby || '-'}</td>
-          <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
-          <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
-            <button type="button" onclick="window.__editDuty(${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">
-              Sunting
-            </button>
-            <button type="button" onclick="window.__deleteDuty(${idx})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition">
-              Padam
-            </button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function renderSubModules() {
-      const accounts = extractAccounts();
-      const duties = getDuties();
-      const spots = safeParse(localStorage.getItem(SPOT_KEY), []);
-      const rooms = safeParse(localStorage.getItem(ROOM_KEY), []);
-      const menus = safeParse(localStorage.getItem(MENU_KEY), []);
-
-      document.getElementById('dash-duty-count').textContent = duties.length;
-      document.getElementById('dash-spot-count').textContent = Array.isArray(spots) ? spots.length : 0;
-      document.getElementById('dash-room-count').textContent = Array.isArray(rooms) ? rooms.length : 0;
-      document.getElementById('dash-staff-count').textContent = accounts.length;
-
-      document.getElementById('staff-list-body').innerHTML = accounts.length
-        ? accounts.map(acc => `
-            <tr>
-              <td class="py-3 px-4 font-mono font-bold">${acc.id || '-'}</td>
-              <td class="py-3 px-4 font-bold text-slate-900">${acc.name || acc.username || '-'}</td>
-              <td class="py-3 px-4 text-slate-700">${acc.role || acc.jawatan || 'Staf Asrama'}</td>
-              <td class="py-3 px-4 text-xs text-slate-500">${Array.isArray(acc.ids) ? acc.ids.join(', ') : '-'}</td>
+    function render1_1() {
+      const list = loadList(KEY_1_1, SEED_1_1);
+      document.getElementById('tbody-1-1').innerHTML = list.length
+        ? list.map((item, idx) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 text-slate-700 font-semibold">${idx + 1}</td>
+              <td class="py-4 px-4 font-extrabold text-slate-900">${cleanWardenName(item.name)}</td>
+              <td class="py-4 px-4 text-slate-800">${item.role || '-'}</td>
+              <td class="py-4 px-4 text-slate-800">${item.blockDuty || '-'}</td>
+              <td class="py-4 px-4 text-slate-800">${item.phone || '-'}</td>
+              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                <button type="button" onclick="window.__openModal('1.1', ${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">Sunting</button>
+                <button type="button" onclick="window.__deleteItem('1.1', ${idx})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition">Padam</button>
+              </td>
             </tr>
           `).join('')
-        : `<tr><td colspan="4" class="py-5 px-4 text-center text-slate-400">Tiada rekod staf dimuatkan.</td></tr>`;
-
-      document.getElementById('spotcheck-tbody').innerHTML = (Array.isArray(spots) && spots.length)
-        ? spots.map(s => `<tr><td class="py-3 px-4">${s.date || '-'}</td><td class="py-3 px-4 font-bold">${s.area || '-'}</td><td class="py-3 px-4">${s.note || '-'}</td></tr>`).join('')
-        : `<tr><td colspan="3" class="py-5 px-4 text-center text-slate-400">Belum ada rekod lawatan mengejut.</td></tr>`;
-
-      document.getElementById('room-tbody').innerHTML = (Array.isArray(rooms) && rooms.length)
-        ? rooms.map(r => `<tr><td class="py-3 px-4 font-bold">${r.code || '-'}</td><td class="py-3 px-4">${r.count ?? 0}</td><td class="py-3 px-4">${r.remark || '-'}</td></tr>`).join('')
-        : `<tr><td colspan="3" class="py-5 px-4 text-center text-slate-400">Belum ada senarai penghuni bilik.</td></tr>`;
-
-      document.getElementById('menu-tbody').innerHTML = (Array.isArray(menus) && menus.length)
-        ? menus.map(m => `<tr><td class="py-3 px-4 font-bold">${m.day || '-'}</td><td class="py-3 px-4">${m.meal || '-'}</td><td class="py-3 px-4">${m.item || '-'}</td></tr>`).join('')
-        : `<tr><td colspan="3" class="py-5 px-4 text-center text-slate-400">Belum ada jadual menu makan.</td></tr>`;
+        : `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Tiada rekod direktori staf &amp; warden.</td></tr>`;
     }
+
+    function render1_2() {
+      const all = loadList(KEY_1_2, SEED_1_2);
+      const weekSel = document.getElementById('filter-1-2-week');
+      const prevWeek = weekSel.value;
+      weekSel.innerHTML = '<option value="all">Semua Minggu</option>';
+      all.forEach((d, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = d.period;
+        weekSel.appendChild(opt);
+      });
+      if ([...weekSel.options].some(o => o.value === prevWeek)) weekSel.value = prevWeek;
+
+      const weekVal = weekSel.value;
+      const monthVal = document.getElementById('filter-1-2-month').value;
+
+      const rows = all
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item, idx }) => {
+          const okWeek = weekVal === 'all' || String(idx) === weekVal;
+          const okMonth = monthVal === 'all' || String(item.period || '').toLowerCase().includes(monthVal.toLowerCase());
+          return okWeek && okMonth;
+        });
+
+      document.getElementById('tbody-1-2').innerHTML = rows.length
+        ? rows.map(({ item, idx }) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.period || '-'}</td>
+              <td class="py-4 px-4 font-bold text-[#15459c]">${item.warden || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.standby || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
+              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                <button type="button" onclick="window.__openModal('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">Sunting</button>
+                <button type="button" onclick="window.__deleteItem('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition">Padam</button>
+              </td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-400">Tiada rekod jadual ditemui.</td></tr>`;
+    }
+
+    function render1_3() {
+      const all = loadList(KEY_1_3, SEED_1_3);
+      document.getElementById('tbody-1-3').innerHTML = all.length
+        ? all.map((item, idx) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.datetime || '-'}</td>
+              <td class="py-4 px-4 text-slate-800 font-medium">${item.room || '-'}</td>
+              <td class="py-4 px-4 text-slate-800">${item.officer || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
+              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                <button type="button" onclick="window.__openModal('1.3', ${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">Sunting</button>
+                <button type="button" onclick="window.__deleteItem('1.3', ${idx})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition">Padam</button>
+              </td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-400">Tiada rekod lawatan mengejut.</td></tr>`;
+    }
+
+    function render1_4() {
+      const all = loadList(KEY_1_4, SEED_1_4);
+      document.getElementById('tbody-1-4').innerHTML = all.length
+        ? all.map((item, idx) => {
+            const cap = Number(item.capacity || 0);
+            const occ = Number(item.occupants || 0);
+            const vac = Math.max(0, cap - occ);
+            return `
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-4 px-4 whitespace-nowrap">
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">${item.block || 'Aspura'}</span>
+                </td>
+                <td class="py-4 px-4 font-extrabold text-slate-900">${item.room || '-'}</td>
+                <td class="py-4 px-4 text-slate-800">${cap}</td>
+                <td class="py-4 px-4 text-slate-800">${occ}</td>
+                <td class="py-4 px-4 font-extrabold text-emerald-700">${vac} Kosong</td>
+                <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                  <button type="button" onclick="window.__openModal('1.4', ${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">Sunting</button>
+                  <button type="button" onclick="window.__deleteItem('1.4', ${idx})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition">Padam</button>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Tiada rekod enrolmen bilik.</td></tr>`;
+    }
+
+    function render1_5() {
+      const all = loadList(KEY_1_5, SEED_1_5);
+      const roomSel = document.getElementById('filter-1-5-room');
+      const prevRoom = roomSel.value;
+      const uniqueRooms = [...new Set(all.map(r => r.room).filter(Boolean))];
+      roomSel.innerHTML = '<option value="all">Semua Bilik (28 Bilik)</option>';
+      uniqueRooms.forEach(rm => {
+        const opt = document.createElement('option');
+        opt.value = rm;
+        opt.textContent = rm;
+        roomSel.appendChild(opt);
+      });
+      if ([...roomSel.options].some(o => o.value === prevRoom)) roomSel.value = prevRoom;
+
+      const selectedRoom = roomSel.value;
+      const rows = all
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => selectedRoom === 'all' || item.room === selectedRoom);
+
+      document.getElementById('tbody-1-5').innerHTML = rows.length
+        ? rows.map(({ item, idx }) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 font-extrabold text-slate-900">${item.room || '-'}</td>
+              <td class="py-4 px-4 font-bold text-[#15459c]">${item.bed || '-'}</td>
+              <td class="py-4 px-4 text-slate-800">${item.name || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.form || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.sport || '-'}</td>
+              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                <button type="button" onclick="window.__openModal('1.5', ${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">Sunting</button>
+                <button type="button" onclick="window.__deleteItem('1.5', ${idx})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition">Padam</button>
+              </td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Tiada rekod penghuni bilik.</td></tr>`;
+    }
+
+    function render1_6() {
+      const all = loadList(KEY_1_6, SEED_1_6);
+      const weekVal = document.getElementById('filter-1-6-week').value;
+      const rows = all
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => (item.week || 'Menu Minggu 1') === weekVal);
+
+      document.getElementById('tbody-1-6').innerHTML = rows.length
+        ? rows.map(({ item, idx }) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.day || '-'}</td>
+              <td class="py-4 px-4 text-slate-800">${item.breakfast || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.morningSnack || '-'}</td>
+              <td class="py-4 px-4 text-slate-800">${item.lunch || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.teaSnack || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.supper || '-'}</td>
+              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                <button type="button" onclick="window.__openModal('1.6', ${idx})" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">Sunting</button>
+                <button type="button" onclick="window.__deleteItem('1.6', ${idx})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition">Padam</button>
+              </td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="7" class="py-6 px-4 text-center text-slate-400">Tiada menu untuk ${weekVal}.</td></tr>`;
+    }
+
+    function renderAllMod01() {
+      render1_1();
+      render1_2();
+      render1_3();
+      render1_4();
+      render1_5();
+      render1_6();
+
+      document.getElementById('stat-staff').textContent = loadList(KEY_1_1, SEED_1_1).length;
+      document.getElementById('stat-duty').textContent = loadList(KEY_1_2, SEED_1_2).length;
+      document.getElementById('stat-spot').textContent = loadList(KEY_1_3, SEED_1_3).length;
+      document.getElementById('stat-enrol').textContent = loadList(KEY_1_4, SEED_1_4).length;
+      document.getElementById('stat-resident').textContent = loadList(KEY_1_5, SEED_1_5).length;
+      document.getElementById('stat-menu').textContent = loadList(KEY_1_6, SEED_1_6).length;
+    }
+
+    const MODAL_SCHEMAS = {
+      '1.1': {
+        key: KEY_1_1,
+        seed: SEED_1_1,
+        addTitle: 'Tambah Staf & Warden Asrama',
+        editTitle: 'Sunting Maklumat Staf & Warden',
+        fields: [
+          { name: 'name', label: 'Nama Warden', placeholder: 'Contoh: Cikgu Kolan', required: true },
+          { name: 'role', label: 'Jawatan', placeholder: 'Contoh: Ketua Warden', required: true },
+          { name: 'blockDuty', label: 'Blok / Tugas', placeholder: 'Contoh: Semua Blok / Blok Aspura', required: true },
+          { name: 'phone', label: 'No. Telefon', placeholder: 'Contoh: 013-8114520', required: true }
+        ]
+      },
+      '1.2': {
+        key: KEY_1_2,
+        seed: SEED_1_2,
+        addTitle: 'Tambah Jadual Bertugas Warden',
+        editTitle: 'Sunting Jadual Bertugas Warden',
+        fields: [
+          { name: 'period', label: 'Tarikh / Hari', placeholder: 'Contoh: 8 - 14 Dis 2026 (Selasa - Isnin)', required: true },
+          { name: 'warden', label: 'Warden Bertugas', placeholder: 'Contoh: Cikgu Kolan', required: true },
+          { name: 'standby', label: 'Warden Standby', placeholder: 'Contoh: Cikgu Alexander', required: true },
+          { name: 'note', label: 'Catatan / Pertukaran', placeholder: 'Contoh: -', required: false }
+        ]
+      },
+      '1.3': {
+        key: KEY_1_3,
+        seed: SEED_1_3,
+        addTitle: 'Tambah Rekod Lawatan Mengejut',
+        editTitle: 'Sunting Rekod Lawatan Mengejut',
+        fields: [
+          { name: 'datetime', label: 'Tarikh & Masa', placeholder: 'Contoh: 2026-12-06 10:30 MLM', required: true },
+          { name: 'room', label: 'Bilik / Blok', placeholder: 'Contoh: Olimpik 1-6', required: true },
+          { name: 'officer', label: 'Pegawai', placeholder: 'Contoh: Cikgu Kolan', required: true },
+          { name: 'note', label: 'Catatan', placeholder: 'Contoh: Semua atlet mematuhi peraturan.', required: true }
+        ]
+      },
+      '1.4': {
+        key: KEY_1_4,
+        seed: SEED_1_4,
+        addTitle: 'Tambah Enrolmen Bilik Asrama',
+        editTitle: 'Sunting Enrolmen Bilik Asrama',
+        fields: [
+          { name: 'block', label: 'Blok', placeholder: 'Aspura atau Aspuri', required: true },
+          { name: 'room', label: 'Bilik', placeholder: 'Contoh: Olimpik 1', required: true },
+          { name: 'capacity', label: 'Kapasiti', type: 'number', placeholder: '18', required: true },
+          { name: 'occupants', label: 'Penghuni', type: 'number', placeholder: '16', required: true }
+        ]
+      },
+      '1.5': {
+        key: KEY_1_5,
+        seed: SEED_1_5,
+        addTitle: 'Tambah Penghuni Bilik',
+        editTitle: 'Sunting Penghuni Bilik',
+        fields: [
+          { name: 'room', label: 'Bilik', placeholder: 'Contoh: Olimpik 1', required: true },
+          { name: 'bed', label: 'No. Katil', placeholder: 'Contoh: Katil 01', required: true },
+          { name: 'name', label: 'Nama Murid', placeholder: 'Contoh: Muhammad Amirul', required: true },
+          { name: 'form', label: 'Kelas', placeholder: 'Contoh: Tingkatan 4', required: true },
+          { name: 'sport', label: 'Sukan', placeholder: 'Contoh: Bola Sepak', required: true }
+        ]
+      },
+      '1.6': {
+        key: KEY_1_6,
+        seed: SEED_1_6,
+        addTitle: 'Tambah Jadual Menu Makanan',
+        editTitle: 'Sunting Jadual Menu Makanan',
+        fields: [
+          { name: 'week', label: 'Minggu Menu', placeholder: 'Menu Minggu 1', required: true },
+          { name: 'day', label: 'Hari', placeholder: 'Contoh: Isnin', required: true },
+          { name: 'breakfast', label: 'Sarapan Pagi', placeholder: 'Contoh: Mee Hoon & Susu', required: true },
+          { name: 'morningSnack', label: 'Minum Rehat', placeholder: 'Contoh: Biskut & Teh O', required: true },
+          { name: 'lunch', label: 'Makan Tengah Hari', placeholder: 'Contoh: Nasi Putih & Ayam Masak Merah', required: true },
+          { name: 'teaSnack', label: 'Makan Petang', placeholder: 'Contoh: Kuih Muih & Sirap', required: true },
+          { name: 'supper', label: 'Minum Malam', placeholder: 'Contoh: Roti Bun & Susu Suam', required: true }
+        ]
+      }
+    };
+
+    let activeModalSub = '1.1';
+    let activeEditIdx = -1;
+
+    window.__openModal = function (sub, index) {
+      const schema = MODAL_SCHEMAS[sub];
+      if (!schema) return;
+      activeModalSub = sub;
+      activeEditIdx = index;
+
+      const list = loadList(schema.key, schema.seed);
+      const current = index >= 0 && list[index] ? list[index] : {};
+
+      document.getElementById('crud-modal-title').textContent = index >= 0 ? schema.editTitle : schema.addTitle;
+      const formEl = document.getElementById('crud-form');
+
+      formEl.innerHTML = schema.fields.map(f => {
+        let val = current[f.name] ?? (f.name === 'week' ? document.getElementById('filter-1-6-week').value : '');
+        if (sub === '1.1' && f.name === 'name' && val) val = cleanWardenName(val);
+        return `
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">${f.label}</label>
+            <input
+              name="${f.name}"
+              type="${f.type || 'text'}"
+              ${f.required ? 'required' : ''}
+              value="${String(val).replace(/"/g, '&quot;')}"
+              placeholder="${f.placeholder || ''}"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+            />
+          </div>
+        `;
+      }).join('') + `
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" id="btn-cancel-crud" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#081936] text-white text-xs font-bold">Simpan</button>
+        </div>
+      `;
+
+      document.getElementById('btn-cancel-crud').addEventListener('click', () => {
+        document.getElementById('crud-modal').classList.add('hidden');
+      });
+
+      document.getElementById('crud-modal').classList.remove('hidden');
+    };
+
+    window.__deleteItem = function (sub, index) {
+      const schema = MODAL_SCHEMAS[sub];
+      if (!schema) return;
+      const list = loadList(schema.key, schema.seed);
+      if (!list[index]) return;
+      list.splice(index, 1);
+      saveList(schema.key, list);
+      renderAllMod01();
+    };
+
+    document.getElementById('btn-close-crud').addEventListener('click', () => {
+      document.getElementById('crud-modal').classList.add('hidden');
+    });
+
+    document.getElementById('crud-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const schema = MODAL_SCHEMAS[activeModalSub];
+      if (!schema) return;
+
+      const formData = new FormData(e.target);
+      const entry = {};
+      schema.fields.forEach(f => {
+        const raw = formData.get(f.name);
+        if (f.type === 'number') {
+          entry[f.name] = Number(raw || 0);
+        } else {
+          let cleaned = String(raw || '').trim() || '-';
+          if (activeModalSub === '1.1' && f.name === 'name') {
+            cleaned = cleanWardenName(cleaned);
+          }
+          entry[f.name] = cleaned;
+        }
+      });
+
+      const list = loadList(schema.key, schema.seed);
+      if (activeEditIdx >= 0 && list[activeEditIdx]) list[activeEditIdx] = entry;
+      else list.push(entry);
+
+      saveList(schema.key, list);
+      document.getElementById('crud-modal').classList.add('hidden');
+      renderAllMod01();
+    });
+
+    document.getElementById('btn-add-1-1').addEventListener('click', () => window.__openModal('1.1', -1));
+    document.getElementById('btn-add-1-2').addEventListener('click', () => window.__openModal('1.2', -1));
+    document.getElementById('btn-add-1-3').addEventListener('click', () => window.__openModal('1.3', -1));
+    document.getElementById('btn-add-1-4').addEventListener('click', () => window.__openModal('1.4', -1));
+    document.getElementById('btn-add-1-5').addEventListener('click', () => window.__openModal('1.5', -1));
+    document.getElementById('btn-add-1-6').addEventListener('click', () => window.__openModal('1.6', -1));
+
+    document.getElementById('filter-1-2-week').addEventListener('change', render1_2);
+    document.getElementById('filter-1-2-month').addEventListener('change', render1_2);
+    document.getElementById('filter-1-5-room').addEventListener('change', render1_5);
+    document.getElementById('filter-1-6-week').addEventListener('change', render1_6);
+
+    document.querySelectorAll('.main-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.mainTab;
+        document.querySelectorAll('.main-tab-btn').forEach(b => {
+          b.className = 'main-tab-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-800 hover:bg-slate-200';
+        });
+        btn.className = 'main-tab-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-[#081936] text-white shadow';
+
+        document.querySelectorAll('.main-view').forEach(v => v.classList.add('hidden'));
+        document.getElementById('view-' + target).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.subtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sub = btn.dataset.subtab;
+        document.querySelectorAll('.subtab-btn').forEach(b => {
+          b.className = 'subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50';
+        });
+        btn.className = 'subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#081936] text-white shadow';
+
+        document.querySelectorAll('.subtab-view').forEach(sv => sv.classList.add('hidden'));
+        const targetEl = document.getElementById('subview-' + sub.replace('.', '-'));
+        if (targetEl) targetEl.classList.remove('hidden');
+      });
+    });
 
     function getActiveSession() {
       return safeParse(localStorage.getItem(SESSION_KEY_STEP9), null) ||
@@ -633,8 +1065,7 @@
         const roleText = session.role || 'Warden / Staf';
         document.getElementById('header-user-name').textContent = displayName;
         document.getElementById('header-user-role').textContent = rawId ? `${roleText} (${rawId})` : roleText;
-        renderDuties();
-        renderSubModules();
+        renderAllMod01();
       } else {
         appView.classList.add('hidden');
         loginView.classList.remove('hidden');
@@ -663,8 +1094,7 @@
           const masa = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
           if (statusEl) statusEl.textContent = `Data awan dikemas kini (${masa})`;
           if (syncLabel) syncLabel.textContent = `Kemaskini awan terakhir: ${masa}`;
-          renderDuties();
-          renderSubModules();
+          renderAllMod01();
         }
       } catch (err) {
         isApplyingCloud = false;
@@ -672,131 +1102,6 @@
         console.warn('Gagal tarik data awan:', err);
       }
     }
-
-    window.__editDuty = function (index) {
-      const duties = getDuties();
-      const item = duties[index];
-      if (!item) return;
-      document.getElementById('duty-modal-title').textContent = 'Sunting Jadual Bertugas Warden';
-      document.getElementById('duty-edit-index').value = String(index);
-      document.getElementById('duty-period').value = item.period || '';
-      document.getElementById('duty-main').value = item.warden || '';
-      document.getElementById('duty-standby').value = item.standby || '';
-      document.getElementById('duty-note').value = item.note || '';
-      document.getElementById('duty-modal').classList.remove('hidden');
-    };
-
-    window.__deleteDuty = function (index) {
-      const duties = getDuties();
-      if (!duties[index]) return;
-      duties.splice(index, 1);
-      localStorage.setItem(DUTY_KEY, JSON.stringify(duties));
-      renderDuties();
-      renderSubModules();
-    };
-
-    document.getElementById('btn-open-duty-modal').addEventListener('click', () => {
-      document.getElementById('duty-modal-title').textContent = 'Tambah Jadual Bertugas Warden';
-      document.getElementById('duty-edit-index').value = '-1';
-      document.getElementById('duty-form').reset();
-      document.getElementById('duty-modal').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-close-duty-modal').addEventListener('click', () => {
-      document.getElementById('duty-modal').classList.add('hidden');
-    });
-    document.getElementById('btn-cancel-duty').addEventListener('click', () => {
-      document.getElementById('duty-modal').classList.add('hidden');
-    });
-
-    document.getElementById('duty-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const idx = Number(document.getElementById('duty-edit-index').value);
-      const duties = getDuties();
-      const entry = {
-        period: document.getElementById('duty-period').value.trim(),
-        warden: document.getElementById('duty-main').value.trim(),
-        standby: document.getElementById('duty-standby').value.trim(),
-        note: document.getElementById('duty-note').value.trim() || '-'
-      };
-      if (idx >= 0 && duties[idx]) duties[idx] = entry;
-      else duties.push(entry);
-
-      localStorage.setItem(DUTY_KEY, JSON.stringify(duties));
-      document.getElementById('duty-modal').classList.add('hidden');
-      renderDuties();
-      renderSubModules();
-    });
-
-    document.getElementById('filter-week').addEventListener('change', renderDuties);
-    document.getElementById('filter-month').addEventListener('change', renderDuties);
-    document.getElementById('btn-print-official').addEventListener('click', () => window.print());
-
-    document.querySelectorAll('.main-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.mainTab;
-        document.querySelectorAll('.main-tab-btn').forEach(b => {
-          b.className = 'main-tab-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 text-slate-800 hover:bg-slate-200';
-        });
-        btn.className = 'main-tab-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-[#081936] text-white shadow';
-
-        document.querySelectorAll('.main-view').forEach(v => v.classList.add('hidden'));
-        document.getElementById('view-' + target).classList.remove('hidden');
-      });
-    });
-
-    document.querySelectorAll('.subtab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const sub = btn.dataset.subtab;
-        document.querySelectorAll('.subtab-btn').forEach(b => {
-          b.className = 'subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50';
-        });
-        btn.className = 'subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#081936] text-white shadow';
-
-        document.querySelectorAll('.subtab-view').forEach(sv => sv.classList.add('hidden'));
-        const el = document.getElementById('subview-' + sub);
-        if (el) el.classList.remove('hidden');
-      });
-    });
-
-    document.getElementById('spotcheck-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const list = safeParse(localStorage.getItem(SPOT_KEY), []);
-      list.unshift({
-        date: document.getElementById('spot-date').value,
-        area: document.getElementById('spot-area').value.trim(),
-        note: document.getElementById('spot-note').value.trim()
-      });
-      localStorage.setItem(SPOT_KEY, JSON.stringify(list));
-      e.target.reset();
-      renderSubModules();
-    });
-
-    document.getElementById('room-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const list = safeParse(localStorage.getItem(ROOM_KEY), []);
-      list.unshift({
-        code: document.getElementById('room-code').value.trim(),
-        count: Number(document.getElementById('room-count').value || 0),
-        remark: document.getElementById('room-remark').value.trim() || '-'
-      });
-      localStorage.setItem(ROOM_KEY, JSON.stringify(list));
-      e.target.reset();
-      renderSubModules();
-    });
-
-    document.getElementById('menu-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const list = safeParse(localStorage.getItem(MENU_KEY), []);
-      list.unshift({
-        day: document.getElementById('menu-day').value.trim(),
-        meal: document.getElementById('menu-meal').value.trim(),
-        item: document.getElementById('menu-item').value.trim()
-      });
-      localStorage.setItem(MENU_KEY, JSON.stringify(list));
-      e.target.reset();
-      renderSubModules();
-    });
 
     document.getElementById('toggle-pass-btn').addEventListener('click', () => {
       const input = document.getElementById('login-pass');
