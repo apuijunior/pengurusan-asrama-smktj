@@ -1777,7 +1777,46 @@
           { name: 'atmosphere', label: 'Suasana Prep', placeholder: 'Contoh: Sangat Tenang & Fokus', required: true },
           { name: 'note', label: 'Catatan Warden', placeholder: 'Contoh: Semua blok patuh waktu belajar malam.', required: true }
         ]
-      }
+      },
+      '4.1': {
+      key: KEY_4_1,
+      seed: SEED_4_1,
+      addTitle: 'Lapor Kerosakan Asrama',
+      editTitle: 'Sunting Aduan Kerosakan Asrama',
+      fields: [
+        { name: 'date', label: 'Tarikh', placeholder: 'Contoh: 16 Nov 2026', required: true },
+        { name: 'location', label: 'Lokasi / Bilik', placeholder: 'Contoh: Olimpik 2', required: true },
+        { name: 'issue', label: 'Jenis Kerosakan', placeholder: 'Contoh: Kipas siling rosak', required: true },
+        { name: 'reporter', label: 'Pengadu', placeholder: 'Contoh: Muhammad Hafiz', required: true },
+        { name: 'status', label: 'Status', placeholder: 'Contoh: Dalam Tindakan', required: true }
+      ]
+    },
+    '4.2': {
+      key: KEY_4_2,
+      seed: SEED_4_2,
+      addTitle: 'Rekod Kes Kecemasan / Disiplin Khas',
+      editTitle: 'Sunting Rekod Kes Kecemasan / Disiplin Khas',
+      fields: [
+        { name: 'datetime', label: 'Tarikh & Masa', placeholder: 'Contoh: 12 Okt 2026 (Malam)', required: true },
+        { name: 'athleteClass', label: 'Nama Atlet & Kelas', placeholder: 'Contoh: Mohd Irfan (4O3)', required: true },
+        { name: 'sport', label: 'Sukan', placeholder: 'Contoh: Bola Sepak', required: true },
+        { name: 'caseType', label: 'Jenis Kes', placeholder: 'Contoh: Kecederaan buku lali', required: true },
+        { name: 'wardenAction', label: 'Tindakan Warden', placeholder: 'Contoh: Rawatan ais & rujuk klinik', required: true }
+      ]
+    },
+    '4.3': {
+      key: KEY_4_3,
+      seed: SEED_4_3,
+      addTitle: 'Tambah Talian Kecemasan',
+      editTitle: 'Sunting Talian Kecemasan',
+      fields: [
+        { name: 'badge', label: 'Kategori / Label', placeholder: 'Contoh: KECEMASAN', required: true },
+        { name: 'title', label: 'Nama Agensi / Jawatan', placeholder: 'Contoh: Hospital Umum Sarawak', required: true },
+        { name: 'subtitle', label: 'Lokasi / Catatan', placeholder: 'Contoh: Kuching', required: false },
+        { name: 'phone', label: 'No. Telefon', placeholder: 'Contoh: 082-276666', required: true },
+        { name: 'hours', label: 'Waktu Operasi', placeholder: 'Contoh: 24 Jam', required: true }
+      ]
+    }
     };
 
     let activeModalSub = '3.1';
