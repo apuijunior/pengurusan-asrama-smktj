@@ -13,13 +13,6 @@
     .login-bg {
       background: radial-gradient(circle at 20% 20%, #0f294a 0%, #08182e 55%, #063d3b 100%);
     }
-    .tab-scroll::-webkit-scrollbar {
-      height: 6px;
-    }
-    .tab-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; color: #0f172a !important; }
@@ -35,12 +28,12 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#f4f6f9] text-slate-900">
+<body class="min-h-screen bg-slate-100 text-slate-900">
 
-  <!-- SKRIN LOG MASUK -->
+  <!-- SKRIN LOG MASUK (GAYA GAMBAR PERTAMA) -->
   <section id="login-view" class="login-bg min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl bg-white">
-      <div class="bg-[#0b1c33] text-white px-7 pt-7 pb-6">
+      <div class="bg-[#0b1c33] text-white px-7 pt-7 pb-6 relative">
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="text-[11px] font-extrabold tracking-wider uppercase text-amber-400 leading-snug">
@@ -120,293 +113,126 @@
     </div>
   </section>
 
-  <!-- PAPARAN UTAMA SISTEM -->
+  <!-- PAPARAN UTAMA SISTEM SELEPAS LOG MASUK -->
   <section id="app-view" class="hidden min-h-screen flex flex-col">
-    <!-- TOP HEADER -->
-    <header class="no-print bg-[#071833] text-white border-b border-slate-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3.5">
-          <img src="photo_2026-11-17_18-36-09.jpg" alt="Logo SMK Tabuan Jaya" class="w-12 h-12 rounded-full object-cover bg-white border-2 border-amber-400 shrink-0" />
+    <header class="no-print bg-[#0b1c33] text-white border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400 text-[#0b1c33] font-extrabold flex items-center justify-center text-sm">
+            TJ
+          </div>
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold tracking-wide uppercase leading-tight">
-              SISTEM PENGURUSAN ASRAMA
-            </h2>
-            <p class="text-xs text-amber-300/95 font-medium mt-0.5">
-              SMK Tabuan Jaya, Kuching • &ldquo;Bersatu Hati, Melangkah Pasti, Menjulang Prestasi&rdquo;
+            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+              KEMENTERIAN PENDIDIKAN MALAYSIA • SSN SARAWAK • SESI 2026
             </p>
+            <h2 class="text-base sm:text-lg font-extrabold leading-tight">
+              Sistem Pengurusan Asrama SMK Tabuan Jaya
+            </h2>
+            <p id="active-user-label" class="text-xs text-slate-300"></p>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
             id="btn-sync-cloud"
-            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition"
+            class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
           >
             Sync Awan
           </button>
           <button
             type="button"
             id="btn-print-module"
-            class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#071833] text-xs font-bold transition"
+            class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#0b1c33] text-xs font-bold transition"
           >
-            Cetak
+            Cetak Modul Ini
           </button>
-          <div class="flex items-center gap-3 bg-[#11274a] border border-slate-700/80 rounded-2xl px-3.5 py-2">
-            <div class="text-right leading-tight">
-              <p id="header-user-name" class="text-xs sm:text-sm font-extrabold text-amber-400">Cikgu Kolan</p>
-              <p id="header-user-role" class="text-[11px] text-slate-300">Ketua Warden (KW01)</p>
-            </div>
-            <button
-              type="button"
-              id="btn-logout"
-              class="px-3.5 py-2 rounded-xl bg-[#ef233c] hover:bg-rose-600 text-white text-xs font-bold transition"
-            >
-              Log Keluar
-            </button>
-          </div>
+          <button
+            type="button"
+            id="btn-logout"
+            class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+          >
+            Logout
+          </button>
         </div>
       </div>
+
+      <!-- NAVIGASI MODUL -->
+      <nav class="max-w-7xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
+        <button data-tab="dashboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-amber-400 text-[#0b1c33]">
+          00 Ringkasan
+        </button>
+        <button data-tab="jadual" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-slate-800 text-slate-200 hover:bg-slate-700">
+          01 Organisasi &amp; Jadual
+        </button>
+        <button data-tab="penghuni" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-slate-800 text-slate-200 hover:bg-slate-700">
+          02 Bilik &amp; Penghuni
+        </button>
+        <button data-tab="laporan" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-slate-800 text-slate-200 hover:bg-slate-700">
+          03 Laporan &amp; Aduan
+        </button>
+        <button data-tab="staf" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-slate-800 text-slate-200 hover:bg-slate-700">
+          04 Akaun Staf &amp; Data
+        </button>
+      </nav>
     </header>
 
-    <!-- SUB-BAR NAVIGASI MODUL -->
-    <div class="no-print bg-white border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-2.5">
-        <nav class="tab-scroll flex items-center gap-2.5 overflow-x-auto pb-1.5">
-          <button data-tab="dashboard" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-[#071833] text-white shadow-sm">
-            Papan Pemuka
-          </button>
-          <button data-tab="mod01" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Modul 01: Pentadbiran &amp; Enrolmen
-          </button>
-          <button data-tab="mod02" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Modul 02: Kepimpinan &amp; Pengawas
-          </button>
-          <button data-tab="mod03" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Modul 03: Harian, Roll Call, Kesihatan &amp; Prep
-          </button>
-          <button data-tab="mod04" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Modul 04: Aduan, Kerosakan &amp; Data
-          </button>
-        </nav>
-      </div>
-    </div>
-
-    <!-- KANDUNGAN UTAMA -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-
-      <!-- PAPAN PEMUKA -->
-      <div id="panel-dashboard" class="module-panel print-sheet space-y-6">
-        <!-- 4 KAD METRIK UTAMA -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <!-- Kad 1: Enrolmen Semasa Atlet -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                ENROLMEN SEMASA ATLET
-              </p>
-              <p id="kpi-enrolmen" class="text-3xl font-extrabold text-slate-900 mt-2">364 / 412</p>
-              <p id="kpi-enrolmen-pct" class="text-xs font-bold text-emerald-600 mt-1.5">88.3% Kapasiti Terisi</p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Kad 2: Warden Bertugas Hari Ini -->
-          <div class="bg-white rounded-2xl border-2 border-amber-400 p-5 shadow-sm flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                WARDEN BERTUGAS HARI INI
-              </p>
-              <p id="kpi-warden-1" class="text-lg font-extrabold text-slate-900 mt-2 leading-snug">Cikgu Aldrin (Aspura)</p>
-              <p id="kpi-warden-2" class="text-xs font-bold text-amber-600 mt-1">Puan Norrizan (Aspuri)</p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Kad 3: Struktur Bilik & Blok -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                STRUKTUR BILIK &amp; BLOK
-              </p>
-              <p id="kpi-rooms" class="text-3xl font-extrabold text-slate-900 mt-2">28 Bilik</p>
-              <p id="kpi-rooms-sub" class="text-xs font-medium text-slate-500 mt-1.5">12 Aspura • 16 Aspuri</p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Kad 4: Aduan Kerosakan Aktif -->
-          <div class="bg-white rounded-2xl border-2 border-rose-400 p-5 shadow-sm flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                ADUAN KEROSAKAN AKTIF
-              </p>
-              <p id="kpi-complaints" class="text-3xl font-extrabold text-slate-900 mt-2">1 Kes</p>
-              <p class="text-xs font-bold text-rose-600 mt-1.5">Perlu Tindakan Penyelenggaraan</p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- BAHAGIAN BAWAH: RINGKASAN ENROLMEN & TINDAKAN PANTAS -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- Ringkasan Enrolmen Aspura & Aspuri -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-extrabold text-slate-900">Ringkasan Enrolmen Aspura &amp; Aspuri</h3>
-              <button
-                type="button"
-                id="btn-lihat-butiran"
-                class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700"
-              >
-                Lihat Butiran
-              </button>
-            </div>
-
-            <div class="space-y-4">
-              <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 space-y-2.5">
-                <div class="flex items-center justify-between text-xs sm:text-sm">
-                  <span class="font-bold text-slate-800">ASPURA (Olimpik &amp; Komanwel)</span>
-                  <span id="aspura-text" class="font-extrabold text-slate-900">176 / 200 Atlet</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
-                  <div id="aspura-bar" class="h-full rounded-full bg-[#071833]" style="width: 88%;"></div>
-                </div>
-              </div>
-
-              <div class="rounded-xl border border-slate-100 bg-slate-50/60 p-4 space-y-2.5">
-                <div class="flex items-center justify-between text-xs sm:text-sm">
-                  <span class="font-bold text-slate-800">ASPURI (Blok A &amp; Blok B)</span>
-                  <span id="aspuri-text" class="font-extrabold text-slate-900">188 / 212 Atlet</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
-                  <div id="aspuri-bar" class="h-full rounded-full bg-amber-400" style="width: 88.7%;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tindakan Pantas Modul -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-extrabold text-slate-900">Tindakan Pantas Modul</h3>
-              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">
-                SSN Sarawak
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button
-                type="button"
-                data-quick-tab="mod03"
-                class="rounded-xl bg-[#071833] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm py-3 px-4 text-center transition"
-              >
-                + Laporan Harian Warden
-              </button>
-              <button
-                type="button"
-                data-quick-tab="mod03"
-                class="rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#071833] font-extrabold text-xs sm:text-sm py-3 px-4 text-center transition"
-              >
-                + Rekod Roll Call
-              </button>
-              <button
-                type="button"
-                data-quick-tab="mod03"
-                class="rounded-xl bg-[#0e7c48] hover:bg-[#0b663b] text-white font-bold text-xs sm:text-sm py-3 px-4 text-center transition"
-              >
-                + Rekod Kesihatan / Rawatan
-              </button>
-              <button
-                type="button"
-                id="btn-emergency-dir"
-                class="rounded-xl bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-xs sm:text-sm py-3 px-4 text-center transition"
-              >
-                🚨 Direktori Talian Kecemasan
-              </button>
-            </div>
-
-            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600 leading-relaxed">
-              <p class="font-bold text-slate-800">Info Pengurusan Data:</p>
-              <p id="sync-status-line" class="mt-0.5">
-                Semua rekod disimpan secara automatik dalam pelayar (<em>localStorage</em>), diselaraskan ke Google Sheets, dan boleh dicetak terus ke PDF rasmi.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- MODUL 01: PENTADBIRAN & ENROLMEN -->
-      <div id="panel-mod01" class="module-panel print-sheet hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+      <!-- MODUL 00: RINGKASAN -->
+      <div id="panel-dashboard" class="module-panel print-sheet bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div>
-            <h3 class="text-lg font-extrabold text-slate-900">Modul 01: Pentadbiran, Enrolmen &amp; Jadual Warden</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Kemas kini enrolmen atlet Aspura/Aspuri, bilik, dan jadual bertugas warden.</p>
+            <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+              Pangkalan Data Awan Aktif
+            </span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-2">
+              Papan Pemuka Unit Pengurusan Asrama SMK Tabuan Jaya
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Maklumat diselaraskan melalui Google Sheets supaya semua warden melihat rekod terkini merentas peranti.
+            </p>
           </div>
-          <span id="last-sync-badge" class="text-xs font-semibold text-slate-500"></span>
+          <p id="last-sync-time" class="text-xs font-semibold text-slate-500"></p>
         </div>
 
-        <form id="enrol-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Aspura (Hadir / Kapasiti)</label>
-            <div class="flex gap-1.5">
-              <input id="aspura-curr" type="number" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white" />
-              <input id="aspura-cap" type="number" min="1" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white" />
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+            <p class="text-xs font-bold text-slate-500 uppercase">Akaun Staf Berdaftar</p>
+            <p id="stat-staff-count" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
           </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Aspuri (Hadir / Kapasiti)</label>
-            <div class="flex gap-1.5">
-              <input id="aspuri-curr" type="number" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white" />
-              <input id="aspuri-cap" type="number" min="1" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white" />
-            </div>
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+            <p class="text-xs font-bold text-slate-500 uppercase">Jadual Bertugas</p>
+            <p id="stat-duty-count" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
           </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Warden Bertugas (Aspura &amp; Aspuri)</label>
-            <div class="flex gap-1.5">
-              <input id="warden-aspura-input" type="text" placeholder="Aspura" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white" />
-              <input id="warden-aspuri-input" type="text" placeholder="Aspuri" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white" />
-            </div>
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+            <p class="text-xs font-bold text-slate-500 uppercase">Rekod Bilik / Penghuni</p>
+            <p id="stat-room-count" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
           </div>
-          <div class="flex items-end">
-            <button type="submit" class="w-full rounded-xl bg-[#071833] hover:bg-slate-800 text-white font-bold text-sm py-2.5 px-4">
-              Simpan Enrolmen &amp; Warden
-            </button>
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+            <p class="text-xs font-bold text-slate-500 uppercase">Laporan / Aduan</p>
+            <p id="stat-report-count" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
           </div>
-        </form>
+        </div>
+      </div>
 
+      <!-- MODUL 01: ORGANISASI & JADUAL -->
+      <div id="panel-jadual" class="module-panel print-sheet hidden bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+        <h3 class="text-lg font-extrabold text-slate-900">Jadual Bertugas Warden &amp; Operasi</h3>
         <form id="duty-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3">
           <input id="duty-date" type="date" required class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
           <input id="duty-warden" type="text" required placeholder="Nama Warden Bertugas" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
           <input id="duty-note" type="text" placeholder="Catatan / Blok / Tugasan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <button type="submit" class="rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm py-2.5 px-4">
-            + Tambah Jadual Bertugas
+          <button type="submit" class="rounded-xl bg-[#0b1c33] hover:bg-slate-800 text-white font-bold text-sm py-2.5 px-4">
+            Simpan Jadual
           </button>
         </form>
-
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="border-b border-slate-200 text-slate-600 bg-slate-50">
+              <tr class="border-b border-slate-200 text-slate-600">
                 <th class="py-2.5 px-3">Tarikh</th>
-                <th class="py-2.5 px-3">Warden Bertugas</th>
-                <th class="py-2.5 px-3">Catatan / Blok</th>
+                <th class="py-2.5 px-3">Warden</th>
+                <th class="py-2.5 px-3">Catatan</th>
               </tr>
             </thead>
             <tbody id="duty-tbody" class="divide-y divide-slate-100"></tbody>
@@ -414,158 +240,100 @@
         </div>
       </div>
 
-      <!-- MODUL 02: KEPIMPINAN & PENGAWAS -->
-      <div id="panel-mod02" class="module-panel print-sheet hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-        <h3 class="text-lg font-extrabold text-slate-900">Modul 02: Kepimpinan Pelajar, Ketua Blok &amp; Pengawas Asrama</h3>
-        <form id="leader-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <input id="leader-name" type="text" required placeholder="Nama Pelajar / Ketua Blok" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <input id="leader-role" type="text" required placeholder="Jawatan / Blok (cth: Ketua Aspura)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <input id="leader-note" type="text" placeholder="Catatan Prestasi / Tugasan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <button type="submit" class="rounded-xl bg-[#071833] hover:bg-slate-800 text-white font-bold text-sm py-2.5 px-4">
-            Simpan Rekod Pemimpin
+      <!-- MODUL 02: BILIK & PENGHUNI -->
+      <div id="panel-penghuni" class="module-panel print-sheet hidden bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+        <h3 class="text-lg font-extrabold text-slate-900">Rekod Bilik &amp; Enrolmen Penghuni</h3>
+        <form id="room-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="room-name" type="text" required placeholder="Nama / No. Bilik (cth: Aspura A-01)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <input id="room-total" type="number" min="0" required placeholder="Jumlah Penghuni" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <input id="room-status" type="text" placeholder="Status / Catatan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <button type="submit" class="rounded-xl bg-[#0b1c33] hover:bg-slate-800 text-white font-bold text-sm py-2.5 px-4">
+            Simpan Rekod Bilik
           </button>
         </form>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="border-b border-slate-200 text-slate-600 bg-slate-50">
-                <th class="py-2.5 px-3">Nama</th>
-                <th class="py-2.5 px-3">Jawatan / Blok</th>
+              <tr class="border-b border-slate-200 text-slate-600">
+                <th class="py-2.5 px-3">Bilik</th>
+                <th class="py-2.5 px-3">Jumlah Penghuni</th>
                 <th class="py-2.5 px-3">Catatan</th>
               </tr>
             </thead>
-            <tbody id="leader-tbody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="room-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- MODUL 03: HARIAN, ROLL CALL, KESIHATAN & PREP -->
-      <div id="panel-mod03" class="module-panel print-sheet hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-        <h3 class="text-lg font-extrabold text-slate-900">Modul 03: Laporan Harian Warden, Roll Call, Kesihatan &amp; Prep</h3>
-        <form id="daily-form" class="no-print grid grid-cols-1 sm:grid-cols-5 gap-3">
-          <select id="daily-type" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-            <option value="Laporan Harian Warden">Laporan Harian Warden</option>
-            <option value="Roll Call">Roll Call</option>
-            <option value="Kesihatan / Rawatan">Kesihatan / Rawatan</option>
-            <option value="Sesi Prep">Sesi Prep</option>
-          </select>
-          <input id="daily-title" type="text" required placeholder="Tajuk / Blok / Masa" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <input id="daily-detail" type="text" required placeholder="Butiran / Kehadiran / Rawatan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <input id="daily-status" type="text" placeholder="Status (cth: Selesai / Pemantauan)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <button type="submit" class="rounded-xl bg-[#0e7c48] hover:bg-[#0b663b] text-white font-bold text-sm py-2.5 px-4">
-            Simpan Rekod
+      <!-- MODUL 03: LAPORAN & ADUAN -->
+      <div id="panel-laporan" class="module-panel print-sheet hidden bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+        <h3 class="text-lg font-extrabold text-slate-900">Laporan Harian &amp; Aduan Asrama</h3>
+        <form id="report-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="report-title" type="text" required placeholder="Tajuk Laporan / Aduan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <input id="report-detail" type="text" required placeholder="Butiran Ringkas" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <input id="report-status" type="text" placeholder="Status (cth: Aktif / Selesai)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <button type="submit" class="rounded-xl bg-[#0b1c33] hover:bg-slate-800 text-white font-bold text-sm py-2.5 px-4">
+            Simpan Laporan
           </button>
         </form>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="border-b border-slate-200 text-slate-600 bg-slate-50">
-                <th class="py-2.5 px-3">Kategori</th>
+              <tr class="border-b border-slate-200 text-slate-600">
                 <th class="py-2.5 px-3">Tajuk</th>
                 <th class="py-2.5 px-3">Butiran</th>
                 <th class="py-2.5 px-3">Status</th>
               </tr>
             </thead>
-            <tbody id="daily-tbody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="report-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- MODUL 04: ADUAN, KEROSAKAN & DATA -->
-      <div id="panel-mod04" class="module-panel print-sheet hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
-        <div>
-          <h3 class="text-lg font-extrabold text-slate-900">Modul 04: Aduan Kerosakan &amp; Pengurusan Data Awan</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Rekod aduan kerosakan asrama dan semak kunci data yang diselaraskan ke Google Sheets.</p>
-        </div>
-
-        <form id="complaint-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <input id="comp-loc" type="text" required placeholder="Lokasi / Blok / Bilik" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <input id="comp-desc" type="text" required placeholder="Keterangan Kerosakan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <select id="comp-status" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-            <option value="Aktif">Aktif (Perlu Tindakan)</option>
-            <option value="Dalam Tindakan">Dalam Tindakan</option>
-            <option value="Selesai">Selesai</option>
-          </select>
-          <button type="submit" class="rounded-xl bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-sm py-2.5 px-4">
-            + Daftar Aduan
-          </button>
+      <!-- MODUL 04: AKAUN STAF & DATA AWAN -->
+      <div id="panel-staf" class="module-panel print-sheet hidden bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+        <h3 class="text-lg font-extrabold text-slate-900">Pengurusan Akaun Staf &amp; Kunci Data Awan</h3>
+        <form id="staff-form" class="no-print grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="staff-id" type="text" required placeholder="ID Staf (cth: KW01)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <input id="staff-name" type="text" required placeholder="Nama Staf / Warden" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <input id="staff-role" type="text" required placeholder="Jawatan (cth: Ketua Warden)" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <input id="staff-pass" type="text" required placeholder="Kata Laluan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+          <div class="sm:col-span-4">
+            <button type="submit" class="rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm py-2.5 px-5">
+              Tambah / Kemas Kini Staf
+            </button>
+          </div>
         </form>
 
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="border-b border-slate-200 text-slate-600 bg-slate-50">
-                <th class="py-2.5 px-3">Lokasi</th>
-                <th class="py-2.5 px-3">Keterangan</th>
-                <th class="py-2.5 px-3">Status</th>
+              <tr class="border-b border-slate-200 text-slate-600">
+                <th class="py-2.5 px-3">ID</th>
+                <th class="py-2.5 px-3">Nama</th>
+                <th class="py-2.5 px-3">Jawatan</th>
               </tr>
             </thead>
-            <tbody id="complaint-tbody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="staff-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
 
-        <div class="pt-4 border-t border-slate-100">
-          <p class="text-xs font-bold text-slate-700 mb-2">Senarai Kunci Data (localStorage / Google Sheets):</p>
+        <div class="pt-3 border-t border-slate-100">
+          <p class="text-xs font-bold text-slate-600 mb-2">Kunci Data Tersimpan Dalam Pelayar / Awan:</p>
           <pre id="cloud-keys-preview" class="text-xs bg-slate-900 text-emerald-300 rounded-xl p-4 overflow-x-auto"></pre>
         </div>
       </div>
-
     </main>
   </section>
-
-  <!-- MODAL DIREKTORI KECEMASAN -->
-  <div id="emergency-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h4 class="text-base font-extrabold text-slate-900">🚨 Direktori Talian Kecemasan</h4>
-        <button type="button" id="close-emergency-modal" class="text-xs font-bold text-slate-500 hover:text-slate-900 px-2 py-1">
-          Tutup
-        </button>
-      </div>
-      <ul class="space-y-2.5 text-sm text-slate-700">
-        <li class="flex justify-between border-b border-slate-100 pb-2">
-          <span class="font-semibold">Kecemasan Bersepadu (Polis / Bomba / Ambulans)</span>
-          <span class="font-extrabold text-rose-600">999</span>
-        </li>
-        <li class="flex justify-between border-b border-slate-100 pb-2">
-          <span class="font-semibold">Hospital Umum Sarawak (Kuching)</span>
-          <span class="font-extrabold text-slate-900">082-276666</span>
-        </li>
-        <li class="flex justify-between">
-          <span class="font-semibold">Bomba &amp; Penyelamat Sarawak</span>
-          <span class="font-extrabold text-slate-900">082-254444</span>
-        </li>
-      </ul>
-    </div>
-  </div>
 
   <script>
   (function () {
     const CLOUD_URL = 'https://script.google.com/macros/s/AKfycbx2xa3M59fDKvp-wmMygcVfT8We2SHOfyYlmAmHuleUfu_OrVbasDAoiG4a7tYojHvO_A/exec';
     const STAFF_KEY = 'smktj_step9_staff_ids_v1';
-    const LEGACY_SESSION_KEY = 'smktj_active_session_step9_v1';
     const SESSION_KEY = 'smktj_active_session_v1';
-
-    const ENROL_KEY = 'smktj_asrama_enrolmen_v1';
     const DUTY_KEY = 'smktj_asrama_jadual_v1';
-    const LEADER_KEY = 'smktj_asrama_kepimpinan_v1';
-    const DAILY_KEY = 'smktj_asrama_harian_v1';
-    const COMPLAINT_KEY = 'smktj_asrama_aduan_v1';
-
-    const DEFAULT_ENROL = {
-      aspuraCurr: 176,
-      aspuraCap: 200,
-      aspuriCurr: 188,
-      aspuriCap: 212,
-      roomsTotal: 28,
-      roomsSub: '12 Aspura • 16 Aspuri',
-      wardenAspura: 'Cikgu Aldrin (Aspura)',
-      wardenAspuri: 'Puan Norrizan (Aspuri)'
-    };
-
-    const DEFAULT_COMPLAINTS = [
-      { loc: 'Blok Asrama', desc: 'Aduan kerosakan aktif — perlu tindakan penyelenggaraan', status: 'Aktif' }
-    ];
+    const ROOM_KEY = 'smktj_asrama_bilik_v1';
+    const REPORT_KEY = 'smktj_asrama_laporan_v1';
 
     const nativeSetItem = localStorage.setItem.bind(localStorage);
     const nativeRemoveItem = localStorage.removeItem.bind(localStorage);
@@ -612,69 +380,46 @@
       return [];
     }
 
-    function getEnrolData() {
-      const saved = safeParse(localStorage.getItem(ENROL_KEY), null);
-      return { ...DEFAULT_ENROL, ...(saved && typeof saved === 'object' ? saved : {}) };
-    }
-
-    function getComplaintsData() {
-      const raw = localStorage.getItem(COMPLAINT_KEY);
-      if (raw === null) return DEFAULT_COMPLAINTS;
-      const parsed = safeParse(raw, []);
-      return Array.isArray(parsed) ? parsed : DEFAULT_COMPLAINTS;
+    function saveAccounts(accounts) {
+      const existing = safeParse(localStorage.getItem(STAFF_KEY), {});
+      if (Array.isArray(existing)) {
+        localStorage.setItem(STAFF_KEY, JSON.stringify(accounts));
+      } else {
+        existing.accounts = accounts;
+        localStorage.setItem(STAFF_KEY, JSON.stringify(existing));
+      }
     }
 
     function renderAll() {
-      const enrol = getEnrolData();
+      const accounts = extractAccounts();
       const duties = safeParse(localStorage.getItem(DUTY_KEY), []);
-      const leaders = safeParse(localStorage.getItem(LEADER_KEY), []);
-      const dailies = safeParse(localStorage.getItem(DAILY_KEY), []);
-      const complaints = getComplaintsData();
+      const rooms = safeParse(localStorage.getItem(ROOM_KEY), []);
+      const reports = safeParse(localStorage.getItem(REPORT_KEY), []);
 
-      const totalCurr = Number(enrol.aspuraCurr || 0) + Number(enrol.aspuriCurr || 0);
-      const totalCap = Number(enrol.aspuraCap || 0) + Number(enrol.aspuriCap || 0);
-      const pct = totalCap > 0 ? ((totalCurr / totalCap) * 100).toFixed(1) : '0.0';
+      document.getElementById('stat-staff-count').textContent = accounts.length;
+      document.getElementById('stat-duty-count').textContent = Array.isArray(duties) ? duties.length : 0;
+      document.getElementById('stat-room-count').textContent = Array.isArray(rooms) ? rooms.length : 0;
+      document.getElementById('stat-report-count').textContent = Array.isArray(reports) ? reports.length : 0;
 
-      document.getElementById('kpi-enrolmen').textContent = `${totalCurr} / ${totalCap}`;
-      document.getElementById('kpi-enrolmen-pct').textContent = `${pct}% Kapasiti Terisi`;
-      document.getElementById('kpi-warden-1').textContent = enrol.wardenAspura || 'Cikgu Aldrin (Aspura)';
-      document.getElementById('kpi-warden-2').textContent = enrol.wardenAspuri || 'Puan Norrizan (Aspuri)';
-      document.getElementById('kpi-rooms').textContent = `${enrol.roomsTotal ?? 28} Bilik`;
-      document.getElementById('kpi-rooms-sub').textContent = enrol.roomsSub || '12 Aspura • 16 Aspuri';
-
-      const activeComplaints = complaints.filter(c => String(c.status || '').toLowerCase() !== 'selesai');
-      document.getElementById('kpi-complaints').textContent = `${activeComplaints.length} Kes`;
-
-      const aspuraPct = enrol.aspuraCap > 0 ? Math.min(100, (enrol.aspuraCurr / enrol.aspuraCap) * 100) : 0;
-      const aspuriPct = enrol.aspuriCap > 0 ? Math.min(100, (enrol.aspuriCurr / enrol.aspuriCap) * 100) : 0;
-
-      document.getElementById('aspura-text').textContent = `${enrol.aspuraCurr} / ${enrol.aspuraCap} Atlet`;
-      document.getElementById('aspura-bar').style.width = `${aspuraPct}%`;
-      document.getElementById('aspuri-text').textContent = `${enrol.aspuriCurr} / ${enrol.aspuriCap} Atlet`;
-      document.getElementById('aspuri-bar').style.width = `${aspuriPct}%`;
-
-      document.getElementById('aspura-curr').value = enrol.aspuraCurr;
-      document.getElementById('aspura-cap').value = enrol.aspuraCap;
-      document.getElementById('aspuri-curr').value = enrol.aspuriCurr;
-      document.getElementById('aspuri-cap').value = enrol.aspuriCap;
-      document.getElementById('warden-aspura-input').value = enrol.wardenAspura;
-      document.getElementById('warden-aspuri-input').value = enrol.wardenAspuri;
-
-      document.getElementById('duty-tbody').innerHTML = (Array.isArray(duties) && duties.length)
-        ? duties.map(d => `<tr><td class="py-2.5 px-3">${d.date || '-'}</td><td class="py-2.5 px-3 font-semibold">${d.warden || '-'}</td><td class="py-2.5 px-3">${d.note || '-'}</td></tr>`).join('')
+      const dutyTbody = document.getElementById('duty-tbody');
+      dutyTbody.innerHTML = (Array.isArray(duties) && duties.length)
+        ? duties.map(d => `<tr><td class="py-2 px-3">${d.date || '-'}</td><td class="py-2 px-3 font-semibold">${d.warden || '-'}</td><td class="py-2 px-3">${d.note || '-'}</td></tr>`).join('')
         : `<tr><td colspan="3" class="py-4 px-3 text-slate-400">Tiada rekod jadual disimpan.</td></tr>`;
 
-      document.getElementById('leader-tbody').innerHTML = (Array.isArray(leaders) && leaders.length)
-        ? leaders.map(l => `<tr><td class="py-2.5 px-3 font-semibold">${l.name || '-'}</td><td class="py-2.5 px-3">${l.role || '-'}</td><td class="py-2.5 px-3">${l.note || '-'}</td></tr>`).join('')
-        : `<tr><td colspan="3" class="py-4 px-3 text-slate-400">Tiada rekod kepimpinan disimpan.</td></tr>`;
+      const roomTbody = document.getElementById('room-tbody');
+      roomTbody.innerHTML = (Array.isArray(rooms) && rooms.length)
+        ? rooms.map(r => `<tr><td class="py-2 px-3 font-semibold">${r.room || '-'}</td><td class="py-2 px-3">${r.total ?? 0}</td><td class="py-2 px-3">${r.status || '-'}</td></tr>`).join('')
+        : `<tr><td colspan="3" class="py-4 px-3 text-slate-400">Tiada rekod bilik disimpan.</td></tr>`;
 
-      document.getElementById('daily-tbody').innerHTML = (Array.isArray(dailies) && dailies.length)
-        ? dailies.map(item => `<tr><td class="py-2.5 px-3 font-bold text-slate-700">${item.type || '-'}</td><td class="py-2.5 px-3 font-semibold">${item.title || '-'}</td><td class="py-2.5 px-3">${item.detail || '-'}</td><td class="py-2.5 px-3">${item.status || '-'}</td></tr>`).join('')
-        : `<tr><td colspan="4" class="py-4 px-3 text-slate-400">Tiada rekod harian / roll call / kesihatan / prep disimpan.</td></tr>`;
+      const reportTbody = document.getElementById('report-tbody');
+      reportTbody.innerHTML = (Array.isArray(reports) && reports.length)
+        ? reports.map(rep => `<tr><td class="py-2 px-3 font-semibold">${rep.title || '-'}</td><td class="py-2 px-3">${rep.detail || '-'}</td><td class="py-2 px-3">${rep.status || '-'}</td></tr>`).join('')
+        : `<tr><td colspan="3" class="py-4 px-3 text-slate-400">Tiada laporan disimpan.</td></tr>`;
 
-      document.getElementById('complaint-tbody').innerHTML = complaints.length
-        ? complaints.map(c => `<tr><td class="py-2.5 px-3 font-semibold">${c.loc || '-'}</td><td class="py-2.5 px-3">${c.desc || '-'}</td><td class="py-2.5 px-3">${c.status || '-'}</td></tr>`).join('')
-        : `<tr><td colspan="3" class="py-4 px-3 text-slate-400">Tiada aduan kerosakan direkodkan.</td></tr>`;
+      const staffTbody = document.getElementById('staff-tbody');
+      staffTbody.innerHTML = accounts.length
+        ? accounts.map(acc => `<tr><td class="py-2 px-3 font-mono">${acc.id || '-'}</td><td class="py-2 px-3 font-semibold">${acc.name || acc.username || '-'}</td><td class="py-2 px-3">${acc.role || acc.jawatan || 'Staf Asrama'}</td></tr>`).join('')
+        : `<tr><td colspan="3" class="py-4 px-3 text-slate-400">Akaun staf akan dipaparkan selepas disegerak dari awan atau ditambah di sini.</td></tr>`;
 
       const keysList = [];
       for (let i = 0; i < localStorage.length; i++) {
@@ -683,24 +428,16 @@
       document.getElementById('cloud-keys-preview').textContent = JSON.stringify(keysList, null, 2);
     }
 
-    function getActiveSession() {
-      return safeParse(localStorage.getItem(LEGACY_SESSION_KEY), null) ||
-             safeParse(localStorage.getItem(SESSION_KEY), null);
-    }
-
     function updateAuthView() {
-      const session = getActiveSession();
+      const session = safeParse(localStorage.getItem(SESSION_KEY), null);
       const loginView = document.getElementById('login-view');
       const appView = document.getElementById('app-view');
 
-      if (session && (session.name || session.id || session.username)) {
+      if (session && (session.name || session.id)) {
         loginView.classList.add('hidden');
         appView.classList.remove('hidden');
-        const displayName = session.name || session.username || session.id;
-        const rawRole = session.role || session.jawatan || 'Warden';
-        const code = session.id ? ` (${String(session.id).toUpperCase()})` : '';
-        document.getElementById('header-user-name').textContent = displayName;
-        document.getElementById('header-user-role').textContent = `${rawRole}${code}`;
+        document.getElementById('active-user-label').textContent =
+          `Pengguna: ${session.name || session.id} (${session.role || 'Warden / Staf'})`;
         renderAll();
       } else {
         appView.classList.add('hidden');
@@ -710,8 +447,7 @@
 
     async function pullFromCloud() {
       const statusEl = document.getElementById('cloud-status-text');
-      const syncBadge = document.getElementById('last-sync-badge');
-      const syncLine = document.getElementById('sync-status-line');
+      const syncTimeEl = document.getElementById('last-sync-time');
       if (!CLOUD_URL) return;
 
       try {
@@ -730,10 +466,7 @@
 
           const masa = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
           if (statusEl) statusEl.textContent = `Data awan dikemas kini (${masa})`;
-          if (syncBadge) syncBadge.textContent = `Kemaskini awan terakhir: ${masa}`;
-          if (syncLine) {
-            syncLine.textContent = `Semua rekod disimpan secara automatik dalam pelayar (localStorage), diselaraskan ke Google Sheets (${masa}), dan boleh dicetak terus ke PDF rasmi.`;
-          }
+          if (syncTimeEl) syncTimeEl.textContent = `Kemaskini awan terakhir: ${masa}`;
           renderAll();
         }
       } catch (err) {
@@ -743,18 +476,7 @@
       }
     }
 
-    function activateTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        const active = b.dataset.tab === tabName;
-        b.className = active
-          ? 'tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-[#071833] text-white shadow-sm'
-          : 'tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200';
-      });
-      document.querySelectorAll('.module-panel').forEach(panel => panel.classList.add('hidden'));
-      const targetPanel = document.getElementById('panel-' + tabName);
-      if (targetPanel) targetPanel.classList.remove('hidden');
-    }
-
+    // Toggle lihat kata laluan
     document.getElementById('toggle-pass-btn').addEventListener('click', () => {
       const input = document.getElementById('login-pass');
       const btn = document.getElementById('toggle-pass-btn');
@@ -763,6 +485,7 @@
       btn.textContent = isPass ? 'Sembunyi' : 'Lihat';
     });
 
+    // Proses log masuk
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const errBox = document.getElementById('login-error');
@@ -775,41 +498,29 @@
       const accounts = extractAccounts();
 
       const matched = accounts.find(acc => {
-        const candidateIds = [
-          acc.id,
-          acc.name,
-          acc.username,
-          ...(Array.isArray(acc.ids) ? acc.ids : [])
-        ]
-          .filter(Boolean)
-          .map(item => String(item).trim().toLowerCase());
-
-        const matchId = candidateIds.includes(idInput);
+        const matchId = String(acc.id || '').toLowerCase() === idInput ||
+                        String(acc.name || '').toLowerCase() === idInput ||
+                        String(acc.username || '').toLowerCase() === idInput;
         const accPass = acc.password ?? acc.pass ?? '';
-        return matchId && String(accPass) === passInput;
+        return matchId && (accPass === '' || String(accPass) === passInput);
       });
 
       if (matched) {
-        const sessionObj = {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
           id: matched.id || idInput,
-          username: matched.id || idInput,
           name: matched.name || matched.username || idInput,
           role: matched.role || matched.jawatan || 'Warden / Staf',
           loginAt: new Date().toISOString()
-        };
-        localStorage.setItem(LEGACY_SESSION_KEY, JSON.stringify(sessionObj));
-        localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+        }));
         updateAuthView();
       } else if (accounts.length === 0 && idInput && passInput) {
-        const sessionObj = {
+        // Sandaran jika akaun belum dimuatkan dalam senarai
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
           id: idInput,
-          username: idInput,
           name: idInput,
           role: 'Warden / Staf',
           loginAt: new Date().toISOString()
-        };
-        localStorage.setItem(LEGACY_SESSION_KEY, JSON.stringify(sessionObj));
-        localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+        }));
         updateAuthView();
       } else {
         errBox.textContent = 'ID Pengguna / Nama Staf atau Kata Laluan tidak sepadan.';
@@ -817,40 +528,21 @@
       }
     });
 
+    // Navigasi tab modul
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-slate-800 text-slate-200 hover:bg-slate-700';
+        });
+        btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-amber-400 text-[#0b1c33]';
+
+        document.querySelectorAll('.module-panel').forEach(panel => panel.classList.add('hidden'));
+        document.getElementById('panel-' + target).classList.remove('hidden');
+      });
     });
 
-    document.querySelectorAll('[data-quick-tab]').forEach(btn => {
-      btn.addEventListener('click', () => activateTab(btn.dataset.quickTab));
-    });
-
-    document.getElementById('btn-lihat-butiran').addEventListener('click', () => activateTab('mod01'));
-
-    document.getElementById('btn-emergency-dir').addEventListener('click', () => {
-      document.getElementById('emergency-modal').classList.remove('hidden');
-    });
-    document.getElementById('close-emergency-modal').addEventListener('click', () => {
-      document.getElementById('emergency-modal').classList.add('hidden');
-    });
-
-    document.getElementById('enrol-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const current = getEnrolData();
-      const updated = {
-        ...current,
-        aspuraCurr: Number(document.getElementById('aspura-curr').value || 0),
-        aspuraCap: Number(document.getElementById('aspura-cap').value || 200),
-        aspuriCurr: Number(document.getElementById('aspuri-curr').value || 0),
-        aspuriCap: Number(document.getElementById('aspuri-cap').value || 212),
-        wardenAspura: document.getElementById('warden-aspura-input').value.trim() || current.wardenAspura,
-        wardenAspuri: document.getElementById('warden-aspuri-input').value.trim() || current.wardenAspuri
-      };
-      localStorage.setItem(ENROL_KEY, JSON.stringify(updated));
-      renderAll();
-      activateTab('dashboard');
-    });
-
+    // Borang Jadual
     document.getElementById('duty-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const duties = safeParse(localStorage.getItem(DUTY_KEY), []);
@@ -864,51 +556,58 @@
       renderAll();
     });
 
-    document.getElementById('leader-form').addEventListener('submit', (e) => {
+    // Borang Bilik
+    document.getElementById('room-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const leaders = safeParse(localStorage.getItem(LEADER_KEY), []);
-      leaders.unshift({
-        name: document.getElementById('leader-name').value.trim(),
-        role: document.getElementById('leader-role').value.trim(),
-        note: document.getElementById('leader-note').value.trim()
+      const rooms = safeParse(localStorage.getItem(ROOM_KEY), []);
+      rooms.unshift({
+        room: document.getElementById('room-name').value.trim(),
+        total: Number(document.getElementById('room-total').value || 0),
+        status: document.getElementById('room-status').value.trim()
       });
-      localStorage.setItem(LEADER_KEY, JSON.stringify(leaders));
+      localStorage.setItem(ROOM_KEY, JSON.stringify(rooms));
       e.target.reset();
       renderAll();
     });
 
-    document.getElementById('daily-form').addEventListener('submit', (e) => {
+    // Borang Laporan
+    document.getElementById('report-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const dailies = safeParse(localStorage.getItem(DAILY_KEY), []);
-      dailies.unshift({
-        type: document.getElementById('daily-type').value,
-        title: document.getElementById('daily-title').value.trim(),
-        detail: document.getElementById('daily-detail').value.trim(),
-        status: document.getElementById('daily-status').value.trim() || 'Selesai'
+      const reports = safeParse(localStorage.getItem(REPORT_KEY), []);
+      reports.unshift({
+        title: document.getElementById('report-title').value.trim(),
+        detail: document.getElementById('report-detail').value.trim(),
+        status: document.getElementById('report-status').value.trim() || 'Aktif'
       });
-      localStorage.setItem(DAILY_KEY, JSON.stringify(dailies));
+      localStorage.setItem(REPORT_KEY, JSON.stringify(reports));
       e.target.reset();
       renderAll();
     });
 
-    document.getElementById('complaint-form').addEventListener('submit', (e) => {
+    // Borang Staf
+    document.getElementById('staff-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const complaints = getComplaintsData();
-      complaints.unshift({
-        loc: document.getElementById('comp-loc').value.trim(),
-        desc: document.getElementById('comp-desc').value.trim(),
-        status: document.getElementById('comp-status').value
-      });
-      localStorage.setItem(COMPLAINT_KEY, JSON.stringify(complaints));
+      const id = document.getElementById('staff-id').value.trim();
+      const name = document.getElementById('staff-name').value.trim();
+      const role = document.getElementById('staff-role').value.trim();
+      const password = document.getElementById('staff-pass').value;
+
+      const accounts = extractAccounts();
+      const idx = accounts.findIndex(a => String(a.id).toLowerCase() === id.toLowerCase());
+      const entry = { id, name, role, password };
+      if (idx >= 0) accounts[idx] = entry;
+      else accounts.push(entry);
+
+      saveAccounts(accounts);
       e.target.reset();
       renderAll();
     });
 
+    // Butang Sync, Cetak & Logout
     document.getElementById('btn-sync-cloud').addEventListener('click', pullFromCloud);
     document.getElementById('login-sync-btn').addEventListener('click', pullFromCloud);
     document.getElementById('btn-print-module').addEventListener('click', () => window.print());
     document.getElementById('btn-logout').addEventListener('click', () => {
-      localStorage.removeItem(LEGACY_SESSION_KEY);
       localStorage.removeItem(SESSION_KEY);
       updateAuthView();
     });
