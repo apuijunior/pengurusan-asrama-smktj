@@ -179,20 +179,20 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p class="text-xs font-bold uppercase text-slate-500">Jadual Warden (1.2)</p>
-            <p id="stat-duty" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+            <p class="text-xs font-bold uppercase text-slate-500">Laporan Harian (3.1)</p>
+            <p id="stat-3-1" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
           </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p class="text-xs font-bold uppercase text-slate-500">Kepimpinan Bilik (2.1)</p>
-            <p id="stat-2-1" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+            <p class="text-xs font-bold uppercase text-slate-500">Roll Call (3.2)</p>
+            <p id="stat-3-2" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
           </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p class="text-xs font-bold uppercase text-slate-500">AJK Pengawas (2.2)</p>
-            <p id="stat-2-2" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+            <p class="text-xs font-bold uppercase text-slate-500">Kebajikan &amp; Kesihatan (3.3)</p>
+            <p id="stat-3-3" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
           </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p class="text-xs font-bold uppercase text-slate-500">Jadual Pengawas (2.3)</p>
-            <p id="stat-2-3" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
+            <p class="text-xs font-bold uppercase text-slate-500">Prep Malam (3.4)</p>
+            <p id="stat-3-4" class="text-2xl font-extrabold text-[#081936] mt-1">0</p>
           </div>
         </div>
       </div>
@@ -604,11 +604,234 @@
         </div>
       </div>
 
-      <!-- MODUL 03 - 04 -->
-      <div id="view-mod03" class="main-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h2 class="text-xl font-extrabold text-[#081936]">Modul 03: Harian, Roll Call, Kesihatan &amp; Prep</h2>
-        <p class="text-sm text-slate-600 mt-1">Rekod kehadiran roll call, rawatan/kesihatan penghuni, dan pemantauan kelas prep.</p>
+      <!-- MODUL 03: HARIAN, ROLL CALL, KESIHATAN & PREP -->
+      <div id="view-mod03" class="main-view hidden space-y-5">
+        <div class="no-print flex flex-wrap gap-2">
+          <button data-subtab="3.1" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#081936] text-white shadow">
+            3.1 Laporan Harian Warden
+          </button>
+          <button data-subtab="3.2" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50">
+            3.2 Rekod Roll Call Kehadiran
+          </button>
+          <button data-subtab="3.3" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50">
+            3.3 Kebajikan &amp; Kesihatan
+          </button>
+          <button data-subtab="3.4" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50">
+            3.4 Laporan Prep Malam
+          </button>
+        </div>
+
+        <!-- 3.1 LAPORAN HARIAN WARDEN -->
+        <div id="subview-3-1" class="subtab-view print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+                3.1 Laporan &amp; Pemantauan Harian Warden
+              </h2>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Tarikh, Masa, Warden, Kebersihan, Disiplin, Keselamatan, Dewan Makan, Catatan &amp; Tindakan
+              </p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2.5">
+              <select id="filter-3-1-week" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="all">Semua Minggu</option>
+                <option value="Minggu 1">Minggu 1</option>
+                <option value="Minggu 2">Minggu 2</option>
+                <option value="Minggu 3">Minggu 3</option>
+                <option value="Minggu 4">Minggu 4</option>
+              </select>
+              <select id="filter-3-1-month" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="all">Semua Bulan</option>
+                <option value="Nov">November</option>
+                <option value="Dis">Disember</option>
+                <option value="Jan">Januari</option>
+              </select>
+              <button type="button" id="btn-add-3-1" class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition">
+                + Tambah Laporan
+              </button>
+              <button type="button" onclick="window.print()" class="rounded-xl bg-[#eab308] hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 inline-flex items-center gap-1.5 transition">
+                <span>&#128424;</span>
+                <span>Cetak Rasmi</span>
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">TARIKH &amp; MASA</th>
+                  <th class="py-3.5 px-4 font-bold">WARDEN BERTUGAS</th>
+                  <th class="py-3.5 px-4 font-bold">KEBERSIHAN</th>
+                  <th class="py-3.5 px-4 font-bold">DISIPLIN</th>
+                  <th class="py-3.5 px-4 font-bold">KESELAMATAN</th>
+                  <th class="py-3.5 px-4 font-bold">DEWAN MAKAN</th>
+                  <th class="py-3.5 px-4 font-bold">CATATAN</th>
+                  <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-3-1" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3.2 REKOD ROLL CALL KEHADIRAN -->
+        <div id="subview-3-2" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+                3.2 Rekod Taklimat &amp; Kehadiran Roll Call
+              </h2>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Tarikh, Masa, Warden, Hadir/Sepatutnya, Tidak Hadir, Sebab (Sakit/Sukan/Balik), Kandungan Taklimat &amp; Tindakan
+              </p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2.5">
+              <select id="filter-3-2-week" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="all">Semua Minggu</option>
+                <option value="Minggu 1">Minggu 1</option>
+                <option value="Minggu 2">Minggu 2</option>
+                <option value="Minggu 3">Minggu 3</option>
+                <option value="Minggu 4">Minggu 4</option>
+              </select>
+              <select id="filter-3-2-month" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="all">Semua Bulan</option>
+                <option value="Nov">November</option>
+                <option value="Dis">Disember</option>
+                <option value="Jan">Januari</option>
+              </select>
+              <button type="button" id="btn-add-3-2" class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition">
+                + Semak Kehadiran
+              </button>
+              <button type="button" onclick="window.print()" class="rounded-xl bg-[#eab308] hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 inline-flex items-center gap-1.5 transition">
+                <span>&#128424;</span>
+                <span>Cetak Rasmi</span>
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">TARIKH &amp; MASA</th>
+                  <th class="py-3.5 px-4 font-bold">WARDEN</th>
+                  <th class="py-3.5 px-4 font-bold">HADIR / SEPATUTNYA</th>
+                  <th class="py-3.5 px-4 font-bold">TIDAK HADIR</th>
+                  <th class="py-3.5 px-4 font-bold">SEBAB TIDAK HADIR</th>
+                  <th class="py-3.5 px-4 font-bold">KANDUNGAN TAKLIMAT</th>
+                  <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-3-2" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3.3 KEBAJIKAN & KESIHATAN -->
+        <div id="subview-3-3" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+                3.3 Rekod Kebajikan &amp; Kesihatan Harian Atlet
+              </h2>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Tarikh, Nama Murid/Kelas, Bilik/Sukan, Simptom/Kes, Tindakan &amp; Status
+              </p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2.5">
+              <select id="filter-3-3-week" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="all">Semua Minggu</option>
+                <option value="Minggu 1">Minggu 1</option>
+                <option value="Minggu 2">Minggu 2</option>
+                <option value="Minggu 3">Minggu 3</option>
+                <option value="Minggu 4">Minggu 4</option>
+              </select>
+              <select id="filter-3-3-month" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="all">Semua Bulan</option>
+                <option value="Nov">November</option>
+                <option value="Dis">Disember</option>
+                <option value="Jan">Januari</option>
+              </select>
+              <button type="button" id="btn-add-3-3" class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition">
+                + Rekod Rawatan / Kes
+              </button>
+              <button type="button" onclick="window.print()" class="rounded-xl bg-[#eab308] hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 inline-flex items-center gap-1.5 transition">
+                <span>&#128424;</span>
+                <span>Cetak Rasmi</span>
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">TARIKH</th>
+                  <th class="py-3.5 px-4 font-bold">NAMA MURID &amp; KELAS</th>
+                  <th class="py-3.5 px-4 font-bold">BILIK &amp; SUKAN</th>
+                  <th class="py-3.5 px-4 font-bold">SIMPTOM / KES</th>
+                  <th class="py-3.5 px-4 font-bold">TINDAKAN RAWATAN</th>
+                  <th class="py-3.5 px-4 font-bold">STATUS SEMASA</th>
+                  <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-3-3" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3.4 LAPORAN PREP MALAM -->
+        <div id="subview-3-4" class="subtab-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#081936]">
+                3.4 Laporan Kelas Persediaan (Prep) Malam
+              </h2>
+              <p class="text-sm text-slate-500 mt-0.5">
+                Tarikh/Masa, Warden, Hadir/Sepatutnya, Tidak Hadir, Suasana Prep, Catatan &amp; Tindakan
+              </p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2.5">
+              <select id="filter-3-4-week" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="all">Semua Minggu</option>
+                <option value="Minggu 1">Minggu 1</option>
+                <option value="Minggu 2">Minggu 2</option>
+                <option value="Minggu 3">Minggu 3</option>
+                <option value="Minggu 4">Minggu 4</option>
+              </select>
+              <select id="filter-3-4-month" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                <option value="all">Semua Bulan</option>
+                <option value="Nov">November</option>
+                <option value="Dis">Disember</option>
+                <option value="Jan">Januari</option>
+              </select>
+              <button type="button" id="btn-add-3-4" class="rounded-xl bg-[#081936] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition">
+                + Tambah Laporan Prep
+              </button>
+              <button type="button" onclick="window.print()" class="rounded-xl bg-[#eab308] hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 inline-flex items-center gap-1.5 transition">
+                <span>&#128424;</span>
+                <span>Cetak Rasmi</span>
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">TARIKH / MASA</th>
+                  <th class="py-3.5 px-4 font-bold">WARDEN</th>
+                  <th class="py-3.5 px-4 font-bold">HADIR / SEPATUTNYA</th>
+                  <th class="py-3.5 px-4 font-bold">TIDAK HADIR</th>
+                  <th class="py-3.5 px-4 font-bold">SUASANA PREP</th>
+                  <th class="py-3.5 px-4 font-bold">CATATAN WARDEN</th>
+                  <th class="no-print py-3.5 px-4 font-bold text-center">TINDAKAN</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-3-4" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
+
+      <!-- MODUL 04 -->
       <div id="view-mod04" class="main-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <h2 class="text-xl font-extrabold text-[#081936]">Modul 04: Kebajikan, Disiplin &amp; Laporan</h2>
         <p class="text-sm text-slate-600 mt-1">Rekod kebajikan pelajar, disiplin asrama, dan penjanaan laporan rasmi.</p>
@@ -645,6 +868,11 @@
     const KEY_2_2 = 'smktj_mod02_2_2_ajk_pengawas_v1';
     const KEY_2_3 = 'smktj_mod02_2_3_jadual_pengawas_v1';
 
+    const KEY_3_1 = 'smktj_mod03_3_1_laporan_harian_v1';
+    const KEY_3_2 = 'smktj_mod03_3_2_roll_call_v1';
+    const KEY_3_3 = 'smktj_mod03_3_3_kesihatan_v1';
+    const KEY_3_4 = 'smktj_mod03_3_4_prep_malam_v1';
+
     const SEED_1_1 = [
       { name: 'Cikgu Kolan', role: 'Ketua Warden', blockDuty: 'Semua Blok', phone: '013-8114520' }
     ];
@@ -679,6 +907,56 @@
     ];
     const SEED_2_3 = [
       { week: 'Minggu 1', month: 'Dis', day: 'Isnin – Selasa', diningHall: 'Muhammad Hafiz & Farah Nabila', morningCheck: 'Gabriel & Nur Aina', nightPrep: 'Pengawas Tingkatan 5' }
+    ];
+
+    const SEED_3_1 = [
+      {
+        week: 'Minggu 3',
+        month: 'Nov',
+        datetime: '18 Nov 2026 (07:00 Pagi)',
+        warden: 'Cikgu Adlrin',
+        cleanliness: 'Baik',
+        discipline: 'Terkawal',
+        safety: 'Selamat',
+        diningHall: 'Memuaskan',
+        note: 'Pemeriksaan pagi berjalan lancar.'
+      }
+    ];
+    const SEED_3_2 = [
+      {
+        week: 'Minggu 3',
+        month: 'Nov',
+        datetime: '18 Nov 2026 (10:00 MLM)',
+        warden: 'Cikgu Kolan',
+        attendance: '361 / 364',
+        absentCount: '3 Orang',
+        reasons: 'Sakit (1) • Sukan (2)',
+        briefing: 'Peringatan disiplin malam & kawalan keselamatan.'
+      }
+    ];
+    const SEED_3_3 = [
+      {
+        week: 'Minggu 3',
+        month: 'Nov',
+        date: '18 Nov 2026',
+        studentClass: 'Nurul Ain (5O3)',
+        roomSport: 'Blok A 2 • Bola Jaring',
+        symptom: 'Demam panas & sakit kepala',
+        treatment: 'Berehat di Sick Bay, ubat paracetamol',
+        status: 'Dalam Pantauan'
+      }
+    ];
+    const SEED_3_4 = [
+      {
+        week: 'Minggu 3',
+        month: 'Nov',
+        datetime: '17 Nov 2026 (8:00 MLM)',
+        warden: 'Cikgu Alexander',
+        attendance: '360 / 364',
+        absentCount: '4 Orang',
+        atmosphere: 'Sangat Tenang & Fokus',
+        note: 'Semua blok patuh waktu belajar malam.'
+      }
     ];
 
     const nativeSetItem = localStorage.setItem.bind(localStorage);
@@ -744,6 +1022,15 @@
       return String(rawName || '')
         .replace(/\s*\(ID\s*:[^)]+\)/gi, '')
         .trim() || '-';
+    }
+
+    function matchesWeekMonth(item, weekSelId, monthSelId) {
+      const wVal = document.getElementById(weekSelId).value;
+      const mVal = document.getElementById(monthSelId).value;
+      const okW = wVal === 'all' || (item.week || 'Minggu 1') === wVal;
+      const haystack = `${item.month || ''} ${item.datetime || ''} ${item.date || ''}`.toLowerCase();
+      const okM = mVal === 'all' || haystack.includes(mVal.toLowerCase());
+      return okW && okM;
     }
 
     function render1_1() {
@@ -977,6 +1264,117 @@
         : `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-400">Tiada rekod jadual bertugas pengawas.</td></tr>`;
     }
 
+    function render3_1() {
+      const all = loadList(KEY_3_1, SEED_3_1);
+      const rows = all
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => matchesWeekMonth(item, 'filter-3-1-week', 'filter-3-1-month'));
+
+      document.getElementById('tbody-3-1').innerHTML = rows.length
+        ? rows.map(({ item, idx }) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.datetime || '-'}</td>
+              <td class="py-4 px-4 text-slate-800 whitespace-nowrap">${item.warden || '-'}</td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">${item.cleanliness || 'Baik'}</span>
+              </td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">${item.discipline || 'Terkawal'}</span>
+              </td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">${item.safety || 'Selamat'}</span>
+              </td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">${item.diningHall || 'Memuaskan'}</span>
+              </td>
+              <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
+              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                <button type="button" onclick="window.__openModal('3.1', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7] hover:bg-amber-200 text-[#92400e] font-bold text-xs transition">Sunting</button>
+                <button type="button" onclick="window.__deleteItem('3.1', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-xs transition">Padam</button>
+              </td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="8" class="py-6 px-4 text-center text-slate-400">Tiada rekod laporan harian warden.</td></tr>`;
+    }
+
+    function render3_2() {
+      const all = loadList(KEY_3_2, SEED_3_2);
+      const rows = all
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => matchesWeekMonth(item, 'filter-3-2-week', 'filter-3-2-month'));
+
+      document.getElementById('tbody-3-2').innerHTML = rows.length
+        ? rows.map(({ item, idx }) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.datetime || '-'}</td>
+              <td class="py-4 px-4 text-slate-800 whitespace-nowrap">${item.warden || '-'}</td>
+              <td class="py-4 px-4 font-extrabold text-emerald-700 whitespace-nowrap">${item.attendance || '-'}</td>
+              <td class="py-4 px-4 font-extrabold text-rose-600 whitespace-nowrap">${item.absentCount || '0 Orang'}</td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#fef3c7] text-[#92400e]">${item.reasons || '-'}</span>
+              </td>
+              <td class="py-4 px-4 text-slate-700">${item.briefing || '-'}</td>
+              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                <button type="button" onclick="window.__openModal('3.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7] hover:bg-amber-200 text-[#92400e] font-bold text-xs transition">Sunting</button>
+                <button type="button" onclick="window.__deleteItem('3.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-xs transition">Padam</button>
+              </td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="7" class="py-6 px-4 text-center text-slate-400">Tiada rekod roll call kehadiran.</td></tr>`;
+    }
+
+    function render3_3() {
+      const all = loadList(KEY_3_3, SEED_3_3);
+      const rows = all
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => matchesWeekMonth(item, 'filter-3-3-week', 'filter-3-3-month'));
+
+      document.getElementById('tbody-3-3').innerHTML = rows.length
+        ? rows.map(({ item, idx }) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.date || '-'}</td>
+              <td class="py-4 px-4 font-extrabold text-slate-900">${item.studentClass || '-'}</td>
+              <td class="py-4 px-4 text-slate-800">${item.roomSport || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.symptom || '-'}</td>
+              <td class="py-4 px-4 text-slate-700">${item.treatment || '-'}</td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#fef3c7] text-[#92400e]">${item.status || 'Dalam Pantauan'}</span>
+              </td>
+              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                <button type="button" onclick="window.__openModal('3.3', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7] hover:bg-amber-200 text-[#92400e] font-bold text-xs transition">Sunting</button>
+                <button type="button" onclick="window.__deleteItem('3.3', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-xs transition">Padam</button>
+              </td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="7" class="py-6 px-4 text-center text-slate-400">Tiada rekod kebajikan &amp; kesihatan.</td></tr>`;
+    }
+
+    function render3_4() {
+      const all = loadList(KEY_3_4, SEED_3_4);
+      const rows = all
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => matchesWeekMonth(item, 'filter-3-4-week', 'filter-3-4-month'));
+
+      document.getElementById('tbody-3-4').innerHTML = rows.length
+        ? rows.map(({ item, idx }) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.datetime || '-'}</td>
+              <td class="py-4 px-4 text-slate-800 whitespace-nowrap">${item.warden || '-'}</td>
+              <td class="py-4 px-4 font-extrabold text-emerald-700 whitespace-nowrap">${item.attendance || '-'}</td>
+              <td class="py-4 px-4 text-slate-800 font-semibold whitespace-nowrap">${item.absentCount || '0 Orang'}</td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">${item.atmosphere || 'Tenang'}</span>
+              </td>
+              <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
+              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+                <button type="button" onclick="window.__openModal('3.4', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7] hover:bg-amber-200 text-[#92400e] font-bold text-xs transition">Sunting</button>
+                <button type="button" onclick="window.__deleteItem('3.4', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-xs transition">Padam</button>
+              </td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="7" class="py-6 px-4 text-center text-slate-400">Tiada rekod laporan prep malam.</td></tr>`;
+    }
+
     function renderAllModules() {
       render1_1();
       render1_2();
@@ -987,11 +1385,15 @@
       render2_1();
       render2_2();
       render2_3();
+      render3_1();
+      render3_2();
+      render3_3();
+      render3_4();
 
-      document.getElementById('stat-duty').textContent = loadList(KEY_1_2, SEED_1_2).length;
-      document.getElementById('stat-2-1').textContent = loadList(KEY_2_1, SEED_2_1).length;
-      document.getElementById('stat-2-2').textContent = loadList(KEY_2_2, SEED_2_2).length;
-      document.getElementById('stat-2-3').textContent = loadList(KEY_2_3, SEED_2_3).length;
+      document.getElementById('stat-3-1').textContent = loadList(KEY_3_1, SEED_3_1).length;
+      document.getElementById('stat-3-2').textContent = loadList(KEY_3_2, SEED_3_2).length;
+      document.getElementById('stat-3-3').textContent = loadList(KEY_3_3, SEED_3_3).length;
+      document.getElementById('stat-3-4').textContent = loadList(KEY_3_4, SEED_3_4).length;
     }
 
     const MODAL_SCHEMAS = {
@@ -1110,10 +1512,75 @@
           { name: 'morningCheck', label: 'Pemeriksaan Pagi', placeholder: 'Contoh: Gabriel & Nur Aina', required: true },
           { name: 'nightPrep', label: 'Prep Malam', placeholder: 'Contoh: Pengawas Tingkatan 5', required: true }
         ]
+      },
+      '3.1': {
+        key: KEY_3_1,
+        seed: SEED_3_1,
+        addTitle: 'Tambah Laporan Harian Warden',
+        editTitle: 'Sunting Laporan Harian Warden',
+        fields: [
+          { name: 'week', label: 'Minggu', placeholder: 'Minggu 3', required: true },
+          { name: 'month', label: 'Bulan', placeholder: 'Nov', required: true },
+          { name: 'datetime', label: 'Tarikh & Masa', placeholder: 'Contoh: 18 Nov 2026 (07:00 Pagi)', required: true },
+          { name: 'warden', label: 'Warden Bertugas', placeholder: 'Contoh: Cikgu Adlrin', required: true },
+          { name: 'cleanliness', label: 'Kebersihan', placeholder: 'Contoh: Baik', required: true },
+          { name: 'discipline', label: 'Disiplin', placeholder: 'Contoh: Terkawal', required: true },
+          { name: 'safety', label: 'Keselamatan', placeholder: 'Contoh: Selamat', required: true },
+          { name: 'diningHall', label: 'Dewan Makan', placeholder: 'Contoh: Memuaskan', required: true },
+          { name: 'note', label: 'Catatan', placeholder: 'Contoh: Pemeriksaan pagi berjalan lancar.', required: true }
+        ]
+      },
+      '3.2': {
+        key: KEY_3_2,
+        seed: SEED_3_2,
+        addTitle: 'Tambah Rekod Roll Call Kehadiran',
+        editTitle: 'Sunting Rekod Roll Call Kehadiran',
+        fields: [
+          { name: 'week', label: 'Minggu', placeholder: 'Minggu 3', required: true },
+          { name: 'month', label: 'Bulan', placeholder: 'Nov', required: true },
+          { name: 'datetime', label: 'Tarikh & Masa', placeholder: 'Contoh: 18 Nov 2026 (10:00 MLM)', required: true },
+          { name: 'warden', label: 'Warden', placeholder: 'Contoh: Cikgu Kolan', required: true },
+          { name: 'attendance', label: 'Hadir / Sepatutnya', placeholder: 'Contoh: 361 / 364', required: true },
+          { name: 'absentCount', label: 'Tidak Hadir', placeholder: 'Contoh: 3 Orang', required: true },
+          { name: 'reasons', label: 'Sebab Tidak Hadir', placeholder: 'Contoh: Sakit (1) • Sukan (2)', required: true },
+          { name: 'briefing', label: 'Kandungan Taklimat', placeholder: 'Contoh: Peringatan disiplin malam & kawalan keselamatan.', required: true }
+        ]
+      },
+      '3.3': {
+        key: KEY_3_3,
+        seed: SEED_3_3,
+        addTitle: 'Tambah Rekod Kebajikan & Kesihatan',
+        editTitle: 'Sunting Rekod Kebajikan & Kesihatan',
+        fields: [
+          { name: 'week', label: 'Minggu', placeholder: 'Minggu 3', required: true },
+          { name: 'month', label: 'Bulan', placeholder: 'Nov', required: true },
+          { name: 'date', label: 'Tarikh', placeholder: 'Contoh: 18 Nov 2026', required: true },
+          { name: 'studentClass', label: 'Nama Murid & Kelas', placeholder: 'Contoh: Nurul Ain (5O3)', required: true },
+          { name: 'roomSport', label: 'Bilik & Sukan', placeholder: 'Contoh: Blok A 2 • Bola Jaring', required: true },
+          { name: 'symptom', label: 'Simptom / Kes', placeholder: 'Contoh: Demam panas & sakit kepala', required: true },
+          { name: 'treatment', label: 'Tindakan Rawatan', placeholder: 'Contoh: Berehat di Sick Bay, ubat paracetamol', required: true },
+          { name: 'status', label: 'Status Semasa', placeholder: 'Contoh: Dalam Pantauan', required: true }
+        ]
+      },
+      '3.4': {
+        key: KEY_3_4,
+        seed: SEED_3_4,
+        addTitle: 'Tambah Laporan Kelas Persediaan (Prep) Malam',
+        editTitle: 'Sunting Laporan Kelas Persediaan (Prep) Malam',
+        fields: [
+          { name: 'week', label: 'Minggu', placeholder: 'Minggu 3', required: true },
+          { name: 'month', label: 'Bulan', placeholder: 'Nov', required: true },
+          { name: 'datetime', label: 'Tarikh / Masa', placeholder: 'Contoh: 17 Nov 2026 (8:00 MLM)', required: true },
+          { name: 'warden', label: 'Warden', placeholder: 'Contoh: Cikgu Alexander', required: true },
+          { name: 'attendance', label: 'Hadir / Sepatutnya', placeholder: 'Contoh: 360 / 364', required: true },
+          { name: 'absentCount', label: 'Tidak Hadir', placeholder: 'Contoh: 4 Orang', required: true },
+          { name: 'atmosphere', label: 'Suasana Prep', placeholder: 'Contoh: Sangat Tenang & Fokus', required: true },
+          { name: 'note', label: 'Catatan Warden', placeholder: 'Contoh: Semua blok patuh waktu belajar malam.', required: true }
+        ]
       }
     };
 
-    let activeModalSub = '2.1';
+    let activeModalSub = '3.1';
     let activeEditIdx = -1;
 
     window.__openModal = function (sub, index) {
@@ -1131,13 +1598,12 @@
       formEl.innerHTML = schema.fields.map(f => {
         let val = current[f.name] ?? '';
         if (!val && f.name === 'week' && sub === '1.6') val = document.getElementById('filter-1-6-week').value;
-        if (!val && f.name === 'week' && sub === '2.3') {
-          const fw = document.getElementById('filter-2-3-week').value;
-          val = fw === 'all' ? 'Minggu 1' : fw;
-        }
-        if (!val && f.name === 'month' && sub === '2.3') {
-          const fm = document.getElementById('filter-2-3-month').value;
-          val = fm === 'all' ? 'Dis' : fm;
+        if (!val && (f.name === 'week' || f.name === 'month') && ['2.3', '3.1', '3.2', '3.3', '3.4'].includes(sub)) {
+          const prefix = 'filter-' + sub.replace('.', '-') + '-';
+          const fw = document.getElementById(prefix + 'week')?.value;
+          const fm = document.getElementById(prefix + 'month')?.value;
+          if (f.name === 'week') val = (!fw || fw === 'all') ? 'Minggu 3' : fw;
+          if (f.name === 'month') val = (!fm || fm === 'all') ? 'Nov' : fm;
         }
         if (sub === '1.1' && f.name === 'name' && val) val = cleanWardenName(val);
         return `
@@ -1220,6 +1686,10 @@
     document.getElementById('btn-add-2-1').addEventListener('click', () => window.__openModal('2.1', -1));
     document.getElementById('btn-add-2-2').addEventListener('click', () => window.__openModal('2.2', -1));
     document.getElementById('btn-add-2-3').addEventListener('click', () => window.__openModal('2.3', -1));
+    document.getElementById('btn-add-3-1').addEventListener('click', () => window.__openModal('3.1', -1));
+    document.getElementById('btn-add-3-2').addEventListener('click', () => window.__openModal('3.2', -1));
+    document.getElementById('btn-add-3-3').addEventListener('click', () => window.__openModal('3.3', -1));
+    document.getElementById('btn-add-3-4').addEventListener('click', () => window.__openModal('3.4', -1));
 
     document.getElementById('filter-1-2-week').addEventListener('change', render1_2);
     document.getElementById('filter-1-2-month').addEventListener('change', render1_2);
@@ -1227,6 +1697,14 @@
     document.getElementById('filter-1-6-week').addEventListener('change', render1_6);
     document.getElementById('filter-2-3-week').addEventListener('change', render2_3);
     document.getElementById('filter-2-3-month').addEventListener('change', render2_3);
+    document.getElementById('filter-3-1-week').addEventListener('change', render3_1);
+    document.getElementById('filter-3-1-month').addEventListener('change', render3_1);
+    document.getElementById('filter-3-2-week').addEventListener('change', render3_2);
+    document.getElementById('filter-3-2-month').addEventListener('change', render3_2);
+    document.getElementById('filter-3-3-week').addEventListener('change', render3_3);
+    document.getElementById('filter-3-3-month').addEventListener('change', render3_3);
+    document.getElementById('filter-3-4-week').addEventListener('change', render3_4);
+    document.getElementById('filter-3-4-month').addEventListener('change', render3_4);
 
     document.querySelectorAll('.main-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1240,9 +1718,11 @@
         const activeMain = document.getElementById('view-' + target);
         activeMain.classList.remove('hidden');
 
-        // Aktifkan sub-tab pertama secara lalai bila membuka Modul 02
         if (target === 'mod02') {
           const firstSubBtn = activeMain.querySelector('.subtab-btn[data-subtab="2.1"]');
+          if (firstSubBtn) firstSubBtn.click();
+        } else if (target === 'mod03') {
+          const firstSubBtn = activeMain.querySelector('.subtab-btn[data-subtab="3.1"]');
           if (firstSubBtn) firstSubBtn.click();
         }
       });
