@@ -2071,6 +2071,16 @@
 
     updateAuthView();
     pullFromCloud();
+   [
+      ['btn-add-4-1', '4.1'],
+      ['btn-add-4-2', '4.2'],
+      ['btn-add-4-3', '4.3']
+    ].forEach(([btnId, sub]) => {
+      const btn = document.getElementById(btnId);
+      if (btn && typeof window.__openModal === 'function') {
+        btn.addEventListener('click', () => window.__openModal(sub, -1));
+      }
+    }); 
   })();
   </script>
 </body>
