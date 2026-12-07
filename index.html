@@ -959,7 +959,29 @@
     { badge: 'PENTADBIRAN', title: 'Pejabat Am SMK Tabuan Jaya', subtitle: 'Jalan Wan Alwi, Kuching', phone: '082-364936', hours: 'Waktu Pejabat' },
     { badge: 'KETUA WARDEN', title: 'Cikgu Kolan Bala Apui', subtitle: 'Ketua Warden (KW01)', phone: '013-8114520', hours: '24 Jam' }
   ];
+if (typeof window.loadList !== 'function') {
+  window.loadList = function (key, seed) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) {
+        localStorage.setItem(key, JSON.stringify(seed || []));
+        return Array.isArray(seed) ? seed.slice() : [];
+      }
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return Array.isArray(seed) ? seed.slice() : [];
+    }
+  };
+}
 
+if (typeof window.saveList !== 'function') {
+  window.saveList = function (key, list) {
+    try {
+      localStorage.setItem(key, JSON.stringify(Array.isArray(list) ? list : []));
+    } catch (e) {}
+  };
+}
   function render4_1() {
     const all = loadList(KEY_4_1, SEED_4_1);
     document.getElementById('tbody-4-1').innerHTML = all.length
@@ -1932,9 +1954,9 @@
     document.getElementById('btn-add-3-2').addEventListener('click', () => window.__openModal('3.2', -1));
     document.getElementById('btn-add-3-3').addEventListener('click', () => window.__openModal('3.3', -1));
     document.getElementById('btn-add-3-4').addEventListener('click', () => window.__openModal('3.4', -1));
-document.getElementById('btn-add-4-1').addEventListener('click', () => window.__openModal('4.1', -1));
-document.getElementById('btn-add-4-2').addEventListener('click', () => window.__openModal('4.2', -1));
-document.getElementById('btn-add-4-3').addEventListener('click', () => window.__openModal('4.3', -1));
+    document.getElementById('btn-add-4-1').addEventListener('click', () => window.__openModal('4.1', -1));
+    document.getElementById('btn-add-4-2').addEventListener('click', () => window.__openModal('4.2', -1));
+    document.getElementById('btn-add-4-3').addEventListener('click', () => window.__openModal('4.3', -1));
     document.getElementById('filter-1-2-week').addEventListener('change', render1_2);
     document.getElementById('filter-1-2-month').addEventListener('change', render1_2);
     document.getElementById('filter-1-5-room').addEventListener('change', render1_5);
