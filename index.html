@@ -178,30 +178,75 @@
 
       <!-- PAPAN PEMUKA -->
       <div id="view-dashboard" class="main-view hidden print-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-       <div class="space-y-6">
+     <div id="view-dashboard" class="main-view space-y-6">
   <!-- 4 KAD STATISTIK UTAMA -->
   <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-    <!-- Kad 1: Enrolmen Semasa Atlet -->
     <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm flex items-start justify-between gap-3">
       <div>
         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ENROLMEN SEMASA ATLET</p>
         <p id="dash-enrolmen-total" class="text-2xl sm:text-3xl font-extrabold text-[#081936] mt-1.5">364 / 412</p>
         <p id="dash-enrolmen-pct" class="text-xs font-bold text-emerald-600 mt-1">88.3% Kapasiti Terisi</p>
       </div>
-      <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 font-bold text-base">
-        &#128100;
-      </div>
+      <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 font-bold text-base">&#128100;</div>
     </div>
 
-    <!-- Kad 2: Warden Bertugas Hari Ini -->
     <div class="rounded-2xl bg-white border-2 border-amber-400 p-5 shadow-sm flex items-start justify-between gap-3">
       <div>
         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">WARDEN BERTUGAS HARI INI</p>
         <p id="dash-warden-aspura" class="text-base sm:text-lg font-extrabold text-[#081936] mt-1.5 leading-snug">Cikgu Aldrin (Aspura)</p>
         <p id="dash-warden-aspuri" class="text-xs sm:text-sm font-bold text-amber-700 mt-0.5 leading-snug">Puan Norrizan (Aspuri)</p>
       </div>
-      <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 font-bold text-base">
-        &#128737;
+      <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 font-bold text-base">&#128737;</div>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm flex items-start justify-between gap-3">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">STRUKTUR BILIK &amp; BLOK</p>
+        <p id="dash-struktur-bilik" class="text-2xl sm:text-3xl font-extrabold text-[#081936] mt-1.5">28 Bilik</p>
+        <p id="dash-struktur-blok" class="text-xs font-medium text-slate-500 mt-1">12 Aspura &bull; 16 Aspuri</p>
+      </div>
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 font-bold text-base">&#127970;</div>
+    </div>
+
+    <div class="rounded-2xl bg-white border-2 border-rose-500 p-5 shadow-sm flex items-start justify-between gap-3">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ADUAN KEROSAKAN AKTIF</p>
+        <p id="dash-aduan-aktif" class="text-2xl sm:text-3xl font-extrabold text-[#081936] mt-1.5">1 Kes</p>
+        <p id="dash-aduan-note" class="text-xs font-bold text-rose-600 mt-1 leading-snug">Perlu Tindakan Penyelenggaraan</p>
+      </div>
+      <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 font-bold text-base">&#9888;</div>
+    </div>
+  </div>
+
+  <!-- 2 KOTAK BAWAH: BUKA GRID -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Kotak Kiri: Ringkasan Enrolmen Aspura & Aspuri -->
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#081936]">Ringkasan Enrolmen Aspura &amp; Aspuri</h2>
+        <button type="button" onclick="document.querySelector('[data-main-tab=mod01]')?.click()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">Lihat Butiran</button>
+      </div>
+
+      <div class="rounded-xl bg-slate-50/90 border border-slate-100 p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+          <span class="font-extrabold text-[#081936]">ASPURA (Olimpik &amp; Komanwel)</span>
+          <span id="dash-aspura-text" class="font-extrabold text-[#081936] whitespace-nowrap">176 / 200 Atlet</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+          <div id="dash-aspura-bar" class="h-full rounded-full bg-[#081936] transition-all duration-300" style="width: 88%;"></div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-slate-50/90 border border-slate-100 p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+          <span class="font-extrabold text-[#081936]">ASPURI (Blok A &amp; Blok B)</span>
+          <span id="dash-aspuri-text" class="font-extrabold text-[#081936] whitespace-nowrap">188 / 212 Atlet</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+          <div id="dash-aspuri-bar" class="h-full rounded-full bg-amber-400 transition-all duration-300" style="width: 88.7%;"></div>
+        </div>
+      </div>
+    </div>
       </div>
     </div>
 
@@ -230,43 +275,56 @@
     </div>
   </div>
 
-  <!-- 2 KOTAK BAWAH: RINGKASAN ENROLMEN & TINDAKAN PANTAS MODUL -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <!-- Kotak Kiri: Ringkasan Enrolmen Aspura & Aspuri -->
-    <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+<!-- Kotak Kanan: Tindakan Pantas Modul -->
+    <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
       <div class="flex items-center justify-between gap-3">
-        <h2 class="text-base sm:text-lg font-extrabold text-[#081936]">Ringkasan Enrolmen Aspura &amp; Aspuri</h2>
+        <h2 class="text-base sm:text-lg font-extrabold text-[#081936]">Tindakan Pantas Modul</h2>
+        <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-extrabold">SSN Sarawak</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button
           type="button"
-          onclick="document.querySelector('[data-main-tab=\"mod01\"]')?.click()"
-          class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition"
+          onclick="document.querySelector('[data-main-tab=mod03]')?.click(); setTimeout(function(){ document.querySelector('[data-subtab=3\\.1]')?.click(); }, 60);"
+          class="w-full py-3 px-4 rounded-xl bg-[#081936] hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold text-center transition shadow-sm"
         >
-          Lihat Butiran
+          + Laporan Harian Warden
+        </button>
+
+        <button
+          type="button"
+          onclick="document.querySelector('[data-main-tab=mod03]')?.click(); setTimeout(function(){ document.querySelector('[data-subtab=3\\.2]')?.click(); }, 60);"
+          class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#081936] text-xs sm:text-sm font-extrabold text-center transition shadow-sm"
+        >
+          + Rekod Roll Call
+        </button>
+
+        <button
+          type="button"
+          onclick="document.querySelector('[data-main-tab=mod03]')?.click(); setTimeout(function(){ document.querySelector('[data-subtab=3\\.3]')?.click(); }, 60);"
+          class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold text-center transition shadow-sm"
+        >
+          + Rekod Kesihatan / Rawatan
+        </button>
+
+        <button
+          type="button"
+          onclick="document.querySelector('[data-main-tab=mod04]')?.click(); setTimeout(function(){ document.querySelector('[data-subtab=4\\.3]')?.click(); }, 60);"
+          class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold text-center transition shadow-sm"
+        >
+          &#128680; Direktori Talian Kecemasan
         </button>
       </div>
 
-      <!-- Aspura -->
-      <div class="rounded-xl bg-slate-50/90 border border-slate-100 p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
-          <span class="font-extrabold text-[#081936]">ASPURA (Olimpik &amp; Komanwel)</span>
-          <span id="dash-aspura-text" class="font-extrabold text-[#081936] whitespace-nowrap">176 / 200 Atlet</span>
-        </div>
-        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
-          <div id="dash-aspura-bar" class="h-full rounded-full bg-[#081936] transition-all duration-300" style="width: 88%;"></div>
-        </div>
-      </div>
-
-      <!-- Aspuri -->
-      <div class="rounded-xl bg-slate-50/90 border border-slate-100 p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
-          <span class="font-extrabold text-[#081936]">ASPURI (Blok A &amp; Blok B)</span>
-          <span id="dash-aspuri-text" class="font-extrabold text-[#081936] whitespace-nowrap">188 / 212 Atlet</span>
-        </div>
-        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
-          <div id="dash-aspuri-bar" class="h-full rounded-full bg-amber-400 transition-all duration-300" style="width: 88.7%;"></div>
-        </div>
+      <div class="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
+        <p class="text-xs font-extrabold text-slate-700">Info Pengurusan Data:</p>
+        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+          Semua rekod disimpan secara automatik dalam pelayar (<em>localStorage</em>) dan boleh dicetak terus ke PDF rasmi.
+        </p>
       </div>
     </div>
+  </div>
+</div>
 
     <!-- Kotak Kanan: Tindakan Pantas Modul -->
     <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
