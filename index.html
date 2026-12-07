@@ -2110,9 +2110,15 @@ if (typeof window.saveList !== 'function') {
         });
         btn.className = 'main-tab-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-[#081936] text-white shadow';
 
-        document.querySelectorAll('.main-view').forEach(v => v.classList.add('hidden'));
-        const activeMain = document.getElementById('view-' + target);
-        activeMain.classList.remove('hidden');
+        document.querySelectorAll('.main-view').forEach(v => {
+  v.classList.add('hidden');
+  v.style.display = 'none';
+});
+const activeMain = document.getElementById('view-' + target);
+if (activeMain) {
+  activeMain.classList.remove('hidden');
+  activeMain.style.display = '';
+}
 
         if (target === 'mod02') {
           const firstSubBtn = activeMain.querySelector('.subtab-btn[data-subtab="2.1"]');
