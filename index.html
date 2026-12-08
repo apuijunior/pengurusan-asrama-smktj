@@ -2316,7 +2316,6 @@ if (activeMain) {
       }
     }
 
-   // Sembunyikan kotak Tindakan Pantas Modul & kad statistik ringkasan apabila di luar Papan Pemuka
     const dashboardMarkers = ['Tindakan Pantas Modul', 'STRUKTUR BILIK & BLOK', 'ADUAN KEROSAKAN AKTIF'];
     document.querySelectorAll('h1, h2, h3, h4, p, div, span').forEach(el => {
       const txt = el.textContent ? el.textContent.trim() : '';
@@ -2327,9 +2326,8 @@ if (activeMain) {
         }
       }
     });
-        }
+  }
 
-     
   document.querySelectorAll('.main-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const tabName = btn.dataset.mainTab || btn.getAttribute('data-main-tab');
@@ -2340,7 +2338,7 @@ if (activeMain) {
   const activeBtn = document.querySelector('.main-tab-btn[aria-selected="true"], .main-tab-btn.bg-\\[\\#081936\\]');
   const initialTab = activeBtn ? (activeBtn.dataset.mainTab || activeBtn.getAttribute('data-main-tab')) : 'dashboard';
   syncDashboardAndModules(initialTab);
-})(); 
+})();
   </script>
 </body>
 </html>
