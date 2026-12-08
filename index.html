@@ -2340,5 +2340,45 @@ if (activeMain) {
   syncDashboardAndModules(initialTab);
 })();
   </script>
+  <script>
+(function () {
+  const BULAN_PENUH = [
+    'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+    'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+  ];
+
+  function lengkapkanDropdownBulan() {
+    document.querySelectorAll('select').forEach(sel => {
+      const teksPilihan = Array.from(sel.options).map(o => (o.textContent || '').trim().toLowerCase());
+      const adaNamaBulan = BULAN_PENUH.some(b => teksPilihan.includes(b.toLowerCase()));
+      const adaSemuaBulan = teksPilihan.includes('semua bulan');
+      const idAtauLabel = ((sel.id || '') + ' ' + (sel.name || '') + ' ' + (sel.className || '')).toLowerCase();
+
+      if (adaNamaBulan || adaSemuaBulan || idAtauLabel.includes('bulan') || idAtauLabel.includes('month')) {
+        const nilaiAsal = sel.value;
+        const senaraiBaru = adaSemuaBulan ? ['Semua Bulan', ...BULAN_PENUH] : BULAN_PENUH;
+
+        // Elak isi berulang jika pilihan sudah lengkap 12 bulan
+        const cukupBulan = BULAN_PENUH.every(b => teksPilihan.includes(b.toLowerCase()));
+        if (!cukupBulan) {
+          sel.innerHTML = '';
+          senaraiBaru.forEach(nama => {
+            const opt = document.createElement('option');
+            opt.value = nama;
+            opt.textContent = nama;
+            sel.appendChild(opt);
+          });
+          if (nilaiAsal && Array.from(sel.options).some(o => o.value === nilaiAsal)) {
+            sel.value = nilaiAsal;
+          }
+        }
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', lengkapkanDropdownBulan);
+  document.addEventListener('click', () => setTimeout(lengkapkanDropdownBulan, 150));
+})();
+</script>
 </body>
 </html>
