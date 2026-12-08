@@ -2289,6 +2289,55 @@ if (activeMain) {
       }
     }); 
   })();
+   (function () {
+  function syncDashboardAndModules(activeTab) {
+    const isDash = !activeTab || activeTab === 'dashboard';
+    const dashEl = document.getElementById('view-dashboard');
+    const allViews = document.querySelectorAll('.main-view');
+
+    allViews.forEach(view => {
+      const isTarget = view.id === ('view-' + (activeTab || 'dashboard'));
+      if (isTarget) {
+        view.classList.remove('hidden');
+        view.style.removeProperty('display');
+      } else {
+        view.classList.add('hidden');
+        view.style.setProperty('display', 'none', 'important');
+      }
+    });
+
+    if (dashEl) {
+      if (isDash) {
+        dashEl.classList.remove('hidden');
+        dashEl.style.removeProperty('display');
+      } else {
+        dashEl.classList.add('hidden');
+        dashEl.style.setProperty('display', 'none', 'important');
+      }
+    }
+
+    // Sembunyikan kotak Tindakan Pantas Modul apabila berada di luar Papan Pemuka
+    document.querySelectorAll('h2, h3, div').forEach(el => {
+      if (el.textContent && el.textContent.trim() === 'Tindakan Pantas Modul') {
+        const box = el.closest('.rounded-2xl, .rounded-xl, section, div[class*="bg-white"]');
+        if (box && box.querySelector('button')) {
+          box.style.setProperty('display', isDash ? '' : 'none', 'important');
+        }
+      }
+    });
+  }
+
+  document.querySelectorAll('.main-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabName = btn.dataset.mainTab || btn.getAttribute('data-main-tab');
+      setTimeout(() => syncDashboardAndModules(tabName), 0);
+    });
+  });
+
+  const activeBtn = document.querySelector('.main-tab-btn[aria-selected="true"], .main-tab-btn.bg-\\[\\#081936\\]');
+  const initialTab = activeBtn ? (activeBtn.dataset.mainTab || activeBtn.getAttribute('data-main-tab')) : 'dashboard';
+  syncDashboardAndModules(initialTab);
+})(); 
   </script>
 </body>
 </html>
