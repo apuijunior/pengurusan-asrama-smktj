@@ -1745,10 +1745,15 @@ if (typeof window.saveList !== 'function') {
       render4_2();
       render4_3();
 
-      document.getElementById('stat-3-1').textContent = loadList(KEY_3_1, SEED_3_1).length;
-      document.getElementById('stat-3-2').textContent = loadList(KEY_3_2, SEED_3_2).length;
-      document.getElementById('stat-3-3').textContent = loadList(KEY_3_3, SEED_3_3).length;
-      document.getElementById('stat-3-4').textContent = loadList(KEY_3_4, SEED_3_4).length;
+     [
+  ['stat-3-1', KEY_3_1, SEED_3_1],
+  ['stat-3-2', KEY_3_2, SEED_3_2],
+  ['stat-3-3', KEY_3_3, SEED_3_3],
+  ['stat-3-4', KEY_3_4, SEED_3_4]
+].forEach(([id, key, seed]) => {
+  const el = document.getElementById(id);
+  if (el) el.textContent = loadList(key, seed).length;
+});
     }
 
     const MODAL_SCHEMAS = {
