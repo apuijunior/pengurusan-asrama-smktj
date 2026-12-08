@@ -2316,12 +2316,17 @@ if (activeMain) {
       }
     }
 
-    // Sembunyikan kotak Tindakan Pantas Modul apabila berada di luar Papan Pemuka
-    document.querySelectorAll('h2, h3, div').forEach(el => {
-      if (el.textContent && el.textContent.trim() === 'Tindakan Pantas Modul') {
-        const box = el.closest('.rounded-2xl, .rounded-xl, section, div[class*="bg-white"]');
-        if (box && box.querySelector('button')) {
-          box.style.setProperty('display', isDash ? '' : 'none', 'important');
+   // Sembunyikan kotak Tindakan Pantas Modul & kad statistik ringkasan apabila di luar Papan Pemuka
+    const dashboardMarkers = ['Tindakan Pantas Modul', 'STRUKTUR BILIK & BLOK', 'ADUAN KEROSAKAN AKTIF'];
+    document.querySelectorAll('h1, h2, h3, h4, p, div, span').forEach(el => {
+      const txt = el.textContent ? el.textContent.trim() : '';
+      if (dashboardMarkers.includes(txt)) {
+        const card = el.closest('section, article, .rounded-2xl, .rounded-xl, div[class*="border"]');
+        if (card && !card.contains(document.querySelector('.main-tab-btn'))) {
+          card.style.setProperty('display', isDash ? '' : 'none', 'important');
+        }
+      }
+    });
         }
       }
     });
