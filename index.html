@@ -1462,28 +1462,7 @@ if (typeof window.saveList !== 'function') {
 
       return okWeek && padanBulan;
     });
-    })
-    .filter(({ item, idx }) => {
-      const mingguRekod = item.minggu || item.week || '';
-      const okWeek =
-        weekVal === 'all' ||
-        !mingguRekod ||
-        String(mingguRekod).toLowerCase() === String(weekVal).toLowerCase() ||
-        String(idx + 1) === weekVal.replace(/\D+/g, '');
 
-      const teksCarian = `${item.period || ''} ${item.tarikh || ''}`.toLowerCase();
-      let padanBulan = true;
-      if (monthVal !== 'all') {
-        const mLower = monthVal.toLowerCase();
-        const idxBulan = namaBulanMelayu.findIndex(b => b.startsWith(mLower.slice(0, 3)));
-        const kodBulan = idxBulan >= 0 ? String(idxBulan + 1).padStart(2, '0') : '';
-        padanBulan =
-          teksCarian.includes(mLower) ||
-          (kodBulan && (item.tarikh || '').includes(`-${kodBulan}-`));
-      }
-
-      return okWeek && padanBulan;
-    });
 
   document.getElementById('tbody-1-2').innerHTML = rows.length
     ? rows.map(({ item }) => `
