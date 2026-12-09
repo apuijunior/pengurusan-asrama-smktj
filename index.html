@@ -3104,5 +3104,91 @@ if (activeMain) {
   });
 })();
 </script>
+  <script>
+(function () {
+  const SENARAI_WARDEN = [
+    'Cikgu Kolan',
+    'Cikgu Alexander',
+    'Cikgu Aldrin',
+    'Cikgu Mohd Tirmidzi',
+    'Cikgu Amy',
+    'Cikgu Aqilah',
+    'Puan Norrizan'
+  ];
+
+  const SENARAI_TARIKH_HARI = [
+    'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad',
+    ...Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'))
+  ];
+
+  function isiSelectWarden(sel, placeholder) {
+    if (!sel || sel.dataset.wardenSiap === '1') return;
+    const nilaiAsal = sel.value;
+    sel.innerHTML = '';
+
+    const opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = placeholder;
+    sel.appendChild(opt0);
+
+    SENARAI_WARDEN.forEach(nama => {
+      const opt = document.createElement('option');
+      opt.value = nama;
+      opt.textContent = nama;
+      sel.appendChild(opt);
+    });
+
+    if (nilaiAsal && SENARAI_WARDEN.includes(nilaiAsal)) {
+      sel.value = nilaiAsal;
+    }
+    sel.dataset.wardenSiap = '1';
+  }
+
+  function isiSelectTarikhHari(sel) {
+    if (!sel || sel.dataset.tarikhHariSiap === '1') return;
+    const nilaiAsal = sel.value;
+    sel.innerHTML = '';
+
+    const opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = '-- Pilih Tarikh / Hari --';
+    sel.appendChild(opt0);
+
+    SENARAI_TARIKH_HARI.forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = item;
+      opt.textContent = item;
+      sel.appendChild(opt);
+    });
+
+    if (nilaiAsal && SENARAI_TARIKH_HARI.includes(nilaiAsal)) {
+      sel.value = nilaiAsal;
+    }
+    sel.dataset.tarikhHariSiap = '1';
+  }
+
+  function kemasKiniModalJadual() {
+    const semuaSelect = Array.from(document.querySelectorAll('select')).filter(sel => sel.offsetParent !== null);
+
+    semuaSelect.forEach(sel => {
+      const teksKotak = (sel.closest('div')?.innerText || '').toLowerCase();
+      const teksOpsyen = Array.from(sel.options).map(o => (o.textContent || '').toLowerCase()).join(' ');
+
+      if (teksKotak.includes('warden standby') || teksOpsyen.includes('pilih warden standby')) {
+        isiSelectWarden(sel, '-- Pilih Warden Standby --');
+      } else if (teksKotak.includes('warden bertugas') || teksOpsyen.includes('pilih warden bertugas')) {
+        isiSelectWarden(sel, '-- Pilih Warden Bertugas --');
+      } else if (teksKotak.includes('tarikh / hari') || teksKotak.includes('tarikh/hari') || teksOpsyen.includes('pilih hari')) {
+        isiSelectTarikhHari(sel);
+      }
+    });
+  }
+
+  document.addEventListener('click', () => {
+    setTimeout(kemasKiniModalJadual, 100);
+    setTimeout(kemasKiniModalJadual, 300);
+  });
+})();
+</script>
 </body>
 </html>
