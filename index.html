@@ -2827,5 +2827,237 @@ if (activeMain) {
   });
 })();
 </script>
+  <script>
+(function () {
+  const SENARAI_WARDEN = [
+    'Cikgu Kolan',
+    'Cikgu Alexander',
+    'Cikgu Aldrin',
+    'Cikgu Mohd Tirmidzi',
+    'Cikgu Amy',
+    'Cikgu Aqilah',
+    'Puan Norrizan'
+  ];
+
+  const SENARAI_HARI = [
+    'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'
+  ];
+
+  const SENARAI_TARIKH = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
+
+  const SENARAI_MINGGU = [
+    'Minggu 1',
+    'Minggu 2',
+    'Minggu 3',
+    'Minggu 4',
+    'Minggu 5'
+  ];
+
+  function isiDropdown(sel, senarai, labelKosong, nilaiSemasa) {
+    const nilaiDipilih = nilaiSemasa || sel.value || '';
+    sel.innerHTML = '';
+
+    const optKosong = document.createElement('option');
+    optKosong.value = '';
+    optKosong.textContent = labelKosong;
+    sel.appendChild(optKosong);
+
+    senarai.forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = item;
+      opt.textContent = item;
+      sel.appendChild(opt);
+    });
+
+    if (nilaiDipilih) {
+      const padanan = senarai.find(x => x.toLowerCase() === String(nilaiDipilih).trim().toLowerCase());
+      if (padanan) {
+        sel.value = padanan;
+      } else if (labelKosong.toLowerCase().includes('semua')) {
+        sel.value = '';
+      } else {
+        const optAsal = document.createElement('option');
+        optAsal.value = nilaiDipilih;
+        optAsal.textContent = nilaiDipilih;
+        sel.appendChild(optAsal);
+        sel.value = nilaiDipilih;
+      }
+    }
+  }
+
+  function selaraskanDropdownMinggu() {
+    document.querySelectorAll('select').forEach(sel => {
+      const teksOpsyen = Array.from(sel.options).map(o => (o.textContent || '').trim().toLowerCase());
+      const ialahPenapisMinggu = teksOpsyen.some(t => t.includes('semua minggu') || t.includes('nov 2026') || t.includes('dis 2026'));
+
+      if (ialahPenapisMinggu && sel.dataset.minggu15Siap !== '1') {
+        const nilaiLama = sel.value;
+        isiDropdown(sel, SENARAI_MINGGU, 'Semua Minggu', '');
+        sel.value = '';
+        sel.dataset.minggu15Siap = '1';
+
+        // Jika sebelum ini ada nilai lama yang tidak sepadan, reset ke Semua Minggu supaya rekod tidak tersembunyi
+        if (nilaiLama && !SENARAI_MINGGU.includes(nilaiLama)) {
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+    });
+  }
+
+  function cariKontenaBorang() {
+    const calon = Array.from(document.querySelectorAll(
+      '[role="dialog"], .modal, .modal-content, .modal-dialog, form, [class*="modal"], [class*="drawer"], [class*="popup"]'
+    ));
+    return calon.filter(el => {
+      const style = window.getComputedStyle(el);
+      const nampak = style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
+      return nampak && !el.querySelector('table') && el.querySelector('input, select');
+    });
+  }
+
+  function cariTeksMedan(el, kontena) {
+    let teks = '';
+    if (el.id) {
+      const lbl = kontena.querySelector(`label[for="${el.id}"]`);
+      if (lbl) teks += ' ' + lbl.textContent;
+    }
+    const lblInduk = el.closest('label');
+    if (lblInduk) teks += ' ' + lblInduk.textContent;
+
+    const kotak = el.closest('div, td, p, li, fieldset');
+    if (kotak) {
+      const lblDalam = kotak.querySelector('label');
+      if (lblDalam) teks += ' ' + lblDalam.textContent;
+      else teks += ' ' + (kotak.innerText || '').slice(0, 80);
+    }
+
+    return (teks + ' ' + (el.id || '') + ' ' + (el.name || '') + ' ' + (el.placeholder || '') + ' ' + (el.ariaLabel || ''))
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function kemasKiniNilaiAsal(inp, nilai) {
+    const proto = window.HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
+    if (setter) {
+      setter.call(inp, nilai);
+    } else {
+      inp.value = nilai;
+    }
+    inp.setAttribute('value', nilai);
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+    inp.dispatchEvent(new Event('blur', { bubbles: true }));
+  }
+
+  function tukarInputKeSelect(inp, senarai, labelKosong) {
+    if (inp.dataset.wardenDdSiap === '1' || inp.tagName === 'TEXTAREA') return;
+
+    const sel = document.createElement('select');
+    sel.className = inp.className;
+    sel.style.cssText = inp.style.cssText;
+    sel.dataset.wardenDdSiap = '1';
+
+    isiDropdown(sel, senarai, labelKosong, inp.value);
+
+    const sinkronNilai = () => {
+      kemasKiniNilaiAsal(inp, sel.value);
+    };
+
+    sel.addEventListener('change', sinkronNilai);
+    sel.addEventListener('input', sinkronNilai);
+
+    // Sembunyikan input asal tanpa menukar type supaya nilai tetap boleh dibaca oleh kod borang
+    inp.style.display = 'none';
+    inp.dataset.wardenDdSiap = '1';
+    inp.parentNode.insertBefore(sel, inp.nextSibling);
+  }
+
+  function selaraskanBorangJadual() {
+    selaraskanDropdownMinggu();
+
+    const kontenaSenarai = cariKontenaBorang();
+    kontenaSenarai.forEach(kontena => {
+      const medan = Array.from(kontena.querySelectorAll('input, select'));
+      medan.forEach(el => {
+        if (
+          el.type === 'hidden' ||
+          el.type === 'checkbox' ||
+          el.type === 'radio' ||
+          el.type === 'submit' ||
+          el.type === 'button' ||
+          el.dataset.wardenDdSiap === '1'
+        ) {
+          return;
+        }
+
+        const info = cariTeksMedan(el, kontena);
+
+        // Catatan / pertukaran / bulan kekal seperti asal
+        if (/catatan|pertukaran|remark|nota|bulan/.test(info)) return;
+
+        if (/\bminggu\b|\bweek\b/.test(info)) {
+          if (el.tagName === 'SELECT') {
+            isiDropdown(el, SENARAI_MINGGU, '-- Pilih Minggu --', el.value);
+            el.dataset.wardenDdSiap = '1';
+          } else {
+            tukarInputKeSelect(el, SENARAI_MINGGU, '-- Pilih Minggu --');
+          }
+          return;
+        }
+
+        if (/standby/.test(info)) {
+          if (el.tagName === 'SELECT') {
+            isiDropdown(el, SENARAI_WARDEN, '-- Pilih Warden Standby --', el.value);
+            el.dataset.wardenDdSiap = '1';
+          } else {
+            tukarInputKeSelect(el, SENARAI_WARDEN, '-- Pilih Warden Standby --');
+          }
+          return;
+        }
+
+        if (/warden|bertugas|petugas/.test(info)) {
+          if (el.tagName === 'SELECT') {
+            isiDropdown(el, SENARAI_WARDEN, '-- Pilih Warden Bertugas --', el.value);
+            el.dataset.wardenDdSiap = '1';
+          } else {
+            tukarInputKeSelect(el, SENARAI_WARDEN, '-- Pilih Warden Bertugas --');
+          }
+          return;
+        }
+
+        if (/\bhari\b|\bday\b/.test(info)) {
+          if (el.tagName === 'SELECT') {
+            isiDropdown(el, SENARAI_HARI, '-- Pilih Hari --', el.value);
+            el.dataset.wardenDdSiap = '1';
+          } else {
+            tukarInputKeSelect(el, SENARAI_HARI, '-- Pilih Hari --');
+          }
+          return;
+        }
+
+        if (/\btarikh\b|\bdate\b/.test(info)) {
+          if (el.tagName === 'SELECT') {
+            isiDropdown(el, SENARAI_TARIKH, '-- Pilih Tarikh --', el.value);
+            el.dataset.wardenDdSiap = '1';
+          } else {
+            tukarInputKeSelect(el, SENARAI_TARIKH, '-- Pilih Tarikh --');
+          }
+        }
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(selaraskanDropdownMinggu, 200);
+  });
+
+  document.addEventListener('click', () => {
+    setTimeout(selaraskanBorangJadual, 120);
+    setTimeout(selaraskanBorangJadual, 350);
+  });
+})();
+</script>
 </body>
 </html>
