@@ -3059,5 +3059,50 @@ if (activeMain) {
   });
 })();
 </script>
+  <script>
+(function () {
+  const PILIHAN_MINGGU_SAH = ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4', 'Minggu 5'];
+
+  function paksaMinggu1Hingga5() {
+    document.querySelectorAll('select').forEach(sel => {
+      const senaraiTeks = Array.from(sel.options).map(o => (o.textContent || '').trim());
+      const adaPenapisMinggu = senaraiTeks.some(t =>
+        t === 'Semua Minggu' ||
+        /nov\s*2026|dis\s*2026|06\.12\.2026|4\.1\.2027|14\.2\.2027/i.test(t)
+      );
+
+      if (adaPenapisMinggu) {
+        const nilaiSediaAda = sel.value;
+        sel.innerHTML = '';
+
+        const optSemua = document.createElement('option');
+        optSemua.value = '';
+        optSemua.textContent = 'Semua Minggu';
+        sel.appendChild(optSemua);
+
+        PILIHAN_MINGGU_SAH.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m;
+          opt.textContent = m;
+          sel.appendChild(opt);
+        });
+
+        sel.value = PILIHAN_MINGGU_SAH.includes(nilaiSediaAda) ? nilaiSediaAda : '';
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    paksaMinggu1Hingga5();
+    setTimeout(paksaMinggu1Hingga5, 400);
+    setTimeout(paksaMinggu1Hingga5, 1200);
+  });
+
+  document.addEventListener('click', () => {
+    setTimeout(paksaMinggu1Hingga5, 150);
+    setTimeout(paksaMinggu1Hingga5, 500);
+  });
+})();
+</script>
 </body>
 </html>
