@@ -1423,22 +1423,57 @@ if (typeof window.saveList !== 'function') {
   const weekVal = weekSel ? weekSel.value : 'all';
   const monthVal = document.getElementById('filter-1-2-month')?.value || 'all';
 
-      const rows = all
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ item, idx }) => {
-          const okWeek = weekVal === 'all' || String(idx) === weekVal;
-          const okMonth = monthVal === 'all' || String(item.period || '').toLowerCase().includes(monthVal.toLowerCase());
-          return okWeek && okMonth;
-        });
+      const weekVal = weekSel ? weekSel.value : 'all';
+  const monthVal = document.getElementById('filter-1-2-month')?.value || 'all';
 
-      document.getElementById('tbody-1-2').innerHTML = rows.length
-        ? rows.map(({ item, idx }) => `
-            <tr class="hover:bg-slate-50/80">
-              <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.period || '-'}</td>
-              <td class="py-4 px-4 font-bold text-[#15459c]">${item.warden || '-'}</td>
-              <td class="py-4 px-4 text-slate-700">${item.standby || '-'}</td>
-              <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
-              <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
+  const namaBulanMelayu = [
+    'januari', 'februari', 'mac', 'april', 'mei', 'jun',
+    'julai', 'ogos', 'september', 'oktober', 'november', 'disember'
+  ];
+
+  const rows = all
+    .map((item, idx) => {
+      let paparanTarikhHari = item.period || '';
+      if (item.tarikh || item.hari) {
+        let tarikhCantik = item.tarikh || '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(tarikhCantik)) {
+          const [thn, bln, hr] = tarikhCantik.split('-');
+          tarikhCantik = `${hr}.${bln}.${thn}`;
+        }
+        paparanTarikhHari = [tarikhCantik, item.hari].filter(Boolean).join(' (') + (item.tarikh && item.hari ? ')' : '');
+      }
+      return { item: { ...item, period: paparanTarikhHari || '-' }, idx };
+    })
+    .filter(({ item, idx }) => {
+      const mingguRekod = item.minggu || item.week || '';
+      const okWeek =
+        weekVal === 'all' ||
+        !mingguRekod ||
+        String(mingguRekod).toLowerCase() === String(weekVal).toLowerCase() ||
+        String(idx + 1) === weekVal.replace(/\D+/g, '');
+
+      const teksCarian = `${item.period || ''} ${item.tarikh || ''}`.toLowerCase();
+      let padanBulan = true;
+      if (monthVal !== 'all') {
+        const mLower = monthVal.toLowerCase();
+        const idxBulan = namaBulanMelayu.findIndex(b => b.startsWith(mLower.slice(0, 3)));
+        const kodBulan = idxBulan >= 0 ? String(idxBulan + 1).padStart(2, '0') : '';
+        padanBulan =
+          teksCarian.includes(mLower) ||
+          (kodBulan && (item.tarikh || '').includes(`-${kodBulan}-`));
+      }
+
+      return okWeek && padanBulan;
+    });
+
+  document.getElementById('tbody-1-2').innerHTML = rows.length
+    ? rows.map(({ item }) => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.period || '-'}</td>
+          <td class="py-4 px-4 font-bold text-[#15459c]">${item.warden || '-'}</td>
+          <td class="py-4 px-4 text-slate-700">${item.standby || '-'}</td>
+          <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
+          <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
                 <button type="button" onclick="window.__openModal('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7] hover:bg-amber-200 text-[#92400e] font-bold text-xs transition">Sunting</button>
                 <button type="button" onclick="window.__deleteItem('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48] hover:bg-rose-700 text-white font-bold text-xs transition">Padam</button>
               </td>
@@ -1777,17 +1812,20 @@ if (typeof window.saveList !== 'function') {
         seed: SEED_1_2,
         addTitle: 'Tambah Jadual Bertugas Warden',
         editTitle: 'Sunting Jadual Bertugas Warden',
-       fields: [
+fields: [
           {
-            name: 'period',
-            label: 'Tarikh / Hari',
+            name: 'tarikh',
+            label: 'Tarikh',
+            type: 'date',
+            required: true
+          },
+          {
+            name: 'hari',
+            label: 'Hari',
             type: 'select',
             required: true,
             options: [
-              'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad',
-              '01', '02', '03', '04', '05', '06', '07', '08', '09', '10',
-              '11', '12', '13', '14', '15', '16', '17', '18', '19', '20',
-              '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31'
+              'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'
             ]
           },
           {
