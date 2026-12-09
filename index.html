@@ -2424,5 +2424,68 @@ if (activeMain) {
   document.addEventListener('click', () => setTimeout(kemaskiniDropdown24Bilik, 150));
 })();
 </script>
+  <script>
+(function () {
+  const SENARAI_24_BILIK = [
+    'Olimpik 1', 'Olimpik 2', 'Olimpik 3', 'Olimpik 4', 'Olimpik 5', 'Olimpik 6',
+    'Komanwel 1', 'Komanwel 2', 'Komanwel 3', 'Komanwel 4', 'Komanwel 5', 'Komanwel 6',
+    'Blok A1', 'Blok A2', 'Blok A3', 'Blok A4', 'Blok A5', 'Blok A6', 'Blok A7', 'Blok A8',
+    'Blok B1', 'Blok B2', 'Blok B3', 'Blok B4'
+  ];
+
+  function selaraskan24Bilik() {
+    // 1. Kemas kini dropdown pilihan bilik
+    document.querySelectorAll('select').forEach(sel => {
+      const pilihanTeks = Array.from(sel.options).map(o => (o.textContent || '').trim());
+      const adaSemuaBilik = pilihanTeks.some(t => t.toLowerCase().startsWith('semua bilik'));
+      const adaBilikAsrama = pilihanTeks.some(t =>
+        /bilik|aspura|aspuri|olimpik|komanwel|blok/i.test(t)
+      );
+
+      if (adaSemuaBilik && adaBilikAsrama) {
+        const nilaiAsal = sel.value;
+        sel.innerHTML = '';
+
+        const optSemua = document.createElement('option');
+        optSemua.value = '';
+        optSemua.textContent = 'Semua Bilik (24 Bilik)';
+        sel.appendChild(optSemua);
+
+        SENARAI_24_BILIK.forEach(namaBilik => {
+          const opt = document.createElement('option');
+          opt.value = namaBilik;
+          opt.textContent = namaBilik;
+          sel.appendChild(opt);
+        });
+
+        if (nilaiAsal && Array.from(sel.options).some(o => o.value === nilaiAsal)) {
+          sel.value = nilaiAsal;
+        }
+      }
+    });
+
+    // 2. Kemas kini tajuk & teks paparan 28 Bilik / 16 Aspuri kepada 24 Bilik / 12 Aspuri
+    document.querySelectorAll('*').forEach(el => {
+      if (el.children.length === 0) {
+        const teksAsal = (el.textContent || '').trim();
+        if (!teksAsal) return;
+
+        let teksBaru = teksAsal
+          .replace(/\(28\s*Bilik\)/gi, '(24 Bilik)')
+          .replace(/\b28\s*Bilik\b/gi, '24 Bilik')
+          .replace(/12\s*Aspura\s*[•·\-–/,|]\s*16\s*Aspuri/gi, '12 Aspura • 12 Aspuri')
+          .replace(/\b16\s*Aspuri\b/gi, '12 Aspuri');
+
+        if (teksBaru !== teksAsal) {
+          el.textContent = teksBaru;
+        }
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', selaraskan24Bilik);
+  document.addEventListener('click', () => setTimeout(selaraskan24Bilik, 150));
+})();
+</script>
 </body>
 </html>
