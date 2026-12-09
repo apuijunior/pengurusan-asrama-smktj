@@ -1423,9 +1423,6 @@ if (typeof window.saveList !== 'function') {
   const weekVal = weekSel ? weekSel.value : 'all';
   const monthVal = document.getElementById('filter-1-2-month')?.value || 'all';
 
-      const weekVal = weekSel ? weekSel.value : 'all';
-  const monthVal = document.getElementById('filter-1-2-month')?.value || 'all';
-
   const namaBulanMelayu = [
     'januari', 'februari', 'mac', 'april', 'mei', 'jun',
     'julai', 'ogos', 'september', 'oktober', 'november', 'disember'
@@ -1438,11 +1435,33 @@ if (typeof window.saveList !== 'function') {
         let tarikhCantik = item.tarikh || '';
         if (/^\d{4}-\d{2}-\d{2}$/.test(tarikhCantik)) {
           const [thn, bln, hr] = tarikhCantik.split('-');
-          tarikhCantik = `${hr}.${bln}.${thn}`;
+          tarikhCantik = hr + '.' + bln + '.' + thn;
         }
         paparanTarikhHari = [tarikhCantik, item.hari].filter(Boolean).join(' (') + (item.tarikh && item.hari ? ')' : '');
       }
       return { item: { ...item, period: paparanTarikhHari || '-' }, idx };
+    })
+    .filter(({ item, idx }) => {
+      const mingguRekod = item.minggu || item.week || '';
+      const okWeek =
+        weekVal === 'all' ||
+        !mingguRekod ||
+        String(mingguRekod).toLowerCase() === String(weekVal).toLowerCase() ||
+        String(idx + 1) === weekVal.replace(/\D+/g, '');
+
+      const teksCarian = `${item.period || ''} ${item.tarikh || ''}`.toLowerCase();
+      let padanBulan = true;
+      if (monthVal !== 'all') {
+        const mLower = monthVal.toLowerCase();
+        const idxBulan = namaBulanMelayu.findIndex(b => b.startsWith(mLower.slice(0, 3)));
+        const kodBulan = idxBulan >= 0 ? String(idxBulan + 1).padStart(2, '0') : '';
+        padanBulan =
+          teksCarian.includes(mLower) ||
+          (kodBulan && (item.tarikh || '').includes(`-${kodBulan}-`));
+      }
+
+      return okWeek && padanBulan;
+    });
     })
     .filter(({ item, idx }) => {
       const mingguRekod = item.minggu || item.week || '';
