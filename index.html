@@ -1407,18 +1407,21 @@ if (typeof window.saveList !== 'function') {
     function render1_2() {
       const all = loadList(KEY_1_2, SEED_1_2);
       const weekSel = document.getElementById('filter-1-2-week');
-      const prevWeek = weekSel.value;
-      weekSel.innerHTML = '<option value="all">Semua Minggu</option>';
-      all.forEach((d, i) => {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = d.period;
-        weekSel.appendChild(opt);
-      });
-      if ([...weekSel.options].some(o => o.value === prevWeek)) weekSel.value = prevWeek;
+  const prevWeek = weekSel ? weekSel.value : 'all';
+  if (weekSel) {
+    weekSel.innerHTML = '<option value="all">Semua Minggu</option>';
+    ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4', 'Minggu 5'].forEach(minggu => {
+      const opt = document.createElement('option');
+      opt.value = minggu;
+      opt.textContent = minggu;
+      weekSel.appendChild(opt);
+    });
+    const adaPilihan = [...weekSel.options].some(o => o.value === prevWeek);
+    weekSel.value = adaPilihan ? prevWeek : 'all';
+  }
 
-      const weekVal = weekSel.value;
-      const monthVal = document.getElementById('filter-1-2-month').value;
+  const weekVal = weekSel ? weekSel.value : 'all';
+  const monthVal = document.getElementById('filter-1-2-month')?.value || 'all';
 
       const rows = all
         .map((item, idx) => ({ item, idx }))
