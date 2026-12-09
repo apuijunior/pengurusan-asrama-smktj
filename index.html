@@ -1455,9 +1455,12 @@ if (typeof window.saveList !== 'function') {
         const mLower = monthVal.toLowerCase();
         const idxBulan = namaBulanMelayu.findIndex(b => b.startsWith(mLower.slice(0, 3)));
         const kodBulan = idxBulan >= 0 ? String(idxBulan + 1).padStart(2, '0') : '';
+        const adaKodBulanLain = /-\d{2}-/.test(item.tarikh || '') && !(item.tarikh || '').includes(`-${kodBulan}-`);
         padanBulan =
-          teksCarian.includes(mLower) ||
-          (kodBulan && (item.tarikh || '').includes(`-${kodBulan}-`));
+          !adaKodBulanLain &&
+          (teksCarian.includes(mLower) ||
+            (kodBulan && (item.tarikh || '').includes(`-${kodBulan}-`)) ||
+            !(item.tarikh || ''));
       }
 
       return okWeek && padanBulan;
@@ -1840,6 +1843,29 @@ fields: [
               'Cikgu Aqilah',
               'Puan Norrizan'
             ]
+          },
+          {
+            name: 'standby',
+            label: 'Warden Standby',
+            type: 'select',
+            required: true,
+            options: [
+              'Cikgu Kolan',
+              'Cikgu Alexander',
+              'Cikgu Aldrin',
+              'Cikgu Mohd Tirmidzi',
+              'Cikgu Amy',
+              'Cikgu Aqilah',
+              'Puan Norrizan'
+            ]
+          },
+          {
+            name: 'note',
+            label: 'Catatan / Pertukaran',
+            placeholder: 'Contoh: -',
+            required: false
+          }
+        ]
           },
           {
             name: 'standby',
