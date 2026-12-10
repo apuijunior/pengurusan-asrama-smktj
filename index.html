@@ -3292,6 +3292,7 @@ if (/tengah hari|lunch/.test(teksKotak)) {
         sel.replaceWith(inp);
         return;
       }
+      if (teksKotak.includes('warden standby') || teksOpsyen.includes('pilih warden standby')) {
         isiSelectWarden(sel, '-- Pilih Warden Standby --');
       } else if (teksKotak.includes('warden bertugas') || teksOpsyen.includes('pilih warden bertugas')) {
         isiSelectWarden(sel, '-- Pilih Warden Bertugas --');
