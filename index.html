@@ -2678,7 +2678,7 @@ if (activeMain) {
       ).toLowerCase();
 
       // Biarkan catatan / pertukaran kekal sebagai input biasa
-      if (/catatan|pertukaran|remark|nota|catitan/.test(info)) return;
+      if (/catatan|pertukaran|remark|nota|catitan|lunch|makan tengah hari/.test(info)) return;
 
       if (/warden\s*standby|standby/.test(info)) {
         if (el.tagName === 'SELECT') {
@@ -3323,24 +3323,36 @@ SENARAI_HARI_SAHAJA.forEach(item => {
     });
   }
 function paksaMakanTengahHariTeks() {
-  const modal = Array.from(document.querySelectorAll('div, form, section')).find(el =>
-    (el.innerText || '').includes('Tambah Jadual Menu Makanan') &&
-    (el.innerText || '').includes('Makan Tengah Hari')
-  );
-  const akar = modal || document;
+  const senaraiHari = ['', '-- Pilih Hari --', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'];
 
-  akar.querySelectorAll('select[name="lunch"]').forEach(sel => {
-    const inp = document.createElement('input');
-    inp.type = 'text';
-    inp.name = 'lunch';
-    inp.className = sel.className;
-    inp.placeholder = 'Contoh: Nasi Putih & Ayam Masak Merah';
-    inp.dataset.wardenDdSiap = '1';
-    inp.dataset.tarikhHariSiap = '1';
-    const nilai = (sel.value || '').trim();
-    const senaraiHari = ['', '-- Pilih Hari --', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'];
-    inp.value = senaraiHari.includes(nilai) ? '' : nilai;
-    sel.replaceWith(inp);
+  document.querySelectorAll('label').forEach(lbl => {
+    const teksLabel = (lbl.textContent || '').trim().toLowerCase();
+    if (teksLabel !== 'makan tengah hari') return;
+
+    const kotak = lbl.parentElement;
+    if (!kotak) return;
+
+    const inputTersembunyi = kotak.querySelector('input[name="lunch"]');
+    const selectHari = kotak.querySelector('select');
+
+    if (inputTersembunyi) {
+      inputTersembunyi.type = 'text';
+      inputTersembunyi.style.display = '';
+      inputTersembunyi.classList.remove('hidden');
+      inputTersembunyi.placeholder = 'Contoh: Nasi Putih & Ayam Masak Merah';
+      const nilaiSemasa = (inputTersembunyi.value || (selectHari ? selectHari.value : '') || '').trim();
+      inputTersembunyi.value = senaraiHari.includes(nilaiSemasa) ? '' : nilaiSemasa;
+      if (selectHari) selectHari.remove();
+    } else if (selectHari) {
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.name = 'lunch';
+      inp.className = selectHari.className;
+      inp.placeholder = 'Contoh: Nasi Putih & Ayam Masak Merah';
+      const nilai = (selectHari.value || '').trim();
+      inp.value = senaraiHari.includes(nilai) ? '' : nilai;
+      selectHari.replaceWith(inp);
+    }
   });
 }
 
