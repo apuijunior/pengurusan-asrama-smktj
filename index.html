@@ -3061,11 +3061,14 @@ if (activeMain) {
 
   function tukarInputKeSelect(inp, senarai, labelKosong) {
     if (inp.dataset.wardenDdSiap === '1' || inp.tagName === 'TEXTAREA') return;
-
+    
+const infoMedan = ((inp.name || '') + ' ' + (inp.id || '') + ' ' + (inp.placeholder || '') + ' ' + (inp.closest('div')?.innerText || '')).toLowerCase();
+if (infoMedan.includes('lunch') || infoMedan.includes('makan tengah hari')) return;
+    
     const sel = document.createElement('select');
-    sel.className = inp.className;
-    sel.style.cssText = inp.style.cssText;
-    sel.dataset.wardenDdSiap = '1';
+      sel.className = inp.className;
+      sel.style.cssText = inp.style.cssText;
+      sel.dataset.wardenDdSiap = '1';
 
     isiDropdown(sel, senarai, labelKosong, inp.value);
 
@@ -3253,6 +3256,9 @@ if (activeMain) {
 
   function isiSelectTarikhHari(sel) {
     if (!sel || sel.dataset.tarikhHariSiap === '1') return;
+const infoSel = ((sel.name || '') + ' ' + (sel.id || '') + ' ' + (sel.closest('div')?.innerText || '')).toLowerCase();
+if (infoSel.includes('lunch') || infoSel.includes('makan tengah hari')) return;
+
     const nilaiAsal = sel.value;
     sel.innerHTML = '';
 
