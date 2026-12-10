@@ -2770,8 +2770,18 @@ if (activeMain) {
     'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'
   ];
 
-  const SENARAI_TARIKH = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
-
+ const SENARAI_TARIKH = (() => {
+  const senarai = [];
+  const mula = new Date(2027, 0, 1);
+  const tamat = new Date(2027, 11, 31);
+  for (let d = new Date(mula); d <= tamat; d.setDate(d.getDate() + 1)) {
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const yyyy = d.getFullYear();
+    senarai.push(`${dd}.${mm}.${yyyy}`);
+  }
+  return senarai;
+})();
   function cariKontenaBorang() {
     const calon = Array.from(document.querySelectorAll(
       '[role="dialog"], .modal, .modal-content, .modal-dialog, form, [class*="modal"], [class*="drawer"], [class*="popup"]'
@@ -3215,10 +3225,9 @@ if (activeMain) {
   ];
 
   const SENARAI_TARIKH_HARI = [
-    'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad',
-    ...Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'))
-  ];
-
+  'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'
+];
+  
   function isiSelectWarden(sel, placeholder) {
     if (!sel || sel.dataset.wardenSiap === '1') return;
     const nilaiAsal = sel.value;
