@@ -1916,7 +1916,7 @@ fields: [
           { name: 'day', label: 'Hari', placeholder: 'Contoh: Isnin', required: true },
           { name: 'breakfast', label: 'Sarapan Pagi', placeholder: 'Contoh: Mee Hoon & Susu', required: true },
           { name: 'morningSnack', label: 'Minum Rehat', placeholder: 'Contoh: Biskut & Teh O', required: true },
-          { name: 'lunch', label: 'Makan Tengah Hari', placeholder: 'Contoh: Nasi Putih & Ayam Masak Merah', required: true },
+          { name: 'lunch', label: 'Makan ', placeholder: 'Contoh: Nasi Putih & Ayam Masak Merah', required: true },
           { name: 'teaSnack', label: 'Makan Petang', placeholder: 'Contoh: Kuih Muih & Sirap', required: true },
           { name: 'supper', label: 'Minum Malam', placeholder: 'Contoh: Roti Bun & Susu Suam', required: true }
         ]
@@ -2898,7 +2898,7 @@ if (activeMain) {
         const info = cariTeksMedan(el, kontena);
 
         // Biarkan catatan / pertukaran / minggu / bulan kekal seperti asal
-        if (/catatan|pertukaran|remark|nota|minggu|bulan/.test(info)) return;
+        if (/catatan|pertukaran|remark|nota|minggu|bulan|tengah hari|lunch|sarapan|minum|petang|malam/.test(info)) return;
 
         if (/standby/.test(info)) {
           el.tagName === 'SELECT'
