@@ -3297,7 +3297,7 @@ SENARAI_HARI_SAHAJA.forEach(item => {
 
 
       const adalahDropdownHariMenu =
-      (sel.name === 'lunch' || teksKotak.includes('makan tengah hari') || teksLuas.includes('makan tengah hari') || teksLuas.includes('lunch') || teksLuas.includes('menu makanan')) &&
+      (teksLuas.includes('makan tengah hari') || teksLuas.includes('lunch') || teksLuas.includes('menu makanan')) &&
       (teksOpsyen.includes('pilih hari') || teksOpsyen.includes('isnin') || teksOpsyen.includes('ahad'));
 
       if (adalahDropdownHariMenu) {
@@ -3349,14 +3349,7 @@ document.addEventListener('click', () => {
   setTimeout(paksaMakanTengahHariTeks, 250);
 }, true);
 
-new MutationObserver(() => {
-  paksaMakanTengahHariTeks();
-}).observe(document.body, { childList: true, subtree: true });
-  document.addEventListener('click', () => {
-    setTimeout(kemasKiniModalJadual, 100);
-    setTimeout(kemasKiniModalJadual, 300);
-  });
-})();
+  
 </script>
 </body>
 </html>
