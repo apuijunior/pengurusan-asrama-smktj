@@ -2931,8 +2931,18 @@ if (activeMain) {
     'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'
   ];
 
-  const SENARAI_TARIKH = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
-
+ const SENARAI_TARIKH = (() => {
+  const senarai = [];
+  const mula = new Date(2027, 0, 1);
+  const tamat = new Date(2027, 11, 31);
+  for (let d = new Date(mula); d <= tamat; d.setDate(d.getDate() + 1)) {
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const yyyy = d.getFullYear();
+    senarai.push(`${dd}.${mm}.${yyyy}`);
+  }
+  return senarai;
+})();
   const SENARAI_MINGGU = [
     'Minggu 1',
     'Minggu 2',
@@ -3239,17 +3249,18 @@ if (activeMain) {
 
     const opt0 = document.createElement('option');
     opt0.value = '';
-    opt0.textContent = '-- Pilih Tarikh / Hari --';
+    opt0.textContent = '-- Pilih Hari --';
     sel.appendChild(opt0);
 
-    SENARAI_TARIKH_HARI.forEach(item => {
-      const opt = document.createElement('option');
-      opt.value = item;
-      opt.textContent = item;
-      sel.appendChild(opt);
-    });
+    const SENARAI_HARI_SAHAJA = ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'];
+SENARAI_HARI_SAHAJA.forEach(item => {
+  const opt = document.createElement('option');
+  opt.value = item;
+  opt.textContent = item;
+  sel.appendChild(opt);
+});
 
-    if (nilaiAsal && SENARAI_TARIKH_HARI.includes(nilaiAsal)) {
+    if (nilaiAsal && SENARAI_HARI_SAHAJA.includes(nilaiAsal)) {
       sel.value = nilaiAsal;
     }
     sel.dataset.tarikhHariSiap = '1';
