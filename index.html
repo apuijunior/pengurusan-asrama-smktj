@@ -3063,7 +3063,7 @@ if (activeMain) {
     if (inp.dataset.wardenDdSiap === '1' || inp.tagName === 'TEXTAREA') return;
     
 const infoMedan = ((inp.name || '') + ' ' + (inp.id || '') + ' ' + (inp.placeholder || '') + ' ' + (inp.closest('div')?.innerText || '')).toLowerCase();
-if (infoMedan.includes('lunch') || infoMedan.includes('makan tengah hari')) return;
+if (inp.name === 'lunch' || infoMedan.includes('lunch') || infoMedan.includes('makan tengah hari')) return;
     
     const sel = document.createElement('select');
       sel.className = inp.className;
@@ -3257,7 +3257,7 @@ if (infoMedan.includes('lunch') || infoMedan.includes('makan tengah hari')) retu
   function isiSelectTarikhHari(sel) {
     if (!sel || sel.dataset.tarikhHariSiap === '1') return;
 const infoSel = ((sel.name || '') + ' ' + (sel.id || '') + ' ' + (sel.closest('div')?.innerText || '')).toLowerCase();
-if (infoSel.includes('lunch') || infoSel.includes('makan tengah hari')) return;
+if (sel.name === 'lunch' || infoSel.includes('lunch') || infoSel.includes('makan tengah hari')) return;
 
     const nilaiAsal = sel.value;
     sel.innerHTML = '';
@@ -3287,12 +3287,14 @@ SENARAI_HARI_SAHAJA.forEach(item => {
     semuaSelect.forEach(sel => {
       const teksKotak = (sel.closest('div')?.innerText || '').toLowerCase();
       const teksOpsyen = Array.from(sel.options).map(o => (o.textContent || '').toLowerCase()).join(' ');
-const teksLuas = (
-        (sel.closest('div, form, section, tr, td')?.innerText || '') + ' ' +
-        (sel.parentElement?.innerText || '') + ' ' +
-        (sel.id || '') + ' ' +
-        (sel.name || '')
-      ).toLowerCase();
+
+       const teksLuas = (
+  (sel.closest('div, form, section, tr, td')?.innerText || '') + ' ' +
+  (sel.parentElement?.innerText || '') + ' ' +
+  (sel.id || '') + ' ' +
+  (sel.name || '')
+).toLowerCase();
+
 
       const adalahDropdownHariMenu =
         (teksLuas.includes('makan tengah hari') || teksLuas.includes('lunch') || teksLuas.includes('menu makanan')) &&
