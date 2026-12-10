@@ -3281,15 +3281,17 @@ SENARAI_HARI_SAHAJA.forEach(item => {
     semuaSelect.forEach(sel => {
       const teksKotak = (sel.closest('div')?.innerText || '').toLowerCase();
       const teksOpsyen = Array.from(sel.options).map(o => (o.textContent || '').toLowerCase()).join(' ');
-if (/tengah hari|lunch|sarapan|minum|petang|malam/.test(teksKotak)) return;
-```[cite: 20]
-
-### Langkah Pantas Selepas Isi Baris 3284
-* Klik **Commit changes**, tunggu kira-kira 1 minit, lalu tekan **`Ctrl + Shift + R`** di pelayar.
-* Buka **Tambah Jadual Menu Makanan** di modul **1.6 Menu Makan** dan semak sama ada **Makan Tengah Hari** sudah berhenti bertukar kepada dropdown hari[cite: 8, 15, 20].
-
-Jika selepas muat semula kotak itu masih berbentuk dropdown (kerana elemen asal sudah bertukar kepada `<select>`), beritahu saya supaya kita kembalikan kotak teks kosongnya terus.
-      if (teksKotak.includes('warden standby') || teksOpsyen.includes('pilih warden standby')) {
+if (/tengah hari|lunch/.test(teksKotak)) {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = sel.className;
+        inp.id = sel.dataset.linkedInputId || sel.id.replace(/_dd$/, '');
+        inp.name = sel.name || 'lunch';
+        inp.placeholder = 'Contoh: Nasi Putih & Ayam Masak Merah';
+        inp.value = '';
+        sel.replaceWith(inp);
+        return;
+      }
         isiSelectWarden(sel, '-- Pilih Warden Standby --');
       } else if (teksKotak.includes('warden bertugas') || teksOpsyen.includes('pilih warden bertugas')) {
         isiSelectWarden(sel, '-- Pilih Warden Bertugas --');
