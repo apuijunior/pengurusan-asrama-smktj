@@ -3297,8 +3297,8 @@ SENARAI_HARI_SAHAJA.forEach(item => {
 
 
       const adalahDropdownHariMenu =
-        (teksLuas.includes('makan tengah hari') || teksLuas.includes('lunch') || teksLuas.includes('menu makanan')) &&
-        (teksOpsyen.includes('pilih hari') || teksOpsyen.includes('isnin') || teksOpsyen.includes('ahad'));
+      (sel.name === 'lunch' || teksKotak.includes('makan tengah hari') || teksLuas.includes('makan tengah hari') || teksLuas.includes('lunch') || teksLuas.includes('menu makanan')) &&
+      (teksOpsyen.includes('pilih hari') || teksOpsyen.includes('isnin') || teksOpsyen.includes('ahad'));
 
       if (adalahDropdownHariMenu) {
         const inp = document.createElement('input');
@@ -3322,7 +3322,36 @@ SENARAI_HARI_SAHAJA.forEach(item => {
       }
     });
   }
+function paksaMakanTengahHariTeks() {
+  const modal = Array.from(document.querySelectorAll('div, form, section')).find(el =>
+    (el.innerText || '').includes('Tambah Jadual Menu Makanan') &&
+    (el.innerText || '').includes('Makan Tengah Hari')
+  );
+  const akar = modal || document;
 
+  akar.querySelectorAll('select[name="lunch"]').forEach(sel => {
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.name = 'lunch';
+    inp.className = sel.className;
+    inp.placeholder = 'Contoh: Nasi Putih & Ayam Masak Merah';
+    inp.dataset.wardenDdSiap = '1';
+    inp.dataset.tarikhHariSiap = '1';
+    const nilai = (sel.value || '').trim();
+    const senaraiHari = ['', '-- Pilih Hari --', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'];
+    inp.value = senaraiHari.includes(nilai) ? '' : nilai;
+    sel.replaceWith(inp);
+  });
+}
+
+document.addEventListener('click', () => {
+  setTimeout(paksaMakanTengahHariTeks, 50);
+  setTimeout(paksaMakanTengahHariTeks, 250);
+}, true);
+
+new MutationObserver(() => {
+  paksaMakanTengahHariTeks();
+}).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('click', () => {
     setTimeout(kemasKiniModalJadual, 100);
     setTimeout(kemasKiniModalJadual, 300);
