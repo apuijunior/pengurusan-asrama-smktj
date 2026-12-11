@@ -1470,10 +1470,10 @@ if (typeof window.saveList !== 'function') {
   document.getElementById('tbody-1-2').innerHTML = rows.length
    ? rows.map(({ item, idx }) => `
         <tr class="hover:bg-slate-50/80">
-          <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.period || '-'}</td>
-          <td class="py-4 px-4 font-bold text-[#15459c]">${item.warden || '-'}</td>
-          <td class="py-4 px-4 text-slate-700">${item.standby || '-'}</td>
-          <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
+                  <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${[item.tarikh, item.hari].filter(v => v && v !== '-').join(' / ') || item.period || '-'}</td>
+                  <td class="py-4 px-4 font-bold text-[#15459c]">${item.warden || '-'}</td>
+                  <td class="py-4 px-4 text-slate-700">${item.standby || '-'}</td>
+                  <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
           <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
           <button type="button" onclick="window.__openModal('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7]">
           <button type="button" onclick="window.__deleteItem('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48]">
