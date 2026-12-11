@@ -1445,26 +1445,59 @@ if (typeof window.saveList !== 'function') {
           const wVal = String(weekVal || '').trim().toLowerCase();
           const mVal = String(monthVal || '').trim().toLowerCase();
 
-          const mingguRekod = item.minggu || item.week || '';
-          const okWeek =
-            !wVal ||
-            wVal === 'all' ||
-            wVal.includes('semua') ||
-            !mingguRekod ||
-            String(mingguRekod).toLowerCase() === wVal ||
-            String(idx + 1) === wVal.replace(/\D+/g, '');
+          // Filter Minggu
+          const mingguRekod = String(item.minggu || item.week || '').trim().toLowerCase();
+          const noMingguDipilih = !wVal || wVal === 'all' || wVal.includes('semua');
+          let okWeek = true;
+          if (!noMingguDipilih) {
+            const numMingguDipilih = wVal.replace(/\D+/g, '');
+            if (mingguRekod) {
+              okWeek =
+                mingguRekod === wVal ||
+                (numMingguDipilih && mingguRekod.replace(/\D+/g, '') === numMingguDipilih);
+            } else {
+              const mMatch = String(item.tarikh || '').match(/(\d{1,2})[-./](\d{1,2})[-./](\d{2,4})/);
+              if (mMatch) {
+                const hariBulan = parseInt(
+                  mMatch[1].length === 4 ? mMatch[3] : mMatch[1],
+                  10
+                );
+                const mingguKiraan = Math.min(5, Math.max(1, Math.ceil(hariBulan / 7)));
+                okWeek = numMingguDipilih ? String(mingguKiraan) === numMingguDipilih : true;
+              } else {
+                okWeek = true;
+              }
+            }
+          }
 
+          // Filter Bulan
           let padanBulan = true;
-          if (mVal && mVal !== 'all' && !mVal.includes('semua')) {
-            const teksCarian = `${item.period || ''} ${item.tarikh || ''}`.toLowerCase();
+          const noBulanDipilih = !mVal || mVal === 'all' || mVal.includes('semua');
+          if (!noBulanDipilih) {
             const idxBulan = namaBulanMelayu.findIndex(b => b.startsWith(mVal.slice(0, 3)));
             const kodBulan = idxBulan >= 0 ? String(idxBulan + 1).padStart(2, '0') : '';
-            const adaKodBulanLain = kodBulan && /-\d{2}-/.test(item.tarikh || '') && !(item.tarikh || '').includes(`-${kodBulan}-`);
-            padanBulan =
-              !adaKodBulanLain &&
-              (teksCarian.includes(mVal) ||
-                (kodBulan && (item.tarikh || '').includes(`-${kodBulan}-`)) ||
-                !(item.tarikh || ''));
+            const teks = `${item.period || ''} ${item.tarikh || ''} ${item.hari || ''}`.toLowerCase();
+
+            let bulanRekod = '';
+            const isoMatch = String(item.tarikh || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            const dmyMatch = String(item.tarikh || '').match(/^(\d{1,2})[-./](\d{1,2})[-./](\d{2,4})$/);
+            if (isoMatch) {
+              bulanRekod = isoMatch[2];
+            } else if (dmyMatch) {
+              bulanRekod = String(dmyMatch[2]).padStart(2, '0');
+            }
+
+            if (bulanRekod && kodBulan) {
+              padanBulan = bulanRekod === kodBulan;
+            } else if (kodBulan) {
+              padanBulan =
+                teks.includes(mVal) ||
+                teks.includes(`-${kodBulan}-`) ||
+                teks.includes(`.${kodBulan}.`) ||
+                teks.includes(`/${kodBulan}/`);
+            } else {
+              padanBulan = teks.includes(mVal);
+            }
           }
 
           return okWeek && padanBulan;
