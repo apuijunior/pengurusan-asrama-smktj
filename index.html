@@ -1421,50 +1421,54 @@ if (typeof window.saveList !== 'function') {
   }
 
   const weekVal = weekSel ? weekSel.value : 'all';
-  const monthVal = document.getElementById('filter-1-2-month')?.value || 'all';
+      const monthVal = document.getElementById('filter-1-2-month')?.value || 'all';
 
-  const namaBulanMelayu = [
-    'januari', 'februari', 'mac', 'april', 'mei', 'jun',
-    'julai', 'ogos', 'september', 'oktober', 'november', 'disember'
-  ];
+      const namaBulanMelayu = [
+        'januari', 'februari', 'mac', 'april', 'mei', 'jun',
+        'julai', 'ogos', 'september', 'oktober', 'november', 'disember'
+      ];
 
-  const rows = all
-    .map((item, idx) => {
-      let paparanTarikhHari = item.period || '';
-      if (item.tarikh || item.hari) {
-        let tarikhCantik = item.tarikh || '';
-        if (/^\d{4}-\d{2}-\d{2}$/.test(tarikhCantik)) {
-          const [thn, bln, hr] = tarikhCantik.split('-');
-          tarikhCantik = hr + '.' + bln + '.' + thn;
-        }
-        paparanTarikhHari = [tarikhCantik, item.hari].filter(Boolean).join(' (') + (item.tarikh && item.hari ? ')' : '');
-      }
-      return { item: { ...item, period: paparanTarikhHari || '-' }, idx };
-    })
-    .filter(({ item, idx }) => {
-      const mingguRekod = item.minggu || item.week || '';
-      const okWeek =
-        weekVal === 'all' ||
-        !mingguRekod ||
-        String(mingguRekod).toLowerCase() === String(weekVal).toLowerCase() ||
-        String(idx + 1) === weekVal.replace(/\D+/g, '');
+      const rows = all
+        .map((item, idx) => {
+          let paparanTarikhHari = item.period || '';
+          if (item.tarikh || item.hari) {
+            let tarikhCantik = item.tarikh || '';
+            if (/^\d{4}-\d{2}-\d{2}$/.test(tarikhCantik)) {
+              const [thn, bln, hr] = tarikhCantik.split('-');
+              tarikhCantik = hr + '.' + bln + '.' + thn;
+            }
+            paparanTarikhHari = [tarikhCantik, item.hari].filter(Boolean).join(' (') + (item.tarikh && item.hari ? ')' : '');
+          }
+          return { item: { ...item, period: paparanTarikhHari || '-' }, idx };
+        })
+        .filter(({ item, idx }) => {
+          const wVal = String(weekVal || '').trim().toLowerCase();
+          const mVal = String(monthVal || '').trim().toLowerCase();
 
-      const teksCarian = `${item.period || ''} ${item.tarikh || ''}`.toLowerCase();
-      let padanBulan = true;
-      if (monthVal !== 'all') {
-        const mLower = monthVal.toLowerCase();
-        const idxBulan = namaBulanMelayu.findIndex(b => b.startsWith(mLower.slice(0, 3)));
-        const kodBulan = idxBulan >= 0 ? String(idxBulan + 1).padStart(2, '0') : '';
-        const adaKodBulanLain = /-\d{2}-/.test(item.tarikh || '') && !(item.tarikh || '').includes(`-${kodBulan}-`);
-        padanBulan =
-          !adaKodBulanLain &&
-          (teksCarian.includes(mLower) ||
-            (kodBulan && (item.tarikh || '').includes(`-${kodBulan}-`)) ||
-            !(item.tarikh || ''));
-      }
+          const mingguRekod = item.minggu || item.week || '';
+          const okWeek =
+            !wVal ||
+            wVal === 'all' ||
+            wVal.includes('semua') ||
+            !mingguRekod ||
+            String(mingguRekod).toLowerCase() === wVal ||
+            String(idx + 1) === wVal.replace(/\D+/g, '');
 
-      return okWeek && padanBulan;
-    });
+          let padanBulan = true;
+          if (mVal && mVal !== 'all' && !mVal.includes('semua')) {
+            const teksCarian = `${item.period || ''} ${item.tarikh || ''}`.toLowerCase();
+            const idxBulan = namaBulanMelayu.findIndex(b => b.startsWith(mVal.slice(0, 3)));
+            const kodBulan = idxBulan >= 0 ? String(idxBulan + 1).padStart(2, '0') : '';
+            const adaKodBulanLain = kodBulan && /-\d{2}-/.test(item.tarikh || '') && !(item.tarikh || '').includes(`-${kodBulan}-`);
+            padanBulan =
+              !adaKodBulanLain &&
+              (teksCarian.includes(mVal) ||
+                (kodBulan && (item.tarikh || '').includes(`-${kodBulan}-`)) ||
+                !(item.tarikh || ''));
+          }
+
+          return okWeek && padanBulan;
+        });
 
 
   document.getElementById('tbody-1-2').innerHTML = rows.length
