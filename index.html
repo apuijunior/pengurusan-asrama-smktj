@@ -2162,6 +2162,8 @@ fields: [
       saveList(schema.key, list);
       document.getElementById('crud-modal').classList.add('hidden');
       renderAllModules();
+if (activeModalSub === '1.2') window.render1_2?.();
+if (activeModalSub === '1.6') window.render1_6?.();
     });
 
     document.getElementById('btn-add-1-1').addEventListener('click', () => window.__openModal('1.1', -1));
