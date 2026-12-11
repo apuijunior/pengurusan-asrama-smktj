@@ -1479,8 +1479,8 @@ if (typeof window.saveList !== 'function') {
                   <td class="py-4 px-4 text-slate-700">${item.standby || '-'}</td>
                   <td class="py-4 px-4 text-slate-700">${item.note || '-'}</td>
           <td class="no-print py-4 px-4 text-center whitespace-nowrap space-x-1.5">
-          <button type="button" onclick="window.__openModal('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7]">
-          <button type="button" onclick="window.__deleteItem('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48]">
+          <button type="button" onclick="window.__openModal('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#fef3c7] text-amber-900 font-semibold text-xs">Sunting</button>
+                  <button type="button" onclick="window.__deleteItem('1.2', ${idx})" class="px-3 py-1.5 rounded-lg bg-[#e11d48] text-white font-semibold text-xs">Padam</button>
               </td>
             </tr>
           `).join('')
