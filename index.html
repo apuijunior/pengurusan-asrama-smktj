@@ -1376,7 +1376,7 @@ if (typeof window.saveList !== 'function') {
         .trim() || '-';
     }
 
-    function matchesWeekMonth(item, weekSelId, monthSelId) {
+function matchesWeekMonth(item, weekSelId, monthSelId) {
   const wEl = document.getElementById(weekSelId);
   const mEl = document.getElementById(monthSelId);
   const wVal = wEl ? String(wEl.value || 'all').trim() : 'all';
@@ -1407,9 +1407,8 @@ if (typeof window.saveList !== 'function') {
     ['disember', 'dec', '12']
   ];
 
-  const dtStr = String(item.datetime || item.date || item.tarikh || '');
-  const monthField = String(item.month || item.bulan || '').toLowerCase();
-  const haystack = `${monthField} ${dtStr}`.toLowerCase();
+  const dtStr = String(item.datetime || item.date || item.tarikh || '').trim();
+  const monthField = String(item.month || item.bulan || '').trim().toLowerCase();
 
   let bulanAngka = '';
   const isoMatch = dtStr.match(/\b(\d{4})[-./](\d{1,2})[-./](\d{1,2})\b/);
@@ -1420,19 +1419,26 @@ if (typeof window.saveList !== 'function') {
     bulanAngka = String(dmyMatch[2]).padStart(2, '0');
   }
 
+  let bulanDariField = '';
+  if (/^(0?[1-9]|1[0-2])$/.test(monthField)) {
+    bulanDariField = monthField.padStart(2, '0');
+  }
+
   const padanKumpulan = bulanList.find(grp =>
     grp[0] === mVal || grp[1] === mVal || grp[2] === mVal || grp[0].startsWith(mVal)
   );
 
-  let okM = haystack.includes(mVal);
+  let okM = false;
   if (padanKumpulan) {
     const [namaPenuh, singkatan, kodDuaDigit] = padanKumpulan;
     okM =
-      okM ||
-      haystack.includes(namaPenuh) ||
-      haystack.includes(singkatan) ||
       bulanAngka === kodDuaDigit ||
-      new RegExp(`(^|[^0-9])${kodDuaDigit}([^0-9]|$)`).test(dtStr);
+      bulanDariField === kodDuaDigit ||
+      monthField === namaPenuh ||
+      monthField === singkatan ||
+      new RegExp(`\\b(${namaPenuh}|${singkatan})\\b`, 'i').test(`${monthField} ${dtStr}`);
+  } else {
+    okM = `${monthField} ${dtStr}`.toLowerCase().includes(mVal);
   }
 
   return okW && okM;
