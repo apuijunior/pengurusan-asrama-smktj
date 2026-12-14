@@ -1622,7 +1622,40 @@ function matchesWeekMonth(item, weekSelId, monthSelId) {
           }).join('')
         : `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Tiada rekod enrolmen bilik.</td></tr>`;
     }
+function syncDashboardEnrolmen() {
+  const rooms = loadList(KEY_1_4, SEED_1_4);
+  let aspuraOcc = 0, aspuraCap = 0;
+  let aspuriOcc = 0, aspuriCap = 0;
 
+  rooms.forEach(item => {
+    const blk = String(item.block || '').toLowerCase();
+    const occ = Number(item.occupants || 0);
+    const cap = Number(item.capacity || 0);
+
+    if (blk.includes('aspuri') || blk.includes('blok a') || blk.includes('blok b')) {
+      aspuriOcc += occ;
+      aspuriCap += cap;
+    } else {
+      aspuraOcc += occ;
+      aspuraCap += cap;
+    }
+  });
+
+  const maxAspura = Math.max(260, aspuraCap);
+  const maxAspuri = Math.max(144, aspuriCap);
+  const totalOcc = aspuraOcc + aspuriOcc;
+  const totalCap = maxAspura + maxAspuri;
+  const totalPct = ((totalOcc / totalCap) * 100).toFixed(1);
+
+  document.getElementById('dash-enrolmen-total').textContent = `${totalOcc} / ${totalCap}`;
+  document.getElementById('dash-enrolmen-pct').textContent = `${totalPct}% Kapasiti Terisi`;
+  document.getElementById('dash-aspura-text').textContent = `${aspuraOcc} / ${maxAspura} Atlet`;
+  document.getElementById('dash-aspura-bar').style.width = `${(aspuraOcc / maxAspura) * 100}%`;
+  document.getElementById('dash-aspuri-text').textContent = `${aspuriOcc} / ${maxAspuri} Atlet`;
+  document.getElementById('dash-aspuri-bar').style.width = `${(aspuriOcc / maxAspuri) * 100}%`;
+}
+
+document.addEventListener('DOMContentLoaded', syncDashboardEnrolmen);
     function render1_5() {
       const all = loadList(KEY_1_5, SEED_1_5);
       const roomSel = document.getElementById('filter-1-5-room');
