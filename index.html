@@ -2260,22 +2260,28 @@ fields: [
         document.getElementById('crud-modal').classList.add('hidden');
       });
 
-      if (sub === '1.1') {
-        [180, 450].forEach(delay => {
-          setTimeout(() => {
-            const nameEl = document.querySelector('#crud-form [name="name"]');
-            if (nameEl && nameEl.tagName === 'SELECT') {
-              const inp = document.createElement('input');
-              inp.type = 'text';
-              inp.name = 'name';
-              inp.required = true;
-              inp.value = current.name ? cleanWardenName(current.name) : '';
-              inp.placeholder = 'Contoh: Cikgu Kolan / Puan Max / Encik Rahman';
-              inp.className = nameEl.className || 'w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm';
-              nameEl.replaceWith(inp);
-            }
-          }, delay);
-        });
+    if (sub === '1.1') {
+  [150, 450, 800].forEach(delay => {
+    setTimeout(() => {
+      const form = document.getElementById('crud-form');
+      if (!form) return;
+
+      // 1. Kembalikan input teks Nama Warden & hapus <select> sisipan di sebelahnya
+      const nameInput = form.querySelector('input[name="name"]');
+      if (nameInput) {
+        const nextEl = nameInput.nextElementSibling;
+        if (nextEl && nextEl.tagName === 'SELECT') {
+          nextEl.remove();
+        }
+        nameInput.style.display = '';
+        nameInput.type = 'text';
+        nameInput.required = true;
+        nameInput.placeholder = 'Contoh: Cikgu Kolan / Puan Max / Encik Rahman';
+        if (!nameInput.value && current.name) {
+          nameInput.value = typeof cleanWardenName === 'function'
+            ? cleanWardenName(current.name)
+            : current.name;
+        }
       }
       document.getElementById('crud-modal').classList.remove('hidden');
     };
