@@ -1932,7 +1932,19 @@ document.addEventListener('DOMContentLoaded', syncDashboardEnrolmen);
         editTitle: 'Sunting Maklumat Staf & Warden',
         fields: [
           { name: 'name', label: 'Nama Warden', placeholder: 'Contoh: Cikgu Kolan', required: true },
-          { name: 'role', label: 'Jawatan', placeholder: 'Contoh: Ketua Warden', required: true },
+          {
+        name: 'role',
+        label: 'Jawatan',
+        type: 'select',
+        required: true,
+        options: [
+          'Ketua Warden',
+          'Penolong Ketua Warden',
+          'Warden',
+          'Penyelia Asrama',
+          'Staf Sokongan'
+        ]
+      },
           { name: 'blockDuty', label: 'Blok / Tugas', placeholder: 'Contoh: Semua Blok', required: true },
           { name: 'phone', label: 'No. Telefon', placeholder: 'Contoh: 013-8114520', required: true }
         ]
