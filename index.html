@@ -2317,6 +2317,86 @@ fields: [
           }, delay);
         });
       }
+      if (sub === '1.2') {
+  const senaraiStaf = [
+    'Cikgu Kolan',
+    'Cikgu Alexander',
+    'Cikgu Aldrin',
+    'Cikgu Mohd Tirmidzi',
+    'Cikgu Amy',
+    'Cikgu Aqilah',
+    'Puan Norrizan',
+    'Puan Max',
+    'Encik Rahman'
+  ];
+  const senaraiHari = ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'];
+
+  function binaSelect(el, senarai, placeholderText, nilaiAsal) {
+    if (!el) return;
+    if (el.tagName === 'SELECT') {
+      if (el.options.length <= 1) {
+        const val = el.value || nilaiAsal || '';
+        el.innerHTML = '';
+        const opt0 = document.createElement('option');
+        opt0.value = '';
+        opt0.textContent = placeholderText;
+        el.appendChild(opt0);
+
+        senarai.forEach(function (item) {
+          const opt = document.createElement('option');
+          opt.value = item;
+          opt.textContent = item;
+          if (val === item) opt.selected = true;
+          el.appendChild(opt);
+        });
+      }
+      return;
+    }
+
+    const sel = document.createElement('select');
+    if (el.name) sel.name = el.name;
+    if (el.id) sel.id = el.id;
+    if (el.required) sel.required = true;
+    sel.className = el.className || 'w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm';
+
+    const opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = placeholderText;
+    sel.appendChild(opt0);
+
+    const val = el.value || nilaiAsal || '';
+    senarai.forEach(function (item) {
+      const opt = document.createElement('option');
+      opt.value = item;
+      opt.textContent = item;
+      if (val === item) opt.selected = true;
+      sel.appendChild(opt);
+    });
+
+    el.replaceWith(sel);
+  }
+
+  [200, 550].forEach(function (delay) {
+    setTimeout(function () {
+      const form = document.getElementById('crud-form');
+      if (!form) return;
+
+      [...form.querySelectorAll('input, select')].forEach(function (el) {
+        if (el.name === 'date' || el.type === 'date') return;
+        const lbl = (el.closest('div')?.querySelector('label')?.textContent || '').toLowerCase();
+        const info = ((el.name || '') + ' ' + (el.id || '') + ' ' + lbl).toLowerCase();
+
+        if (/standby/.test(info)) {
+          binaSelect(el, senaraiStaf, '-- Pilih Warden Standby --', current[el.name] || '');
+        } else if (/bertugas|warden|petugas/.test(info)) {
+          binaSelect(el, senaraiStaf, '-- Pilih Warden Bertugas --', current[el.name] || '');
+        } else if (/\bhari\b|\bday\b/.test(info)) {
+          binaSelect(el, senaraiHari, '-- Pilih Hari --', current[el.name] || '');
+        }
+      });
+    }, delay);
+  });
+}
       document.getElementById('crud-modal').classList.remove('hidden');
     };
 
