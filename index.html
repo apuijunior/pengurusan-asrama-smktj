@@ -2260,28 +2260,62 @@ fields: [
         document.getElementById('crud-modal').classList.add('hidden');
       });
 
-    if (sub === '1.1') {
-  [150, 450, 800].forEach(delay => {
-    setTimeout(() => {
-      const form = document.getElementById('crud-form');
-      if (!form) return;
+   if (sub === '1.1') {
+        [150, 450, 800].forEach(function (delay) {
+          setTimeout(function () {
+            const form = document.getElementById('crud-form');
+            if (!form) return;
 
-      // 1. Kembalikan input teks Nama Warden & hapus <select> sisipan di sebelahnya
-      const nameInput = form.querySelector('input[name="name"]');
-      if (nameInput) {
-        const nextEl = nameInput.nextElementSibling;
-        if (nextEl && nextEl.tagName === 'SELECT') {
-          nextEl.remove();
-        }
-        nameInput.style.display = '';
-        nameInput.type = 'text';
-        nameInput.required = true;
-        nameInput.placeholder = 'Contoh: Cikgu Kolan / Puan Max / Encik Rahman';
-        if (!nameInput.value && current.name) {
-          nameInput.value = typeof cleanWardenName === 'function'
-            ? cleanWardenName(current.name)
-            : current.name;
-        }
+            const nameInput = form.querySelector('input[name="name"]');
+            if (nameInput) {
+              const nextEl = nameInput.nextElementSibling;
+              if (nextEl && nextEl.tagName === 'SELECT') {
+                nextEl.remove();
+              }
+              nameInput.style.display = '';
+              nameInput.type = 'text';
+              nameInput.required = true;
+              nameInput.placeholder = 'Contoh: Cikgu Kolan / Puan Max / Encik Rahman';
+              if (!nameInput.value && current.name) {
+                nameInput.value = typeof cleanWardenName === 'function'
+                  ? cleanWardenName(current.name)
+                  : current.name;
+              }
+            }
+
+            const roleEl = form.querySelector('[name="role"]');
+            const daftarJawatan = [
+              'Ketua Warden',
+              'Penolong Ketua Warden',
+              'Warden',
+              'Pembantu Warden',
+              'Penyelia Asrama',
+              'Staf Sokongan'
+            ];
+            if (roleEl && roleEl.tagName !== 'SELECT') {
+              const sel = document.createElement('select');
+              sel.name = 'role';
+              sel.required = true;
+              sel.className = roleEl.className || 'w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm';
+
+              const optDefault = document.createElement('option');
+              optDefault.value = '';
+              optDefault.textContent = '-- Pilih Jawatan --';
+              sel.appendChild(optDefault);
+
+              const nilaiSekarang = roleEl.value || current.role || '';
+              daftarJawatan.forEach(function (j) {
+                const opt = document.createElement('option');
+                opt.value = j;
+                opt.textContent = j;
+                if (nilaiSekarang === j) opt.selected = true;
+                sel.appendChild(opt);
+              });
+
+              roleEl.replaceWith(sel);
+            }
+          }, delay);
+        });
       }
       document.getElementById('crud-modal').classList.remove('hidden');
     };
