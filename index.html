@@ -2814,7 +2814,9 @@ if (activeMain) {
 
     semuaInput.forEach(el => {
       if (el.dataset.dropdownSiap === '1') return;
-
+if (el.closest('#crud-modal') && /Staf\s*&\s*Warden/i.test(document.getElementById('crud-modal-title')?.textContent || '')) {
+      return;
+    }
       const info = (
         (el.id || '') + ' ' +
         (el.name || '') + ' ' +
@@ -2909,6 +2911,8 @@ if (activeMain) {
     'Cikgu Amy',
     'Cikgu Aqilah',
     'Puan Norrizan'
+    'Puan Max',
+    'Encik Rahman'
   ];
 
   const SENARAI_HARI = [
