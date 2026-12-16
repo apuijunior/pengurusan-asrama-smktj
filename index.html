@@ -2397,6 +2397,102 @@ fields: [
     }, delay);
   });
 }
+      if (sub === '1.5') {
+  const senaraiBilik = [
+    ...Array.from({ length: 6 }, (_, i) => `Komanwel ${i + 1}`),
+    ...Array.from({ length: 6 }, (_, i) => `Olimpik ${i + 1}`),
+    ...Array.from({ length: 8 }, (_, i) => `Blok A${i + 1}`),
+    ...Array.from({ length: 4 }, (_, i) => `Blok B${i + 1}`)
+  ];
+
+  const senaraiKatil = Array.from({ length: 18 }, (_, i) => String(i + 1).padStart(2, '0'));
+
+  const senaraiKelas = [
+    '1S1', '1S2', '1S3', '1S4',
+    '2S1', '2S2', '2S3', '2S4',
+    '3A1', '3A2', '3A3', '3A4',
+    '4K1', '4K2', '4K3', '4K4',
+    '5O1', '5O2', '5O3', '5O4'
+  ];
+
+  const senaraiSukan = [
+    'Olahraga',
+    'Bola Jaring',
+    'Bola Sepak',
+    'Sepak Takraw',
+    'Badminton',
+    'Tenis',
+    'Lain-lain'
+  ];
+
+  function tukarKeDropdown(el, senarai, placeholderText, nilaiAsal) {
+    if (!el) return;
+
+    const val = el.value || nilaiAsal || '';
+
+    if (el.tagName === 'SELECT') {
+      if (el.options.length <= 1) {
+        el.innerHTML = '';
+        const opt0 = document.createElement('option');
+        opt0.value = '';
+        opt0.textContent = placeholderText;
+        el.appendChild(opt0);
+
+        senarai.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item;
+          opt.textContent = item;
+          if (val === item) opt.selected = true;
+          el.appendChild(opt);
+        });
+      }
+      return;
+    }
+
+    const sel = document.createElement('select');
+    if (el.name) sel.name = el.name;
+    if (el.id) sel.id = el.id;
+    if (el.required) sel.required = true;
+    sel.className = el.className || 'w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm';
+
+    const opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = placeholderText;
+    sel.appendChild(opt0);
+
+    senarai.forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = item;
+      opt.textContent = item;
+      if (val === item) opt.selected = true;
+      sel.appendChild(opt);
+    });
+
+    el.replaceWith(sel);
+  }
+
+  [150, 450].forEach(delay => {
+    setTimeout(() => {
+      const form = document.getElementById('crud-form');
+      if (!form) return;
+
+      [...form.querySelectorAll('input, select')].forEach(el => {
+        const lbl = (el.closest('div')?.querySelector('label')?.textContent || '').toLowerCase();
+        const info = `${el.name || ''} ${el.id || ''} ${lbl}`.toLowerCase();
+
+        if (/bilik/.test(info)) {
+          tukarKeDropdown(el, senaraiBilik, '-- Pilih Bilik --', current[el.name] || current.room || current.bilik || '');
+        } else if (/katil/.test(info)) {
+          tukarKeDropdown(el, senaraiKatil, '-- Pilih No. Katil --', current[el.name] || current.bed || current.noKatil || '');
+        } else if (/kelas/.test(info)) {
+          tukarKeDropdown(el, senaraiKelas, '-- Pilih Kelas --', current[el.name] || current.className || current.kelas || '');
+        } else if (/sukan/.test(info)) {
+          tukarKeDropdown(el, senaraiSukan, '-- Pilih Sukan --', current[el.name] || current.sport || current.sukan || '');
+        }
+      });
+    }, delay);
+  });
+}
       document.getElementById('crud-modal').classList.remove('hidden');
     };
 
