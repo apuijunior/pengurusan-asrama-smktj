@@ -2511,82 +2511,92 @@ fields: [
     '14.01.2027'
   ];
 
-  const senaraiBulan = [
+  const namaBulanSahaja = [
     'januari', 'februari', 'mac', 'april', 'mei', 'jun',
     'julai', 'ogos', 'september', 'oktober', 'november', 'disember'
   ];
 
-  [150, 450].forEach(function (delay) {
-    setTimeout(function () {
-      const form = document.getElementById('crud-form');
-      if (!form) return;
+  function isikanPilihanTarikh(sel) {
+    if (!sel || sel.tagName !== 'SELECT') return;
+    const nilaiTerpilih = sel.value || current.tarikh || current.date || '';
 
-      [...form.querySelectorAll('input, select')].forEach(function (el) {
-        const div = el.closest('div');
-        const lbl = div ? div.querySelector('label') : null;
-        const teksLabel = (lbl ? lbl.textContent : '').trim().toLowerCase();
-        const nilaiPilihan = (el.value || '').trim().toLowerCase();
-        const info = ((el.name || '') + ' ' + (el.id || '') + ' ' + teksLabel).toLowerCase();
+    const teksPilihan = [...sel.options].map(o => (o.textContent || '').trim().toLowerCase());
+    const sudahAdaTarikh = daftarTarikh.some(t => [...sel.options].some(o => o.value === t));
+    const hanyaBulan = teksPilihan.some(t => namaBulanSahaja.includes(t));
 
-        const adalahSasaranTarikh =
-          /bulan|\bmonth\b|tarikh|\bdate\b/.test(info) ||
-          (el.tagName === 'SELECT' &&
-            (nilaiPilihan.includes('semua bulan') || senaraiBulan.includes(nilaiPilihan)));
+    if (sudahAdaTarikh && !hanyaBulan && sel.options.length > 1) return;
 
-        if (!adalahSasaranTarikh) return;
+    sel.disabled = false;
+    sel.style.display = '';
+    sel.innerHTML = '';
 
-        // Pastikan bekas (div) dan elemen sentiasa kelihatan & aktif
-        if (div) div.style.display = '';
-        if (lbl) lbl.textContent = 'Tarikh';
+    const opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = '-- Pilih Tarikh --';
+    sel.appendChild(opt0);
 
-        const valAsal =
-          current[el.name] ||
-          current.tarikh ||
-          current.date ||
-          (daftarTarikh.includes(el.value) ? el.value : '');
+    daftarTarikh.forEach(function (tgl) {
+      const opt = document.createElement('option');
+      opt.value = tgl;
+      opt.textContent = tgl;
+      if (nilaiTerpilih === tgl) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
 
-        if (el.tagName === 'SELECT') {
-          el.disabled = false;
-          el.style.display = '';
-          el.innerHTML = '';
+  function kemasKiniBorang23() {
+    const form = document.getElementById('crud-form');
+    if (!form) return;
 
-          const opt0 = document.createElement('option');
-          opt0.value = '';
-          opt0.textContent = '-- Pilih Tarikh --';
-          el.appendChild(opt0);
+    [...form.querySelectorAll('input, select')].forEach(function (el) {
+      const div = el.closest('div');
+      const lbl = div ? div.querySelector('label') : null;
+      const teksLabel = (lbl ? lbl.textContent : '').trim().toLowerCase();
+      const nilaiPilihan = (el.value || '').trim().toLowerCase();
+      const teksSemuaOption = el.tagName === 'SELECT'
+        ? [...el.options].map(o => (o.textContent || '').trim().toLowerCase())
+        : [];
+      const info = ((el.name || '') + ' ' + (el.id || '') + ' ' + teksLabel).toLowerCase();
 
-          daftarTarikh.forEach(function (tgl) {
-            const opt = document.createElement('option');
-            opt.value = tgl;
-            opt.textContent = tgl;
-            if (valAsal === tgl) opt.selected = true;
-            el.appendChild(opt);
-          });
-        } else {
-          const sel = document.createElement('select');
-          if (el.name) sel.name = el.name;
-          if (el.id) sel.id = el.id;
-          if (el.required) sel.required = true;
-          sel.className = el.className || 'w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm';
+      const adalahMedanTarikhAtauBulan =
+        /bulan|\bmonth\b|tarikh|\bdate\b/.test(info) ||
+        (el.tagName === 'SELECT' &&
+          (nilaiPilihan.includes('semua bulan') ||
+            teksSemuaOption.some(t => namaBulanSahaja.includes(t))));
 
-          const opt0 = document.createElement('option');
-          opt0.value = '';
-          opt0.textContent = '-- Pilih Tarikh --';
-          sel.appendChild(opt0);
+      if (!adalahMedanTarikhAtauBulan) return;
 
-          daftarTarikh.forEach(function (tgl) {
-            const opt = document.createElement('option');
-            opt.value = tgl;
-            opt.textContent = tgl;
-            if (valAsal === tgl) opt.selected = true;
-            sel.appendChild(opt);
-          });
+      if (div) div.style.display = '';
+      if (lbl) lbl.textContent = 'Tarikh';
 
-          el.replaceWith(sel);
-        }
-      });
-    }, delay);
+      if (el.tagName === 'SELECT') {
+        isikanPilihanTarikh(el);
+      } else {
+        const sel = document.createElement('select');
+        if (el.name) sel.name = el.name;
+        if (el.id) sel.id = el.id;
+        if (el.required) sel.required = true;
+        sel.className = el.className || 'w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm';
+        el.replaceWith(sel);
+        isikanPilihanTarikh(sel);
+      }
+    });
+  }
+
+  [150, 450, 800, 1300].forEach(function (delay) {
+    setTimeout(kemasKiniBorang23, delay);
   });
+
+  const formEl = document.getElementById('crud-form');
+  if (formEl && typeof MutationObserver !== 'undefined') {
+    const observer = new MutationObserver(function () {
+      kemasKiniBorang23();
+    });
+    observer.observe(formEl, { childList: true, subtree: true });
+    setTimeout(function () {
+      observer.disconnect();
+    }, 2500);
+  }
 }
       document.getElementById('crud-modal').classList.remove('hidden');
     };
