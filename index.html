@@ -3605,7 +3605,7 @@ if (inp.name === 'lunch' || infoMedan.includes('lunch') || infoMedan.includes('m
         nilaiEl.includes('semua bulan') ||
         teksOpsi.some(t => ['januari', 'februari', 'mac', 'april', 'mei', 'jun', 'julai', 'ogos', 'september', 'oktober', 'november', 'disember'].includes(t));
 
-      if (/\btarikh\b|\bdate\b/.test(info) || adalahBulanLama) {
+      if (/\btarikh\b|\bdate\b/.test(info) || true) {
         const kotak = el.closest('div');
         const lbl = kotak ? kotak.querySelector('label') : null;
         if (lbl) lbl.textContent = 'Tarikh';
@@ -3647,7 +3647,7 @@ if (inp.name === 'lunch' || infoMedan.includes('lunch') || infoMedan.includes('m
       const senaraiTeks = Array.from(sel.options).map(o => (o.textContent || '').trim());
       const adaPenapisMinggu = senaraiTeks.some(t =>
         t === 'Semua Minggu' ||
-        /nov\s*2026|dis\s*2026|06\.12\.2026|4\.1\.2027|14\.2\.2027/i.test(t)
+        /nov\s*2026|dis\s*2026|06\.12\.2026|4\.1\.2027|14\.2\.2027/i.test(t);
       );
 
       if (adaPenapisMinggu) {
