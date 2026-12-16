@@ -2493,6 +2493,50 @@ fields: [
     }, delay);
   });
 }
+      if (sub === '2.3') {
+  [150, 450].forEach(function (delay) {
+    setTimeout(function () {
+      const form = document.getElementById('crud-form');
+      if (!form) return;
+
+      [...form.querySelectorAll('input, select')].forEach(function (el) {
+        const div = el.closest('div');
+        const lbl = div ? div.querySelector('label') : null;
+        const teksLabel = (lbl ? lbl.textContent : '').trim().toLowerCase();
+        const info = ((el.name || '') + ' ' + (el.id || '') + ' ' + teksLabel).toLowerCase();
+
+        if (/bulan|\bmonth\b/.test(info)) {
+          let target = el;
+          if (el.tagName === 'SELECT') {
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            if (el.name) inp.name = el.name;
+            if (el.id) inp.id = el.id;
+            if (el.required) inp.required = true;
+            inp.className = el.className || 'w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm';
+            const nilaiLama = (el.value || '').toLowerCase().includes('semua') ? '' : el.value;
+            inp.value = nilaiLama || current[el.name] || current.date || current.tarikh || '';
+            el.replaceWith(inp);
+            target = inp;
+          } else {
+            target.type = 'text';
+            if ((target.value || '').toLowerCase().includes('semua')) {
+              target.value = '';
+            }
+            if (!target.value && (current[target.name] || current.date || current.tarikh)) {
+              target.value = current[target.name] || current.date || current.tarikh;
+            }
+          }
+
+          target.placeholder = 'Contoh: 01.01.2027';
+          if (lbl) {
+            lbl.textContent = 'Tarikh';
+          }
+        }
+      });
+    }, delay);
+  });
+}
       document.getElementById('crud-modal').classList.remove('hidden');
     };
 
