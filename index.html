@@ -3596,13 +3596,33 @@ if (inp.name === 'lunch' || infoMedan.includes('lunch') || infoMedan.includes('m
           return;
         }
 
-        if (/\btarikh\b|\bdate\b/.test(info)) {
-          if (el.tagName === 'SELECT') {
-            isiDropdown(el, SENARAI_TARIKH, '-- Pilih Tarikh --', el.value);
-            el.dataset.wardenDdSiap = '1';
-          } else {
-            tukarInputKeSelect(el, SENARAI_TARIKH, '-- Pilih Tarikh --');
-          }
+        const teksOpsi = el.tagName === 'SELECT'
+        ? [...el.options].map(o => (o.textContent || '').trim().toLowerCase())
+        : [];
+      const nilaiEl = (el.value || '').trim().toLowerCase();
+      const adalahBulanLama =
+        /\bbulan\b|\bmonth\b/.test(info) ||
+        nilaiEl.includes('semua bulan') ||
+        teksOpsi.some(t => ['januari', 'februari', 'mac', 'april', 'mei', 'jun', 'julai', 'ogos', 'september', 'oktober', 'november', 'disember'].includes(t));
+
+      if (/\btarikh\b|\bdate\b/.test(info) || adalahBulanLama) {
+        const kotak = el.closest('div');
+        const lbl = kotak ? kotak.querySelector('label') : null;
+        if (lbl) lbl.textContent = 'Tarikh';
+
+        const senaraiOpsiTarikh = (typeof SENARAI_TARIKH !== 'undefined' && Array.isArray(SENARAI_TARIKH))
+          ? SENARAI_TARIKH
+          : [];
+
+        if (el.tagName === 'SELECT') {
+          isiDropdown(el, senaraiOpsiTarikh, '-- Pilih Tarikh --', '');
+          el.value = '';
+          el.dataset.wardenDdSiap = '1';
+        } else {
+          tukarInputKeSelect(el, senaraiOpsiTarikh, '-- Pilih Tarikh --');
+        }
+        return;
+      }
         }
       });
     });
