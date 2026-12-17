@@ -2097,7 +2097,7 @@ fields: [
         editTitle: 'Sunting Jadual Bertugas Harian Pengawas',
         fields: [
           { name: 'week', label: 'Minggu', placeholder: 'Minggu 1', required: true },
-          { name: 'date', label: 'Tarikh', placeholder: 'Pilih Tarikh', required: true },
+          { name: 'month', label: 'Bulan', placeholder: 'Dis', required: true },
           { name: 'day', label: 'Hari', placeholder: 'Contoh: Isnin – Selasa', required: true },
           { name: 'diningHall', label: 'Dewan Makan', placeholder: 'Contoh: Muhammad Hafiz & Farah Nabila', required: true },
           { name: 'morningCheck', label: 'Pemeriksaan Pagi', placeholder: 'Contoh: Gabriel & Nur Aina', required: true },
@@ -3829,5 +3829,38 @@ document.addEventListener('click', () => {
   setTimeout(paksaMakanTengahHariTeks, 250);
 }, true);
 
-  </body>
+  
+<script>
+document.addEventListener('click', function () {
+  setTimeout(function () {
+    const modal = document.getElementById('crud-modal');
+    if (!modal) return;
+
+    // 1. Sembunyikan medan Bulan (label dan elemen di bawahnya)
+    modal.querySelectorAll('label').forEach(function (lbl) {
+      const teks = (lbl.textContent || '').trim().toLowerCase();
+      if (teks === 'bulan') {
+        lbl.style.display = 'none';
+        if (lbl.nextElementSibling) {
+          lbl.nextElementSibling.style.display = 'none';
+        }
+      }
+    });
+
+    // 2. Cari semua label "Tarikh" dan buang label ke-2 serta ke-3 bersama kotak pilihannya
+    const labelTarikh = Array.from(modal.querySelectorAll('label')).filter(function (lbl) {
+      return (lbl.textContent || '').trim().toLowerCase() === 'tarikh';
+    });
+
+    labelTarikh.forEach(function (lbl, indeks) {
+      if (indeks > 0) {
+        if (lbl.nextElementSibling && lbl.nextElementSibling.tagName === 'SELECT') {
+          lbl.nextElementSibling.remove();
+        }
+        lbl.remove();
+      }
+    });
+  }, 250);
+});
+</script>
 </html>
