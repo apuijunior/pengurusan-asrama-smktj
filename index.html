@@ -2097,7 +2097,7 @@ fields: [
         editTitle: 'Sunting Jadual Bertugas Harian Pengawas',
         fields: [
           { name: 'week', label: 'Minggu', placeholder: 'Minggu 1', required: true },
-          { name: 'month', label: 'Bulan', placeholder: 'Dis', required: true },
+          { name: 'date', label: 'Tarikh', placeholder: 'Pilih Tarikh', required: true },
           { name: 'day', label: 'Hari', placeholder: 'Contoh: Isnin – Selasa', required: true },
           { name: 'diningHall', label: 'Dewan Makan', placeholder: 'Contoh: Muhammad Hafiz & Farah Nabila', required: true },
           { name: 'morningCheck', label: 'Pemeriksaan Pagi', placeholder: 'Contoh: Gabriel & Nur Aina', required: true },
@@ -3829,57 +3829,5 @@ document.addEventListener('click', () => {
   setTimeout(paksaMakanTengahHariTeks, 250);
 }, true);
 
-  
- <<script>
-window.addEventListener('load', function () {
-  function rapikanModal23() {
-    var modal = document.getElementById('crud-modal');
-    if (!modal) return;
-
-    var semuaLabel = modal.querySelectorAll('label');
-    var jumpaTarikhPertama = false;
-
-    semuaLabel.forEach(function (lbl) {
-      var teks = (lbl.textContent || '').trim().toLowerCase();
-
-      if (teks === 'bulan') {
-        var kotakBulan = lbl.parentElement;
-        if (kotakBulan && kotakBulan !== modal) {
-          kotakBulan.style.display = 'none';
-        } else {
-          lbl.style.display = 'none';
-          if (lbl.nextElementSibling) lbl.nextElementSibling.style.display = 'none';
-        }
-      }
-
-      if (teks === 'tarikh') {
-        if (!jumpaTarikhPertama) {
-          jumpaTarikhPertama = true;
-        } else {
-          var kotakTarikh = lbl.parentElement;
-          if (kotakTarikh && kotakTarikh !== modal) {
-            kotakTarikh.remove();
-          } else {
-            if (lbl.nextElementSibling) lbl.nextElementSibling.remove();
-            lbl.remove();
-          }
-        }
-      }
-    });
-  }
-
-  var pemerhati = new MutationObserver(rapikanModal23);
-  var modalSasaran = document.getElementById('crud-modal');
-  if (modalSasaran) {
-    pemerhati.observe(modalSasaran, { childList: true, subtree: true });
-  }
-
-  document.addEventListener('click', function () {
-    setTimeout(rapikanModal23, 100);
-    setTimeout(rapikanModal23, 300);
-    setTimeout(rapikanModal23, 700);
-  });
-});
-</script>
   </body>
 </html>
