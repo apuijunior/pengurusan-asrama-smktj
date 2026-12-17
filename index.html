@@ -3837,18 +3837,19 @@ document.addEventListener('click', function () {
     const modal = document.getElementById('crud-modal');
     if (!modal) return;
 
-    // 1. Sembunyikan medan Bulan jika ada
-    modal.querySelectorAll('label, div, p, span').forEach(function (el) {
-      const teks = (el.textContent || '').trim().toLowerCase();
+    // Sembunyikan hanya label dan input/select yang betul-betul berlabel "Bulan"
+    modal.querySelectorAll('label').forEach(function (lbl) {
+      const teks = (lbl.textContent || '').trim().toLowerCase();
       if (teks === 'bulan') {
-        const kotak = el.closest('div');
-        if (kotak && kotak !== modal) {
-          kotak.style.display = 'none';
+        lbl.style.display = 'none';
+        const kotakLangsung = lbl.nextElementSibling;
+        if (kotakLangsung) {
+          kotakLangsung.style.display = 'none';
         }
       }
     });
 
-    // 2. Kekalkan satu sahaja dropdown Tarikh, buang yang berlebihan
+    // Buang dropdown Tarikh ke-2 dan ke-3 sahaja (kekalkan yang pertama)
     const semuaSelect = Array.from(modal.querySelectorAll('select'));
     const senaraiTarikh = semuaSelect.filter(function (sel) {
       const teksPilihan = Array.from(sel.options).map(o => (o.textContent || '').trim()).join(' ');
@@ -3857,15 +3858,10 @@ document.addEventListener('click', function () {
 
     senaraiTarikh.forEach(function (sel, indeks) {
       if (indeks > 0) {
-        const kotak = sel.closest('div');
-        if (kotak && kotak !== modal) {
-          kotak.remove();
-        } else {
-          sel.remove();
-        }
+        sel.remove();
       }
     });
-  }, 200);
+  }, 250);
 });
-</script></body>
+</script>
 </html>
