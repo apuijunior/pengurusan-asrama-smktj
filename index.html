@@ -3831,5 +3831,41 @@ document.addEventListener('click', () => {
 
   
 </script>
-</body>
+<script>
+document.addEventListener('click', function () {
+  setTimeout(function () {
+    const modal = document.getElementById('crud-modal');
+    if (!modal) return;
+
+    // 1. Sembunyikan medan Bulan jika ada
+    modal.querySelectorAll('label, div, p, span').forEach(function (el) {
+      const teks = (el.textContent || '').trim().toLowerCase();
+      if (teks === 'bulan') {
+        const kotak = el.closest('div');
+        if (kotak && kotak !== modal) {
+          kotak.style.display = 'none';
+        }
+      }
+    });
+
+    // 2. Kekalkan satu sahaja dropdown Tarikh, buang yang berlebihan
+    const semuaSelect = Array.from(modal.querySelectorAll('select'));
+    const senaraiTarikh = semuaSelect.filter(function (sel) {
+      const teksPilihan = Array.from(sel.options).map(o => (o.textContent || '').trim()).join(' ');
+      return teksPilihan.includes('-- Pilih Tarikh --');
+    });
+
+    senaraiTarikh.forEach(function (sel, indeks) {
+      if (indeks > 0) {
+        const kotak = sel.closest('div');
+        if (kotak && kotak !== modal) {
+          kotak.remove();
+        } else {
+          sel.remove();
+        }
+      }
+    });
+  }, 200);
+});
+</script></body>
 </html>
