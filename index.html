@@ -3842,7 +3842,46 @@ document.addEventListener('click', () => {
   setTimeout(paksaMakanTengahHariTeks, 250);
 }, true);
 
-  
+ <script>
+(function () {
+  const SENARAI_MINGGU = ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4', 'Minggu 5'];
+
+  function jadikanDropdownMinggu() {
+    document.querySelectorAll('label').forEach((lbl) => {
+      if (lbl.textContent.trim() !== 'Minggu') return;
+      const kotak = lbl.parentElement;
+      if (!kotak) return;
+
+      const semuaInput = Array.from(kotak.querySelectorAll('input, select'));
+      if (semuaInput.length === 0) return;
+
+      // Buang input/select yang berganda jika ada, kekalkan satu elemen utama
+      const utama = semuaInput[0];
+      semuaInput.slice(1).forEach((el) => el.remove());
+
+      const nilaiSemasa = utama.value || 'Minggu 1';
+      const selectMinggu = document.createElement('select');
+      selectMinggu.className = utama.className;
+      selectMinggu.name = utama.name || 'week';
+
+      SENARAI_MINGGU.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        if (m === nilaiSemasa) opt.selected = true;
+        selectMinggu.appendChild(opt);
+      });
+
+      utama.replaceWith(selectMinggu);
+    });
+  }
+
+  document.addEventListener('click', () => {
+    setTimeout(jadikanDropdownMinggu, 120);
+    setTimeout(jadikanDropdownMinggu, 350);
+  });
+})();
+</script> 
 </script>
 </body>
 </html>
