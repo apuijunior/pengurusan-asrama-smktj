@@ -721,6 +721,7 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-[#081936] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">TARIKH</th>
                   <th class="py-3.5 px-4 font-bold">HARI</th>
                   <th class="py-3.5 px-4 font-bold">DEWAN MAKAN</th>
                   <th class="py-3.5 px-4 font-bold">PEMERIKSAAN PAGI</th>
@@ -1771,6 +1772,7 @@ document.addEventListener('DOMContentLoaded', syncDashboardEnrolmen);
       document.getElementById('tbody-2-3').innerHTML = rows.length
         ? rows.map(({ item, idx }) => `
             <tr class="hover:bg-slate-50/80">
+              <td class="py-4 px-4 text-slate-800 whitespace-nowrap">${item.date || '-'}</td>
               <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.day || '-'}</td>
               <td class="py-4 px-4 text-slate-800">${item.diningHall || '-'}</td>
               <td class="py-4 px-4 text-slate-800">${item.morningCheck || '-'}</td>
