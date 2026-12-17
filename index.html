@@ -3830,35 +3830,34 @@ document.addEventListener('click', () => {
 }, true);
 
   
-</script>
 <script>
 document.addEventListener('click', function () {
   setTimeout(function () {
     const modal = document.getElementById('crud-modal');
     if (!modal) return;
 
-    // Sembunyikan hanya label dan input/select yang betul-betul berlabel "Bulan"
+    // 1. Sembunyikan medan Bulan (label dan elemen di bawahnya)
     modal.querySelectorAll('label').forEach(function (lbl) {
       const teks = (lbl.textContent || '').trim().toLowerCase();
       if (teks === 'bulan') {
         lbl.style.display = 'none';
-        const kotakLangsung = lbl.nextElementSibling;
-        if (kotakLangsung) {
-          kotakLangsung.style.display = 'none';
+        if (lbl.nextElementSibling) {
+          lbl.nextElementSibling.style.display = 'none';
         }
       }
     });
 
-    // Buang dropdown Tarikh ke-2 dan ke-3 sahaja (kekalkan yang pertama)
-    const semuaSelect = Array.from(modal.querySelectorAll('select'));
-    const senaraiTarikh = semuaSelect.filter(function (sel) {
-      const teksPilihan = Array.from(sel.options).map(o => (o.textContent || '').trim()).join(' ');
-      return teksPilihan.includes('-- Pilih Tarikh --');
+    // 2. Cari semua label "Tarikh" dan buang label ke-2 serta ke-3 bersama kotak pilihannya
+    const labelTarikh = Array.from(modal.querySelectorAll('label')).filter(function (lbl) {
+      return (lbl.textContent || '').trim().toLowerCase() === 'tarikh';
     });
 
-    senaraiTarikh.forEach(function (sel, indeks) {
+    labelTarikh.forEach(function (lbl, indeks) {
       if (indeks > 0) {
-        sel.remove();
+        if (lbl.nextElementSibling && lbl.nextElementSibling.tagName === 'SELECT') {
+          lbl.nextElementSibling.remove();
+        }
+        lbl.remove();
       }
     });
   }, 250);
