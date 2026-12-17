@@ -3830,75 +3830,56 @@ document.addEventListener('click', () => {
 }, true);
 
   
- <script>
-(function () {
-  function cariBlokMedan(el, hadModal) {
-    let semasa = el;
-    while (semasa && semasa.parentElement && semasa.parentElement !== hadModal) {
-      const induk = semasa.parentElement;
-      const jumlahLabel = induk.querySelectorAll('label').length;
-      const jumlahKawalan = induk.querySelectorAll('input, select, textarea').length;
-      if (jumlahLabel <= 1 && jumlahKawalan <= 1) {
-        semasa = induk;
-      } else {
-        break;
-      }
-    }
-    return semasa;
-  }
-
-  function kemaskanBorang23() {
-    const modal = document.getElementById('crud-modal');
+ <<script>
+window.addEventListener('load', function () {
+  function rapikanModal23() {
+    var modal = document.getElementById('crud-modal');
     if (!modal) return;
 
-    const semuaLabel = Array.from(modal.querySelectorAll('label'));
+    var semuaLabel = modal.querySelectorAll('label');
+    var jumpaTarikhPertama = false;
 
-    // 1. Sembunyikan medan Bulan
     semuaLabel.forEach(function (lbl) {
-      const teks = (lbl.textContent || '').trim().toLowerCase();
+      var teks = (lbl.textContent || '').trim().toLowerCase();
+
       if (teks === 'bulan') {
-        const blok = cariBlokMedan(lbl, modal);
-        blok.style.setProperty('display', 'none', 'important');
+        var kotakBulan = lbl.parentElement;
+        if (kotakBulan && kotakBulan !== modal) {
+          kotakBulan.style.display = 'none';
+        } else {
+          lbl.style.display = 'none';
+          if (lbl.nextElementSibling) lbl.nextElementSibling.style.display = 'none';
+        }
       }
-    });
 
-    // 2. Kekalkan satu sahaja medan Tarikh, buang yang ke-2 dan ke-3
-    const labelTarikh = semuaLabel.filter(function (lbl) {
-      return (lbl.textContent || '').trim().toLowerCase() === 'tarikh';
-    });
-
-    labelTarikh.forEach(function (lbl, idx) {
-      if (idx > 0) {
-        const blok = cariBlokMedan(lbl, modal);
-        if (blok && blok !== modal) {
-          blok.remove();
+      if (teks === 'tarikh') {
+        if (!jumpaTarikhPertama) {
+          jumpaTarikhPertama = true;
+        } else {
+          var kotakTarikh = lbl.parentElement;
+          if (kotakTarikh && kotakTarikh !== modal) {
+            kotakTarikh.remove();
+          } else {
+            if (lbl.nextElementSibling) lbl.nextElementSibling.remove();
+            lbl.remove();
+          }
         }
       }
     });
   }
 
-  const pemerhati = new MutationObserver(kemaskanBorang23);
-
-  function mula() {
-    const modal = document.getElementById('crud-modal');
-    if (modal) {
-      pemerhati.observe(modal, { childList: true, subtree: true, attributes: true });
-      kemaskanBorang23();
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mula);
-  } else {
-    mula();
+  var pemerhati = new MutationObserver(rapikanModal23);
+  var modalSasaran = document.getElementById('crud-modal');
+  if (modalSasaran) {
+    pemerhati.observe(modalSasaran, { childList: true, subtree: true });
   }
 
   document.addEventListener('click', function () {
-    setTimeout(kemaskanBorang23, 100);
-    setTimeout(kemaskanBorang23, 350);
-    setTimeout(kemaskanBorang23, 700);
+    setTimeout(rapikanModal23, 100);
+    setTimeout(rapikanModal23, 300);
+    setTimeout(rapikanModal23, 700);
   });
-})();
+});
 </script>
   </body>
 </html>
