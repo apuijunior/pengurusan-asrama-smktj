@@ -3620,7 +3620,7 @@ if (inp.name === 'lunch' || infoMedan.includes('lunch') || infoMedan.includes('m
         nilaiEl.includes('semua bulan') ||
         teksOpsi.some(t => ['januari', 'februari', 'mac', 'april', 'mei', 'jun', 'julai', 'ogos', 'september', 'oktober', 'november', 'disember'].includes(t));
 
-      if (/\btarikh\b|\bdate\b/.test(info) || true) {
+      if (/\btarikh\b|\bdate\b/i.test(info)) {
         const kotak = el.closest('div');
         const lbl = kotak ? kotak.querySelector('label') : null;
         if (lbl) lbl.textContent = 'Tarikh';
