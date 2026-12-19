@@ -3685,7 +3685,44 @@ if (inp.name === 'lunch' || infoMedan.includes('lunch') || infoMedan.includes('m
       }
     });
   }
+function tukarInputMingguKeSelect() {
+  const form = document.getElementById('crud-form');
+  if (!form) return;
 
+  const inputMinggu = form.querySelector('input[name="week"]');
+  if (!inputMinggu) return;
+
+  const nilaiAsal = (inputMinggu.value || '').trim();
+  const select = document.createElement('select');
+  select.name = inputMinggu.name;
+  select.id = inputMinggu.id || '';
+  select.className = inputMinggu.className;
+  select.required = inputMinggu.required;
+
+  PILIHAN_MINGGU_SAH.forEach(m => {
+    const opt = document.createElement('option');
+    opt.value = m;
+    opt.textContent = m;
+    select.appendChild(opt);
+  });
+
+  select.value = PILIHAN_MINGGU_SAH.includes(nilaiAsal) ? nilaiAsal : 'Minggu 1';
+  inputMinggu.replaceWith(select);
+}
+
+function jalankanSelarasanMinggu() {
+  paksaMinggu1Hingga5();
+  tukarInputMingguKeSelect();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  jalankanSelarasanMinggu();
+  const modal = document.getElementById('crud-modal');
+  if (modal) {
+    new MutationObserver(() => setTimeout(jalankanSelarasanMinggu, 50))
+      .observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+});
   document.addEventListener('DOMContentLoaded', () => {
     paksaMinggu1Hingga5();
     setTimeout(paksaMinggu1Hingga5, 400);
