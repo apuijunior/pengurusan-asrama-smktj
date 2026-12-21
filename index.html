@@ -3693,9 +3693,9 @@ if (inp.name === 'lunch' || infoMedan.includes('lunch') || infoMedan.includes('m
     document.querySelectorAll('select').forEach(sel => {
       const senaraiTeks = Array.from(sel.options).map(o => (o.textContent || '').trim());
       const adaPenapisMinggu = senaraiTeks.some(t =>
-        t === 'Semua Minggu' ||
-        /nov\s*2026|dis\s*2026|06\.12\.2026|4\.1\.2027|14\.2\.2027/i.test(t);
-      );
+  t === 'Semua Minggu' ||
+  /(nov|dis)\s*2026|06\.12\.2026|4\.1\.2027|14\.2\.2027/i.test(t)
+);
 
       if (adaPenapisMinggu) {
         const nilaiSediaAda = sel.value;
