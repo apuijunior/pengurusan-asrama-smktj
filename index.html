@@ -4014,7 +4014,7 @@ function isiMingguModal() {
     });
   }
   const pemerhati = new MutationObserver(() => {
-    setTimeout(isiTarikhJan2027, 120);
+    setTimeout(() => { isiTarikhJan2027(); isiMingguModal(); }, 120);
   });
   pemerhati.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
 })();
