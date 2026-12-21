@@ -3953,6 +3953,41 @@ document.addEventListener('click', () => {
     setTimeout(jadikanDropdownMinggu, 350);
   });
 })();
+<script>
+(function () {
+  const HARI_BM = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
 
+  function isiTarikhJan2027() {
+    const modal = document.getElementById('crud-modal') || document.querySelector('[role="dialog"], .modal');
+    if (!modal) return;
+
+    const tarikhSel = Array.from(modal.querySelectorAll('select')).find(s =>
+      s.offsetParent !== null && (
+        /tarikh|date/i.test(s.name || s.id || '') ||
+        /tarikh/i.test(s.closest('div')?.querySelector('label')?.textContent || '') ||
+        Array.from(s.options).some(o => /pilih tarikh/i.test(o.textContent))
+      )
+    );
+    if (!tarikhSel || tarikhSel.options.length > 1) return;
+
+    const sediaAda = new Set(Array.from(tarikhSel.options).map(o => o.value));
+    for (let d = 1; d <= 31; d++) {
+      const dd = String(d).padStart(2, '0');
+      const label = `${dd}.01.2027 (${HARI_BM[new Date(2027, 0, d).getDay()]})`;
+      if (!sediaAda.has(label)) {
+        const opt = document.createElement('option');
+        opt.value = label;
+        opt.textContent = label;
+        tarikhSel.appendChild(opt);
+      }
+    }
+  }
+
+  const pemerhati = new MutationObserver(() => {
+    setTimeout(isiTarikhJan2027, 120);
+  });
+  pemerhati.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+})();
+</script>
 </body>
 </html>
