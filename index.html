@@ -2393,23 +2393,55 @@ fields: [
 
   [200, 550].forEach(function (delay) {
     setTimeout(function () {
-      const form = document.getElementById('crud-form');
-      if (!form) return;
+        const form = document.getElementById('crud-form');
+        if (!form) return;
 
-      [...form.querySelectorAll('input, select')].forEach(function (el) {
-        if (el.name === 'date' || el.type === 'date') return;
-        const lbl = (el.closest('div')?.querySelector('label')?.textContent || '').toLowerCase();
-        const info = ((el.name || '') + ' ' + (el.id || '') + ' ' + lbl).toLowerCase();
+        // 1. Buang <select> kembar dengan name/id yang sama
+        const dilihat = new Set();
+        form.querySelectorAll('select').forEach(function (s) {
+          const kunci = (s.name || s.id || '').trim();
+          if (!kunci) return;
+          if (dilihat.has(kunci)) s.remove();
+          else dilihat.add(kunci);
+        });
 
-        if (/standby/.test(info)) {
-          binaSelect(el, senaraiStaf, '-- Pilih Warden Standby --', current[el.name] || '');
-        } else if (/bertugas|warden|petugas/.test(info)) {
-          binaSelect(el, senaraiStaf, '-- Pilih Warden Bertugas --', current[el.name] || '');
-        } else if (/\bhari\b|\bday\b/.test(info)) {
-          binaSelect(el, senaraiHari, '-- Pilih Hari --', current[el.name] || '');
+        // 2. Sediakan senarai tarikh Januari 2027 (label paparan + nilai ISO)
+        const hariBM = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+        const senaraiTarikh = [];
+        for (let d = 1; d <= 31; d++) {
+          const dd = String(d).padStart(2, '0');
+          const h = hariBM[new Date(2027, 0, d).getDay()];
+          senaraiTarikh.push(`${dd}.01.2027 (${h})`);
         }
-      });
-    }, delay);
+
+        // 3. Kemas kini medan dalam 1.2 sekali sahaja
+        [...form.querySelectorAll('input, select')].forEach(function (el) {
+          if (el.dataset && el.dataset.siapBina === '1') return;
+
+          const lbl = (el.closest('div')?.querySelector('label')?.textContent || '').toLowerCase();
+          const info = ((el.name || '') + ' ' + (el.id || '') + ' ' + lbl).toLowerCase();
+
+          if (el.name === 'date' || el.type === 'date' || /tarikh|date/.test(info)) {
+            if (el.type === 'date') {
+              const raw = String(current[el.name] || current.date || el.value || '').trim();
+              const m = raw.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+              el.value = m ? `${m[3]}-${m[2]}-${m[1]}` : (/^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : '');
+              el.dataset.siapBina = '1';
+              return;
+            }
+            binaSelect(el, senaraiTarikh, '-- Pilih Tarikh --', current[el.name] || current.date || '');
+            return;
+          }
+
+          if (/standby/.test(info)) {
+            binaSelect(el, senaraiStaf, '-- Pilih Warden Standby --', current[el.name] || '');
+          } else if (/bertugas|warden|petugas/.test(info)) {
+            binaSelect(el, senaraiStaf, '-- Pilih Warden Bertugas --', current[el.name] || '');
+          } else if (/\bhari\b|\bday\b/.test(info)) {
+            binaSelect(el, senaraiHari, '-- Pilih Hari --', current[el.name] || '');
+          }
+        });
+      }, delay);
   });
 }
       if (sub === '1.5') {
