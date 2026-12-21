@@ -3982,7 +3982,37 @@ document.addEventListener('click', () => {
       }
     }
   }
+function isiMingguModal() {
+    const modal = document.getElementById('crud-modal') || document.querySelector('[role="dialog"], .modal');
+    if (!modal) return;
 
+    const mingguSel = Array.from(modal.querySelectorAll('select')).find(s =>
+      s.offsetParent !== null && (
+        /minggu|week/i.test(s.name || s.id || '') ||
+        /minggu/i.test(s.closest('div')?.querySelector('label')?.textContent || '') ||
+        Array.from(s.options).some(o => /pilih minggu/i.test(o.textContent))
+      )
+    );
+    if (!mingguSel || mingguSel.options.length > 1) return;
+
+    const senaraiMinggu = [
+      'Minggu 1 (01–03.01.2027)',
+      'Minggu 2 (04–10.01.2027)',
+      'Minggu 3 (11–17.01.2027)',
+      'Minggu 4 (18–24.01.2027)',
+      'Minggu 5 (25–31.01.2027)'
+    ];
+
+    const sediaAda = new Set(Array.from(mingguSel.options).map(o => o.value));
+    senaraiMinggu.forEach(label => {
+      if (!sediaAda.has(label)) {
+        const opt = document.createElement('option');
+        opt.value = label;
+        opt.textContent = label;
+        mingguSel.appendChild(opt);
+      }
+    });
+  }
   const pemerhati = new MutationObserver(() => {
     setTimeout(isiTarikhJan2027, 120);
   });
