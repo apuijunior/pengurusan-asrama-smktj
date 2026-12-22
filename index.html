@@ -2607,13 +2607,13 @@ const isiKatilMengikutBilik = () => {
   if (nilaiLama && !senarai.includes(nilaiLama)) {
     elKatil.value = '';
   }
-};
 
 if (elBilik && elKatil && !elBilik.dataset.sinkronKatil) {
   elBilik.dataset.sinkronKatil = '1';
   elBilik.addEventListener('change', () => setTimeout(isiKatilMengikutBilik, 50));
-  setTimeout(isiKatilMengikutBilik, 50);
-}
+setTimeout(isiKatilMengikutBilik, 50);
+  }
+  }
      if (sub === '2.3') {
   const senaraiTarikh = (typeof SENARAI_TARIKH !== 'undefined' && Array.isArray(SENARAI_TARIKH) && SENARAI_TARIKH.length)
     ? SENARAI_TARIKH
