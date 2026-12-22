@@ -2103,13 +2103,7 @@ fields: [
     label: 'Minggu',
     type: 'select',
     required: true,
-    options: [
-      'Minggu 1',
-      'Minggu 2',
-      'Minggu 3',
-      'Minggu 4',
-      'Minggu 5'
-    ]
+ options: Array.from({ length: 53 }, (_, i) => `Minggu ${i + 1}`),
   },
       
           { name: 'date', label: 'Tarikh', placeholder: 'Contoh: 01.01.2027', required: true },
