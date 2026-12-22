@@ -2473,7 +2473,25 @@ fields: [
     ...Array.from({ length: 4 }, (_, i) => `Blok B${i + 1}`)
   ];
 
-  const senaraiKatil = Array.from({ length: 18 }, (_, i) => String(i + 1).padStart(2, '0'));
+  const kapasitasBilik = (namaBilik) => {
+        const key = String(namaBilik || '').trim().toLowerCase();
+        if (key === 'komanwel 6') return 32;
+        if (/^komanwel\s*[1-5]$/.test(key)) return 18;
+        if (/^olimpik\s*[1-6]$/.test(key)) return 18;
+        if (/^blok\s*[ab]\s*([1-9]|1[0-2])$/.test(key)) return 12;
+        return 18;
+      };
+
+      const buatSenaraiKatil = (namaBilik) =>
+        Array.from({ length: kapasitasBilik(namaBilik) }, (_, i) => String(i + 1).padStart(2, '0'));
+
+      const bilikAwal =
+        document.getElementById('filter-1-5-room')?.value &&
+        document.getElementById('filter-1-5-room').value !== 'all'
+          ? document.getElementById('filter-1-5-room').value
+          : 'Komanwel 1';
+
+      const senaraiKatil = buatSenaraiKatil(bilikAwal);
 
   const senaraiKelas = [
     '1S1', '1S2', '1S3', '1S4',
@@ -2558,6 +2576,21 @@ fields: [
           tukarKeDropdown(el, senaraiSukan, '-- Pilih Sukan --', current[el.name] || current.sport || current.sukan || '');
         }
       });
+      });
+
+      const elBilik = Array.from(document.querySelectorAll('#crud-modal select, #crud-modal input'))
+        .find((node) => /bilik|room/i.test((node.name || '') + ' ' + (node.id || '')));
+      const elKatil = Array.from(document.querySelectorAll('#crud-modal select, #crud-modal input'))
+        .find((node) => /katil|bed/i.test((node.name || '') + ' ' + (node.id || '')));
+
+      if (elBilik && elKatil && !elBilik.dataset.sinkronKatil) {
+        elBilik.dataset.sinkronKatil = '1';
+        elBilik.addEventListener('change', () => {
+          const nilaiKatilLama = elKatil.value || '';
+          tukarKeDropdown(elKatil, buatSenaraiKatil(elBilik.value), '-- Pilih No. Katil --', nilaiKatilLama);
+        });
+      }
+    }, delay);
     }, delay);
   });
 }
