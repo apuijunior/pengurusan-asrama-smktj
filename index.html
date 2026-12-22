@@ -2475,11 +2475,10 @@ fields: [
 
   const kapasitasBilik = (namaBilik) => {
         const key = String(namaBilik || '').trim().toLowerCase();
-        if (key === 'komanwel 6') return 32;
-        if (/^komanwel\s*[1-5]$/.test(key)) return 18;
-        if (/^olimpik\s*[1-6]$/.test(key)) return 18;
-        if (/^blok\s*[ab]\s*([1-9]|1[0-2])$/.test(key)) return 12;
-        return 18;
+       if (/\bkomanwel\s*6\b/.test(key)) return 32;
+  if (/\bblok\s*[ab]\s*([1-9]|1[0-2])\b/.test(key)) return 12;
+  if (/\b(komanwel\s*[1-5]|olimpik\s*[1-6])\b/.test(key)) return 18;
+  return 18;
       };
 
       const buatSenaraiKatil = (namaBilik) =>
