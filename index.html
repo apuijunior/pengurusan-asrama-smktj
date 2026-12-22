@@ -3910,7 +3910,7 @@ document.addEventListener('click', () => {
 
 
 (function () {
-  const SENARAI_MINGGU = ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4', 'Minggu 5'];
+  const SENARAI_MINGGU = Array.from({ length: 53 }, (_, i) => `Minggu ${i + 1}`);
 
   function jadikanDropdownMinggu() {
     document.querySelectorAll('label').forEach((lbl) => {
