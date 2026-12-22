@@ -1765,8 +1765,9 @@ document.addEventListener('DOMContentLoaded', syncDashboardEnrolmen);
         .map((item, idx) => ({ item, idx }))
         .filter(({ item }) => {
           const okWeek = weekVal === 'all' || (item.week || 'Minggu 1') === weekVal;
-          const okMonth = monthVal === 'all' || String(item.month || item.day || '').toLowerCase().includes(monthVal.toLowerCase());
-          return okWeek && okMonth;
+      const sumberBulan = String(item.month || item.date || item.day || '').toLowerCase();
+      const okMonth = monthVal === 'all' || sumberBulan.includes(monthVal.toLowerCase());
+      return okWeek && okMonth;
         });
 
       document.getElementById('tbody-2-3').innerHTML = rows.length
