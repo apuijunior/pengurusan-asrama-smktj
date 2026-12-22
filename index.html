@@ -1764,15 +1764,38 @@ document.addEventListener('DOMContentLoaded', syncDashboardEnrolmen);
       const isAllWeek = !weekRaw || weekRaw === 'all' || weekRaw.toLowerCase().includes('semua');
       const isAllMonth = !monthRaw || monthRaw === 'all' || monthRaw === '0' || monthRaw.toLowerCase().includes('semua');
 
+      const petaBulan = {
+        '01': 'januari', '1': 'januari',
+        '02': 'februari', '2': 'februari',
+        '03': 'mac', '3': 'mac',
+        '04': 'april', '4': 'april',
+        '05': 'mei', '5': 'mei',
+        '06': 'jun', '6': 'jun',
+        '07': 'julai', '7': 'julai',
+        '08': 'ogos', '8': 'ogos',
+        '09': 'september', '9': 'september',
+        '10': 'oktober',
+        '11': 'november',
+        '12': 'disember'
+      };
+
       const rows = all
         .map((item, idx) => ({ item, idx }))
         .filter(({ item }) => {
           const okWeek = isAllWeek || String(item.week || 'Minggu 1').trim() === weekRaw;
-          const sumberBulan = String(item.month || item.date || item.day || '').toLowerCase();
-          const okMonth = isAllMonth || sumberBulan.includes(monthRaw.toLowerCase());
-          return okWeek && okMonth;
-        });
+          if (isAllMonth) return okWeek;
 
+          const bulanDipilih = monthRaw.toLowerCase();
+          const bulanRekod = String(item.month || '').trim().toLowerCase();
+          if (bulanRekod) return okWeek && bulanRekod === bulanDipilih;
+
+          const teksTarikh = String(item.date || '').trim();
+          const bahagian = teksTarikh.split(/[./-]/);
+          const nomborBulan = bahagian.length >= 2 ? bahagian[1].trim() : '';
+          const namaBulanDariTarikh = petaBulan[nomborBulan] || '';
+
+          return okWeek && namaBulanDariTarikh === bulanDipilih;
+        });
       document.getElementById('tbody-2-3').innerHTML = rows.length
         ? rows.map(({ item, idx }) => `
             <tr class="hover:bg-slate-50/80">
