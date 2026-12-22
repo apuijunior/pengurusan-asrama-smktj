@@ -3955,8 +3955,6 @@ document.addEventListener('click', () => {
 })();
 
 (function () {
-  const HARI_BM = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
-
   function cariDropdown(modal, kataKunci, teksPlaceholder) {
     return Array.from(modal.querySelectorAll('select')).find(s =>
       s.offsetParent !== null && (
@@ -3967,15 +3965,20 @@ document.addEventListener('click', () => {
     );
   }
 
-  function isiTarikh2027() {
+  function bersihDanIsiTarikh2027() {
     const modal = document.getElementById('crud-modal') || document.querySelector('[role="dialog"], .modal');
     if (!modal) return;
 
     const tarikhSel = cariDropdown(modal, /tarikh|date/i, /pilih tarikh/i);
     if (!tarikhSel) return;
 
-    // Elak isi semula jika sudah lengkap 365 hari (+ placeholder)
-    if (tarikhSel.options.length >= 366) return;
+    // Buang nama hari pada opsyen sedia ada (contoh: "01.01.2027 (Jumaat)" -> "01.01.2027")
+    Array.from(tarikhSel.options).forEach(opt => {
+      if (!opt.value) return;
+      const bersih = opt.textContent.replace(/\s*\([^)]*\)\s*$/, '').trim();
+      opt.value = bersih;
+      opt.textContent = bersih;
+    });
 
     const nilaiAsal = tarikhSel.value;
     const sediaAda = new Set(Array.from(tarikhSel.options).map(o => o.value));
@@ -3986,7 +3989,7 @@ document.addEventListener('click', () => {
       const dd = String(d.getDate()).padStart(2, '0');
       const mm = String(d.getMonth() + 1).padStart(2, '0');
       const yyyy = d.getFullYear();
-      const label = `${dd}.${mm}.${yyyy} (${HARI_BM[d.getDay()]})`;
+      const label = `${dd}.${mm}.${yyyy}`;
 
       if (!sediaAda.has(label)) {
         const opt = document.createElement('option');
@@ -3999,19 +4002,24 @@ document.addEventListener('click', () => {
     if (nilaiAsal) tarikhSel.value = nilaiAsal;
   }
 
-  function isiMinggu2027() {
+  function paksaIsiMinggu2027() {
     const modal = document.getElementById('crud-modal') || document.querySelector('[role="dialog"], .modal');
     if (!modal) return;
 
     const mingguSel = cariDropdown(modal, /minggu|week/i, /pilih minggu/i);
     if (!mingguSel) return;
 
-    // Hanya tambah jika belum ada senarai minggu penuh 2027
-    const adaMinggu2027 = Array.from(mingguSel.options).some(o => /2027/.test(o.textContent));
-    if (adaMinggu2027 && mingguSel.options.length >= 52) return;
+    // Jika sudah ada senarai penuh (>= 50 opsyen), jangan ganggu
+    if (mingguSel.options.length >= 50) return;
 
     const nilaiAsal = mingguSel.value;
-    const sediaAda = new Set(Array.from(mingguSel.options).map(o => o.value));
+    const placeholder = mingguSel.options[0]?.value === '' ? mingguSel.options[0].textContent : '-- Pilih Minggu --';
+    mingguSel.innerHTML = '';
+
+    const optKosong = document.createElement('option');
+    optKosong.value = '';
+    optKosong.textContent = placeholder;
+    mingguSel.appendChild(optKosong);
 
     let mula = new Date(2027, 0, 1);
     const akhirTahun = new Date(2027, 11, 31);
@@ -4026,25 +4034,25 @@ document.addEventListener('click', () => {
       const fmt = dt => `${String(dt.getDate()).padStart(2, '0')}.${String(dt.getMonth() + 1).padStart(2, '0')}.${dt.getFullYear()}`;
       const label = `Minggu ${bil} (${fmt(mula)} - ${fmt(ahadMinggu)})`;
 
-      if (!sediaAda.has(label)) {
-        const opt = document.createElement('option');
-        opt.value = label;
-        opt.textContent = label;
-        mingguSel.appendChild(opt);
-      }
+      const opt = document.createElement('option');
+      opt.value = label;
+      opt.textContent = label;
+      mingguSel.appendChild(opt);
 
       bil += 1;
       mula = new Date(ahadMinggu);
       mula.setDate(mula.getDate() + 1);
     }
 
-    if (nilaiAsal) mingguSel.value = nilaiAsal;
+    if (nilaiAsal && Array.from(mingguSel.options).some(o => o.value === nilaiAsal)) {
+      mingguSel.value = nilaiAsal;
+    }
   }
 
   const pemerhati = new MutationObserver(() => {
     setTimeout(() => {
-      isiTarikh2027();
-      isiMinggu2027();
+      bersihDanIsiTarikh2027();
+      paksaIsiMinggu2027();
     }, 150);
   });
 
