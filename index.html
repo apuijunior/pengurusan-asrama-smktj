@@ -3963,7 +3963,7 @@ document.addEventListener('click', () => {
     const mingguSel = selects.find(s => /minggu/i.test(s.closest('div')?.textContent || ''));
     const tarikhSel = selects.find(s => /tarikh/i.test(s.closest('div')?.textContent || ''));
 
-    if (mingguSel && mingguSel.options.length < 50) {
+    if (false && mingguSel && mingguSel.options.length < 50) {
       const nilaiMinggu = mingguSel.value;
       const adaKosong = Array.from(mingguSel.options).some(o => o.value === '');
       if (!adaKosong) {
