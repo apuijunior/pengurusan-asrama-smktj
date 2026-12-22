@@ -4050,22 +4050,55 @@ document.addEventListener('click', () => {
   }
 
   let sedangKemasKini = false;
-  const pemerhati = new MutationObserver(() => {
+
+  function pasangPelindungPilihan(selectEl) {
+    if (!selectEl || selectEl.dataset.pelindungSiap === '1') return;
+    selectEl.dataset.pelindungSiap = '1';
+
+    selectEl.addEventListener('change', () => {
+      selectEl.dataset.pilihanPengguna = selectEl.value;
+    });
+  }
+
+  function jalankanKemaskiniSekali() {
     if (sedangKemasKini) return;
     sedangKemasKini = true;
 
-    setTimeout(() => {
+    try {
       bersihDanIsiTarikh2027();
       paksaIsiMinggu2027();
-      sedangKemasKini = false;
-    }, 250);
+
+      const modal = document.getElementById('crud-modal') || document.querySelector('[role="dialog"], .modal');
+      if (modal) {
+        modal.querySelectorAll('select').forEach(sel => {
+          pasangPelindungPilihan(sel);
+          if (sel.dataset.pilihanPengguna && sel.value !== sel.dataset.pilihanPengguna) {
+            const adaPilihan = Array.from(sel.options).some(o => o.value === sel.dataset.pilihanPengguna);
+            if (adaPilihan) sel.value = sel.dataset.pilihanPengguna;
+          }
+        });
+      }
+    } finally {
+      setTimeout(() => {
+        sedangKemasKini = false;
+      }, 200);
+    }
+  }
+
+  const pemerhati = new MutationObserver((mutations) => {
+    const adaModalBaharu = mutations.some(m =>
+      Array.from(m.addedNodes).some(n =>
+        n.nodeType === 1 && (n.id === 'crud-modal' || n.querySelector?.('select'))
+      )
+    );
+    if (adaModalBaharu) {
+      setTimeout(jalankanKemaskiniSekali, 150);
+    }
   });
 
   pemerhati.observe(document.body, {
     childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['class', 'style']
+    subtree: true
   });
 })();
 </script>
