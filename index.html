@@ -2241,7 +2241,7 @@ fields: [
           const prefix = 'filter-' + sub.replace('.', '-') + '-';
           const fw = document.getElementById(prefix + 'week')?.value;
           const fm = document.getElementById(prefix + 'month')?.value;
-          if (f.name === 'week') val = (!fw || fw === 'all') ? 'Minggu 3' : fw;
+          if (f.name === 'week') val = (!fw || fw === 'all') ? '' : fw;
           if (f.name === 'month') val = (!fm || fm === 'all') ? 'Nov' : fm;
         }
         if (sub === '1.1' && f.name === 'name' && val) val = cleanWardenName(val);
@@ -3925,18 +3925,24 @@ document.addEventListener('click', () => {
       const utama = semuaInput[0];
       semuaInput.slice(1).forEach((el) => el.remove());
 
-      const nilaiSemasa = utama.value || 'Minggu 1';
+      const nilaiSemasa = utama.value || '';
       const selectMinggu = document.createElement('select');
       selectMinggu.className = utama.className;
       selectMinggu.name = utama.name || 'week';
 
-      SENARAI_MINGGU.forEach((m) => {
-        const opt = document.createElement('option');
-        opt.value = m;
-        opt.textContent = m;
-        if (m === nilaiSemasa) opt.selected = true;
-        selectMinggu.appendChild(opt);
-      });
+      const optKosong = document.createElement('option');
+  optKosong.value = '';
+  optKosong.textContent = '-- Pilih Minggu --';
+  if (!nilaiSemasa) optKosong.selected = true;
+  selectMinggu.appendChild(optKosong);
+
+  SENARAI_MINGGU.forEach((m) => {
+    const opt = document.createElement('option');
+    opt.value = m;
+    opt.textContent = m;
+    if (m === nilaiSemasa) opt.selected = true;
+    selectMinggu.appendChild(opt);
+  });
 
       utama.replaceWith(selectMinggu);
     });
