@@ -4049,11 +4049,16 @@ document.addEventListener('click', () => {
     }
   }
 
+  let sedangKemasKini = false;
   const pemerhati = new MutationObserver(() => {
+    if (sedangKemasKini) return;
+    sedangKemasKini = true;
+
     setTimeout(() => {
       bersihDanIsiTarikh2027();
       paksaIsiMinggu2027();
-    }, 150);
+      sedangKemasKini = false;
+    }, 250);
   });
 
   pemerhati.observe(document.body, {
