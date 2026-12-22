@@ -2577,20 +2577,43 @@ fields: [
       });
       });
 
-      const elBilik = Array.from(document.querySelectorAll('#crud-modal select, #crud-modal input'))
-        .find((node) => /bilik|room/i.test((node.name || '') + ' ' + (node.id || '')));
-      const elKatil = Array.from(document.querySelectorAll('#crud-modal select, #crud-modal input'))
-        .find((node) => /katil|bed/i.test((node.name || '') + ' ' + (node.id || '')));
+    const elBilik = Array.from(document.querySelectorAll('#crud-modal select, #crud-modal input'))
+  .find((node) => /bilik|room/i.test((node.name || '') + ' ' + (node.id || '')));
+const elKatil = Array.from(document.querySelectorAll('#crud-modal select, #crud-modal input'))
+  .find((node) => /katil|bed/i.test((node.name || '') + ' ' + (node.id || '')));
 
-      if (elBilik && elKatil && !elBilik.dataset.sinkronKatil) {
-        elBilik.dataset.sinkronKatil = '1';
-        elBilik.addEventListener('change', () => {
-          const nilaiKatilLama = elKatil.value || '';
-          tukarKeDropdown(elKatil, buatSenaraiKatil(elBilik.value), '-- Pilih No. Katil --', nilaiKatilLama);
-        });
-      }
-});
+const kiraKapasitiAsrama = (namaBilik) => {
+  const key = String(namaBilik || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (/komanwel\s*6/.test(key)) return 32;
+  if (/blok\s*[ab]\s*([1-9]|1[0-2])\b/.test(key)) return 12;
+  return 18;
+};
+
+const isiKatilMengikutBilik = () => {
+  if (!elBilik || !elKatil) return;
+  const maxKatil = kiraKapasitiAsrama(elBilik.value);
+  const nilaiLama = elKatil.value || '';
+  const senarai = Array.from({ length: maxKatil }, (_, i) => String(i + 1).padStart(2, '0'));
+
+  if (typeof tukarKeDropdown === 'function') {
+    tukarKeDropdown(elKatil, senarai, '-- Pilih No. Katil --', nilaiLama);
+  } else {
+    elKatil.innerHTML =
+      '<option value="">-- Pilih No. Katil --</option>' +
+      senarai.map((n) => `<option value="${n}">${n}</option>`).join('');
+    if (senarai.includes(nilaiLama)) elKatil.value = nilaiLama;
   }
+
+  if (nilaiLama && !senarai.includes(nilaiLama)) {
+    elKatil.value = '';
+  }
+};
+
+if (elBilik && elKatil && !elBilik.dataset.sinkronKatil) {
+  elBilik.dataset.sinkronKatil = '1';
+  elBilik.addEventListener('change', () => setTimeout(isiKatilMengikutBilik, 50));
+  setTimeout(isiKatilMengikutBilik, 50);
+}
      if (sub === '2.3') {
   const senaraiTarikh = (typeof SENARAI_TARIKH !== 'undefined' && Array.isArray(SENARAI_TARIKH) && SENARAI_TARIKH.length)
     ? SENARAI_TARIKH
