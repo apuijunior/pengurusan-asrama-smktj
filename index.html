@@ -3954,151 +3954,79 @@ document.addEventListener('click', () => {
   });
 })();
 
-if (false) (function () {
-  function cariDropdown(modal, kataKunci, teksPlaceholder) {
-    return Array.from(modal.querySelectorAll('select')).find(s =>
-      s.offsetParent !== null && (
-        kataKunci.test(s.name || s.id || '') ||
-        kataKunci.test(s.closest('div')?.querySelector('label')?.textContent || '') ||
-        Array.from(s.options).some(o => teksPlaceholder.test(o.textContent))
-      )
-    );
-  }
-
-  function bersihDanIsiTarikh2027() {
+(function () {
+  function isiSenarai2027() {
     const modal = document.getElementById('crud-modal') || document.querySelector('[role="dialog"], .modal');
     if (!modal) return;
 
-    const tarikhSel = cariDropdown(modal, /tarikh|date/i, /pilih tarikh/i);
-    if (!tarikhSel) return;
+    const selects = Array.from(modal.querySelectorAll('select'));
+    const mingguSel = selects.find(s => /minggu/i.test(s.closest('div')?.textContent || ''));
+    const tarikhSel = selects.find(s => /tarikh/i.test(s.closest('div')?.textContent || ''));
 
-    // Buang nama hari pada opsyen sedia ada (contoh: "01.01.2027 (Jumaat)" -> "01.01.2027")
-    Array.from(tarikhSel.options).forEach(opt => {
-      if (!opt.value) return;
-      const bersih = opt.textContent.replace(/\s*\([^)]*\)\s*$/, '').trim();
-      opt.value = bersih;
-      opt.textContent = bersih;
-    });
-
-    const nilaiAsal = tarikhSel.value;
-    const sediaAda = new Set(Array.from(tarikhSel.options).map(o => o.value));
-    const mula = new Date(2027, 0, 1);
-    const tamat = new Date(2027, 11, 31);
-
-    for (let d = new Date(mula); d <= tamat; d.setDate(d.getDate() + 1)) {
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const yyyy = d.getFullYear();
-      const label = `${dd}.${mm}.${yyyy}`;
-
-      if (!sediaAda.has(label)) {
-        const opt = document.createElement('option');
-        opt.value = label;
-        opt.textContent = label;
-        tarikhSel.appendChild(opt);
+    if (mingguSel && mingguSel.options.length < 50) {
+      const nilaiMinggu = mingguSel.value;
+      const adaKosong = Array.from(mingguSel.options).some(o => o.value === '');
+      if (!adaKosong) {
+        const opt0 = document.createElement('option');
+        opt0.value = '';
+        opt0.textContent = '-- Pilih Minggu --';
+        mingguSel.prepend(opt0);
       }
-    }
 
-    if (nilaiAsal) tarikhSel.value = nilaiAsal;
-  }
+      let mula = new Date(2027, 0, 1);
+      const akhir = new Date(2027, 11, 31);
+      let bil = 1;
+      const sediaAda = new Set(Array.from(mingguSel.options).map(o => o.value));
 
-  function paksaIsiMinggu2027() {
-    const modal = document.getElementById('crud-modal') || document.querySelector('[role="dialog"], .modal');
-    if (!modal) return;
+      while (mula <= akhir) {
+        const ahad = new Date(mula);
+        ahad.setDate(mula.getDate() + ((7 - mula.getDay()) % 7));
+        if (ahad > akhir) ahad.setTime(akhir.getTime());
 
-    const mingguSel = cariDropdown(modal, /minggu|week/i, /pilih minggu/i);
-    if (!mingguSel) return;
+        const fmt = d => `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+        const label = `Minggu ${bil} (${fmt(mula)} - ${fmt(ahad)})`;
 
-    // Jika sudah ada senarai penuh (>= 50 opsyen), jangan ganggu
-    if (mingguSel.options.length >= 50) return;
-
-    const nilaiAsal = mingguSel.value;
-    const placeholder = mingguSel.options[0]?.value === '' ? mingguSel.options[0].textContent : '-- Pilih Minggu --';
-    mingguSel.innerHTML = '';
-
-    const optKosong = document.createElement('option');
-    optKosong.value = '';
-    optKosong.textContent = placeholder;
-    mingguSel.appendChild(optKosong);
-
-    let mula = new Date(2027, 0, 1);
-    const akhirTahun = new Date(2027, 11, 31);
-    let bil = 1;
-
-    while (mula <= akhirTahun) {
-      const ahadMinggu = new Date(mula);
-      const hariKeAhad = (7 - mula.getDay()) % 7;
-      ahadMinggu.setDate(mula.getDate() + hariKeAhad);
-      if (ahadMinggu > akhirTahun) ahadMinggu.setTime(akhirTahun.getTime());
-
-      const fmt = dt => `${String(dt.getDate()).padStart(2, '0')}.${String(dt.getMonth() + 1).padStart(2, '0')}.${dt.getFullYear()}`;
-      const label = `Minggu ${bil} (${fmt(mula)} - ${fmt(ahadMinggu)})`;
-
-      const opt = document.createElement('option');
-      opt.value = label;
-      opt.textContent = label;
-      mingguSel.appendChild(opt);
-
-      bil += 1;
-      mula = new Date(ahadMinggu);
-      mula.setDate(mula.getDate() + 1);
-    }
-
-    if (nilaiAsal && Array.from(mingguSel.options).some(o => o.value === nilaiAsal)) {
-      mingguSel.value = nilaiAsal;
-    }
-  }
-
-  let sedangKemasKini = false;
-
-  function pasangPelindungPilihan(selectEl) {
-    if (!selectEl || selectEl.dataset.pelindungSiap === '1') return;
-    selectEl.dataset.pelindungSiap = '1';
-
-    selectEl.addEventListener('change', () => {
-      selectEl.dataset.pilihanPengguna = selectEl.value;
-    });
-  }
-
-  function jalankanKemaskiniSekali() {
-    if (sedangKemasKini) return;
-    sedangKemasKini = true;
-
-    try {
-      bersihDanIsiTarikh2027();
-      paksaIsiMinggu2027();
-
-      const modal = document.getElementById('crud-modal') || document.querySelector('[role="dialog"], .modal');
-      if (modal) {
-        modal.querySelectorAll('select').forEach(sel => {
-          pasangPelindungPilihan(sel);
-          if (sel.dataset.pilihanPengguna && sel.value !== sel.dataset.pilihanPengguna) {
-            const adaPilihan = Array.from(sel.options).some(o => o.value === sel.dataset.pilihanPengguna);
-            if (adaPilihan) sel.value = sel.dataset.pilihanPengguna;
-          }
-        });
+        if (!sediaAda.has(label)) {
+          const opt = document.createElement('option');
+          opt.value = label;
+          opt.textContent = label;
+          mingguSel.appendChild(opt);
+        }
+        bil += 1;
+        mula = new Date(ahad);
+        mula.setDate(mula.getDate() + 1);
       }
-    } finally {
-      setTimeout(() => {
-        sedangKemasKini = false;
-      }, 200);
+      if (nilaiMinggu) mingguSel.value = nilaiMinggu;
+    }
+
+    if (tarikhSel && tarikhSel.options.length < 365) {
+      const nilaiTarikh = tarikhSel.value;
+      const sediaAda = new Set(Array.from(tarikhSel.options).map(o => o.value));
+      const mula = new Date(2027, 0, 1);
+      const akhir = new Date(2027, 11, 31);
+
+      for (let d = new Date(mula); d <= akhir; d.setDate(d.getDate() + 1)) {
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        const label = `${dd}.${mm}.${yyyy}`;
+
+        if (!sediaAda.has(label)) {
+          const opt = document.createElement('option');
+          opt.value = label;
+          opt.textContent = label;
+          tarikhSel.appendChild(opt);
+        }
+      }
+      if (nilaiTarikh && sediaAda.has(nilaiTarikh)) tarikhSel.value = nilaiTarikh;
     }
   }
 
-  const pemerhati = new MutationObserver((mutations) => {
-    const adaModalBaharu = mutations.some(m =>
-      Array.from(m.addedNodes).some(n =>
-        n.nodeType === 1 && (n.id === 'crud-modal' || n.querySelector?.('select'))
-      )
-    );
-    if (adaModalBaharu) {
-      setTimeout(jalankanKemaskiniSekali, 150);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('button')) {
+      setTimeout(isiSenarai2027, 120);
+      setTimeout(isiSenarai2027, 400);
     }
-  });
-
-  pemerhati.observe(document.body, {
-    childList: true,
-    subtree: true
   });
 })();
 </script>
