@@ -1758,16 +1758,19 @@ document.addEventListener('DOMContentLoaded', syncDashboardEnrolmen);
 
     function render2_3() {
       const all = loadList(KEY_2_3, SEED_2_3);
-      const weekVal = document.getElementById('filter-2-3-week').value;
-      const monthVal = document.getElementById('filter-2-3-month').value;
+      const weekRaw = (document.getElementById('filter-2-3-week')?.value ?? 'all').toString().trim();
+      const monthRaw = (document.getElementById('filter-2-3-month')?.value ?? 'all').toString().trim();
+
+      const isAllWeek = !weekRaw || weekRaw === 'all' || weekRaw.toLowerCase().includes('semua');
+      const isAllMonth = !monthRaw || monthRaw === 'all' || monthRaw === '0' || monthRaw.toLowerCase().includes('semua');
 
       const rows = all
         .map((item, idx) => ({ item, idx }))
         .filter(({ item }) => {
-          const okWeek = weekVal === 'all' || (item.week || 'Minggu 1') === weekVal;
-      const sumberBulan = String(item.month || item.date || item.day || '').toLowerCase();
-      const okMonth = monthVal === 'all' || sumberBulan.includes(monthVal.toLowerCase());
-      return okWeek && okMonth;
+          const okWeek = isAllWeek || String(item.week || 'Minggu 1').trim() === weekRaw;
+          const sumberBulan = String(item.month || item.date || item.day || '').toLowerCase();
+          const okMonth = isAllMonth || sumberBulan.includes(monthRaw.toLowerCase());
+          return okWeek && okMonth;
         });
 
       document.getElementById('tbody-2-3').innerHTML = rows.length
