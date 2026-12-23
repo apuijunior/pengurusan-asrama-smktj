@@ -4076,5 +4076,37 @@ document.addEventListener('click', () => {
   });
 })();
 </script>
+  <script>
+(function () {
+  const form = document.querySelector('form');
+  const btn = document.querySelector('button[type="submit"], #btnLogin, .login-btn') ||
+    [...document.querySelectorAll('button')].find(b => /log masuk/i.test(b.textContent));
+  if (!btn || btn.dataset.fallbackBound) return;
+  btn.dataset.fallbackBound = '1';
+
+  const handler = (e) => {
+    if (e) e.preventDefault();
+    const inputs = [...document.querySelectorAll('input')];
+    const idVal = (inputs[0]?.value || '').trim();
+    const passVal = (inputs[1]?.value || '').trim();
+    if (!idVal || !passVal) return;
+
+    const session = {
+      user: idVal,
+      loginAt: new Date().toISOString(),
+      source: 'local_fallback'
+    };
+    localStorage.setItem('smktj_active_session_step9_v1', JSON.stringify(session));
+
+    const loginBox = document.querySelector('#loginScreen, .login-wrapper, [data-login]');
+    if (loginBox) loginBox.classList.add('hidden');
+    document.body.classList.remove('login-mode');
+    location.reload();
+  };
+
+  if (form) form.addEventListener('submit', handler);
+  btn.addEventListener('click', handler);
+})();
+</script>
 </body>
 </html>
