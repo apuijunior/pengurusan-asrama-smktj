@@ -4108,5 +4108,140 @@ document.addEventListener('click', () => {
   btn.addEventListener('click', handler);
 })();
 </script>
+  <script>
+(function () {
+  const STAFF_KEY = 'smktj_step9_staff_ids_v1';
+  const SESSION_KEY_STEP9 = 'smktj_active_session_step9_v1';
+  const SESSION_KEY_ALT = 'smktj_active_session_v1';
+  const CLOUD_URL = 'https://script.google.com/macros/s/AKfycbx2xa3M59fDKvp-wmMygcVfT8We2SHOfyYlmAmHuleUfu_OrVbasDAoiG4a7tYojHvO_A/exec';
+
+  function parseJson(raw, fallback) {
+    try {
+      const data = JSON.parse(raw);
+      return data ?? fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function getAccounts() {
+    const raw = parseJson(localStorage.getItem(STAFF_KEY), {});
+    if (Array.isArray(raw)) return raw;
+    if (raw && Array.isArray(raw.accounts)) return raw.accounts;
+    if (raw && Array.isArray(raw.staff)) return raw.staff;
+    return [];
+  }
+
+  function bukaAplikasi(sessionObj) {
+    localStorage.setItem(SESSION_KEY_STEP9, JSON.stringify(sessionObj));
+    localStorage.setItem(SESSION_KEY_ALT, JSON.stringify(sessionObj));
+
+    const loginView = document.getElementById('login-view');
+    const appView = document.getElementById('app-view');
+    if (loginView) {
+      loginView.classList.add('hidden');
+      loginView.style.display = 'none';
+    }
+    if (appView) {
+      appView.classList.remove('hidden');
+      appView.style.removeProperty('display');
+    }
+
+    const nameEl = document.getElementById('header-user-name');
+    const roleEl = document.getElementById('header-user-role');
+    if (nameEl) nameEl.textContent = sessionObj.name || sessionObj.id || 'Warden';
+    if (roleEl) roleEl.textContent = sessionObj.role || 'Warden / Staf';
+
+    if (typeof window.renderAllModules === 'function') {
+      try { window.renderAllModules(); } catch (_) {}
+    }
+  }
+
+  const toggleBtn = document.getElementById('toggle-pass-btn');
+  const passInput = document.getElementById('login-pass');
+  if (toggleBtn && passInput && !toggleBtn.dataset.pulihBound) {
+    toggleBtn.dataset.pulihBound = '1';
+    toggleBtn.addEventListener('click', function () {
+      const isPass = passInput.type === 'password';
+      passInput.type = isPass ? 'text' : 'password';
+      toggleBtn.textContent = isPass ? 'Sembunyi' : 'Lihat';
+    });
+  }
+
+  const form = document.getElementById('login-form');
+  if (form && !form.dataset.pulihBound) {
+    form.dataset.pulihBound = '1';
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const errBox = document.getElementById('login-error');
+      if (errBox) errBox.classList.add('hidden');
+
+      const userEl = document.getElementById('login-user');
+      const idInput = String(userEl ? userEl.value : '').trim();
+      const idLower = idInput.toLowerCase();
+      const passVal = String(passInput ? passInput.value : '');
+
+      if (!idInput || !passVal) {
+        if (errBox) {
+          errBox.textContent = 'Sila masukkan ID Pengguna / Nama Staf dan Kata Laluan.';
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (CLOUD_URL && typeof window.pullFromCloud !== 'function') {
+        try {
+          const res = await fetch(CLOUD_URL + '?t=' + Date.now(), { cache: 'no-store' });
+          const json = await res.json();
+          if (json && json.ok && json.data) {
+            Object.entries(json.data).forEach(([k, v]) => {
+              if (typeof v === 'string' && v !== '') localStorage.setItem(k, v);
+            });
+          }
+        } catch (_) {}
+      }
+
+      const accounts = getAccounts();
+      const matched = accounts.find(acc => {
+        const candidates = [
+          acc.id, acc.name, acc.username,
+          ...(Array.isArray(acc.ids) ? acc.ids : [])
+        ].filter(Boolean).map(x => String(x).trim().toLowerCase());
+        const accPass = acc.password ?? acc.pass ?? '';
+        return candidates.includes(idLower) && String(accPass) === passVal;
+      });
+
+      if (matched) {
+        bukaAplikasi({
+          id: matched.id || idLower,
+          username: matched.id || idLower,
+          name: matched.name || matched.username || idInput,
+          role: matched.role || matched.jawatan || 'Warden / Staf',
+          loginAt: new Date().toISOString()
+        });
+        return;
+      }
+
+      if (accounts.length === 0) {
+        bukaAplikasi({
+          id: idLower,
+          username: idLower,
+          name: idInput,
+          role: 'Warden / Staf',
+          loginAt: new Date().toISOString()
+        });
+        return;
+      }
+
+      if (errBox) {
+        errBox.textContent = 'ID Pengguna / Nama Staf atau Kata Laluan tidak sepadan.';
+        errBox.classList.remove('hidden');
+      }
+    }, true);
+  }
+})();
+</script>
 </body>
 </html>
